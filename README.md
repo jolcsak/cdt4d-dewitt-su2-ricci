@@ -2,7 +2,15 @@
 
 [![CI](https://github.com/jolcsak/cdt4d-dewitt-su2-ricci/actions/workflows/verify.yml/badge.svg)](https://github.com/jolcsak/cdt4d-dewitt-su2-ricci/actions/workflows/verify.yml)
 
-Standalone C++20/Metal/CUDA engine, `SymPy`/`SciPy` analytical checks, deterministic figure generator, and two companion manuscripts studying covariant matter quantization and gauge/curvature observables in four-dimensional Causal Dynamical Triangulations (4D CDT) on $S^1 \times S^3$.
+Standalone C++20/Metal/CUDA engine, `SymPy`/`SciPy` analytical checks, deterministic figure & 3D visualizer, and two companion manuscripts studying covariant matter quantization and gauge/curvature observables in four-dimensional Causal Dynamical Triangulations (4D CDT) on $S^1 \times S^3$.
+
+> **[Launch Interactive 3D Spacetime & SU(2) Explorer (GitHub Pages)](https://jolcsak.github.io/cdt4d-dewitt-su2-ricci/)**
+
+![4D CDT Hero Showcase: Fujikawa–DeWitt Droplet vs. Cb Collapse, Quantum Ricci & Dynamical SU(2)](docs/assets/cdt4d_hero_showcase.png)
+
+<p align="center">
+  <img src="docs/assets/cdt4d_spacetime_orbit.gif" alt="Rotating 3D S1 x S3 foliation comparison: Flat-Measure Cb Collapse vs. Covariant Fujikawa–DeWitt" width="840" />
+</p>
 
 ## Quick Start (Builds and Verifies From Scratch in ~85 s)
 
@@ -10,6 +18,7 @@ Standalone C++20/Metal/CUDA engine, `SymPy`/`SciPy` analytical checks, determini
 pip install -r requirements.txt
 make verify    # builds C++20 engine (-O3 -std=c++20 -Werror) and runs all 3 verification suites
 make figures   # regenerates all 8 deterministic PDF figures into papers/*/figures/
+make visuals   # regenerates dark-theme 3D showcase PNG, rotating 3D orbit GIF, and docs/index.html
 make papers    # compiles both manuscripts (requires pdflatex)
 ```
 
@@ -68,7 +77,7 @@ The repository bundles the audited campaign JSON summaries backing all figures a
 
 ## Companion Manuscripts
 
-Compiled PDFs for both companion papers are attached to GitHub Releases (`v1.0.0`).
+Compiled PDFs for both companion papers are attached to GitHub Releases (`v1.1.0`).
 
 1. **Paper I — Covariant Scalar Measure & $C_b$ Collapse Suppression:** [papers/paper1_dewitt_measure/main.tex](papers/paper1_dewitt_measure/main.tex)
    - *Summary:* Shows that the flat vertex measure $\prod_v d^{N_f}\phi_v$ triggers bifurcation collapse above $N_f^{\mathrm{crit}} = 7.6 \pm 0.5$ via a non-linear $+\frac{N_f}{2}\sum_v\ln v_{\mathrm{dual}}(v)$ term and violates heavy-mass decoupling; restoring $\prod_v v_{\mathrm{dual}}(v)^{N_f/2} d^{N_f}\phi_v$ yields $K_{\mathrm{kin}}/v_{\mathrm{dual}} = 8$ at $\alpha_E=1$, restores $\mathcal{O}(m_H^{-4})$ decoupling, and eliminates hub condensation up to $N_{41} = 80{,}000$ ($N_4 \approx 2.04 \times 10^5$, $\max(\mathrm{deg})/N_4 \propto N_4^{-\alpha}$ with $\alpha = 0.522\text{--}0.545$).
@@ -91,6 +100,10 @@ scripts/
   verify_dewitt_measure_and_decoupling.py
   verify_su2_and_quantum_ricci.py
   generate_figures.py    # Deterministic 300-dpi PDF figure generator for Paper I and Paper II
+  generate_visualizations.py  # 3D showcase PNG, rotating orbit GIF, and offline HTML5 explorer in docs/
+docs/
+  index.html             # Self-contained GitHub Pages 3D Spacetime & SU(2) explorer (zero CDN)
+  assets/                # Deterministic 3D showcase PNG and side-by-side orbit GIF
 data/
   verify_*.json          # Live outputs from `make verify`
   campaigns/             # Archived large-volume (8k--80k) campaign summaries backing Paper I and II

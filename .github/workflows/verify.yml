@@ -19,11 +19,15 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install Python dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
-      - name: Build C++20 engine, run live verification, and test deterministic figure output
+      - name: Build C++20 engine, run live verification, and test deterministic figure & visual output
         run: |
           make build
           make verify
           make figures
+          make visuals
+          test -s docs/index.html
+          test -s docs/assets/cdt4d_hero_showcase.png
+          test -s docs/assets/cdt4d_spacetime_orbit.gif
           mkdir -p /tmp/figs_check_p1 /tmp/figs_check_p2
           cp papers/paper1_dewitt_measure/figures/*.pdf /tmp/figs_check_p1/
           cp papers/paper2_su2_ricci_frontier/figures/*.pdf /tmp/figs_check_p2/

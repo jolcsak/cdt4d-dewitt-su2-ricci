@@ -57,6 +57,9 @@ verify: build
 figures:
 	SOURCE_DATE_EPOCH=0 $(PYTHON) -W error -B scripts/generate_figures.py
 
+visuals:
+	SOURCE_DATE_EPOCH=0 $(PYTHON) -W error -B scripts/generate_visualizations.py
+
 papers: figures
 	cd papers/paper1_dewitt_measure && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
 	cd papers/paper2_su2_ricci_frontier && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex

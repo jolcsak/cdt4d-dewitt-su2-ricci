@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>4D CDT Interactive 3D Spacetime & SU(2) Ricci Explorer</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060a14;
+    --panel: #0b1120;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --teal: #2dd4bf;
+    --amber: #f59e0b;
+    --coral: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 32px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+  }
+  h1 { font-size: 1.28rem; margin: 0; letter-spacing: -0.01em; color: #f8fafc; }
+  .sub { font-size: 0.85rem; color: var(--muted); }
+  .badge {
+    font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
+    background: #0f172a; border: 1px solid #334155; color: var(--cyan);
+  }
+  .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .card-title { font-size: 0.95rem; font-weight: 700; color: #f1f5f9; }
+  canvas {
+    width: 100%; display: block; border-radius: 8px;
+    background: #050811; border: 1px solid #172033;
+  }
+  #view3d { height: 470px; cursor: grab; touch-action: none; }
+  #view3d:active { cursor: grabbing; }
+  #view2d { height: 265px; }
+  .controls {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px; padding: 10px 12px; background: #080d1a; border: 1px solid #172033; border-radius: 10px;
+  }
+  .ctrl label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  select, input[type="range"] { width: 100%; accent-color: var(--cyan); }
+  select {
+    background: #0f172a; color: var(--text); border: 1px solid #334155;
+    border-radius: 6px; padding: 6px 8px; font-size: 0.83rem;
+  }
+  .toggles { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.8rem; color: var(--text); }
+  .toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat { background: #080d1a; border: 1px solid #172033; border-radius: 8px; padding: 9px 11px; }
+  .stat .k { font-size: 0.73rem; color: var(--muted); }
+  .stat .v { font-size: 1.04rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    background: #0f172a; color: var(--muted); border: 1px solid #334155;
+    border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+  }
+  .tab.active { background: #164e63; color: #ecfeff; border-color: var(--cyan); }
+  footer { margin-top: 14px; font-size: 0.78rem; color: #64748b; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>4D CDT Interactive Explorer — Fujikawa-DeWitt Measure, Bifurcation Collapse &amp; SU(2) Ricci</h1>
+      <div class="sub">100% real audited campaign telemetry embedded from <code>data/campaigns/paper1_*.json</code> and <code>paper2_*.json</code></div>
+    </div>
+    <span class="badge">Drag to Orbit &bull; Scroll to Zoom &bull; Zero CDN</span>
+  </header>
+
+  <div class="controls" style="margin-bottom: 14px;">
+    <div class="ctrl">
+      <label for="ensembleSel">3D Spacetime Ensemble</label>
+      <select id="ensembleSel"></select>
+    </div>
+    <div class="ctrl">
+      <label for="su2Sel">Dynamical SU(2) Gauge Operating Point (<span id="su2ValLabel">beta=24.0</span>)</label>
+      <input id="su2Sel" type="range" min="0" max="6" step="1" value="4" />
+    </div>
+    <div class="ctrl">
+      <label>Geometry Overlay &amp; Render Mode</label>
+      <div class="toggles">
+        <label><input type="checkbox" id="chkSplit" checked /> Split Compare (Flat Collapse vs Covariant)</label>
+        <label><input type="checkbox" id="chkFit" checked /> cos&sup3; S4 Fit</label>
+        <label><input type="checkbox" id="chkWire" checked /> Simplicial Edges</label>
+        <label><input type="checkbox" id="chkSpin" checked /> Auto-Orbit</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title" id="title3d">3D Foliated S1 x S3 Spacetime Profile r(t) ~ &lt;V3(t)&gt;^(1/3)</span>
+        <span class="sub" id="desc3d"></span>
+      </div>
+      <canvas id="view3d"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Live Campaign Telemetry &amp; Observables</span>
+        <div class="tabs">
+          <button class="tab active" data-plot="qricci">Quantum Ricci</button>
+          <button class="tab" data-plot="ds">Spectral d_s(sigma)</button>
+          <button class="tab" data-plot="su2">SU(2) Bessel</button>
+        </div>
+      </div>
+
+      <div class="stats" id="statsGrid"></div>
+      <canvas id="view2d"></canvas>
+      <div class="sub" id="plotNote"></div>
+    </div>
+  </div>
+
+  <footer>
+    Generated deterministically by <code>scripts/generate_visualizations.py</code> from audited C++20/GPU campaign JSONs.
+  </footer>
+</div>
+
+<script>
+const PAYLOAD = {"ensembles":{"V48k_DW_1plus14":{"label":"Covariant DeWitt 1+14 (48k)","desc":"Restored Phase C_dS (m_H=6.0, k0=15.1)","kind":"covariant","N41":48068.0,"N4":118973.6,"v3":[386.16,414.88,420.09,395.66,368.27,359.02,362.73,383.75,431.22,492.02,543.17,560.75,558.37,541.29,536.97,546.91,544.2,527.3,523.75,546.79,565.1,571.9,562.9,558.56,590.12,626.52,642.61,630.05,625.37,621.61,619.69,610.49,581.69,540.16,529.75,537.13,537.76,543.86,523.79,469.13,423.89,405.09,387.03,371.66,378.84,382.49,376.07,377.5],"fit":[375.63,375.63,381.77,389.06,397.51,407.09,417.73,429.36,441.86,455.1,468.9,483.11,497.52,511.92,526.11,539.87,552.99,565.25,576.47,586.45,595.04,602.09,607.49,611.13,612.97,612.97,611.13,607.49,602.09,595.04,586.45,576.47,565.25,552.99,539.87,526.11,511.92,497.52,483.11,468.9,455.1,441.86,429.36,417.73,407.09,397.51,389.06,381.77],"sigma":[2,3,4,5,6,7,8,9,10,12,14,16,19,22,25,29,34,40,47,55,64,75,88,102,120,141,165,193,226,265,310,364,427,500],"ds":[1.4739,1.935,2.1863,2.3396,2.4408,2.5109,2.5613,2.5984,2.6261,2.663,2.6843,2.696,2.7027,2.7015,2.6954,2.6831,2.6645,2.6413,2.6162,2.5921,2.5712,2.5538,2.5423,2.5378,2.5404,2.5509,2.5687,2.5934,2.6245,2.661,2.6999,2.7396,2.7742,2.7974],"ds_ir":2.797,"ds_max":2.797},"V48k_DW15":{"label":"Covariant DeWitt Nf=15 (48k)","desc":"Degenerate heavy scalars suppressed (m_H=6.0)","kind":"covariant","N41":48071.5,"N4":114919.3,"v3":[335.87,345.65,356.42,375.39,433.2,486.12,483.88,468.79,505.88,581.11,626.97,605.62,573.16,520.14,475.95,486.34,530.82,535.79,521.25,494.87,503.98,540.67,571.34,562.95,551.74,550.69,547.54,512.35,483.96,481.84,503.95,531.46,560.11,600.79,623.07,605.92,565.96,523.37,508.43,523.58,502.64,454.41,411.35,385.81,425.79,456.35,428.49,373.93],"fit":[409.43,417.43,425.68,434.15,442.77,451.5,460.27,469.04,477.72,486.28,494.63,502.73,510.5,517.9,524.87,531.35,537.29,542.65,547.38,551.45,554.82,557.47,559.39,560.54,560.92,560.54,559.39,557.47,554.82,551.45,547.38,542.65,537.29,531.35,524.87,517.9,510.5,502.73,494.63,486.28,477.72,469.04,460.27,451.5,442.77,434.15,425.68,417.43],"sigma":[2,3,4,5,6,7,8,9,10,12,14,16,19,22,25,29,34,40,47,55,64,75,88,102,120,141,165,193,226,265,310,364,427,500],"ds":[1.4739,1.9358,2.1883,2.3427,2.4442,2.5141,2.5636,2.5992,2.6252,2.6577,2.674,2.6806,2.6795,2.6706,2.657,2.6348,2.604,2.5663,2.5249,2.4827,2.4428,2.4039,2.3695,2.3433,2.3213,2.307,2.3005,2.3016,2.3106,2.3277,2.3522,2.3841,2.4207,2.4581],"ds_ir":2.458,"ds_max":2.681},"V48k_C_pure":{"label":"Pure Gravity Phase C (48k)","desc":"Benchmark AJL de Sitter baseline (Nf=0)","kind":"pure","N41":48008.9,"N4":109887.1,"v3":[320.79,344.86,363.55,375.79,380.3,385.46,394.22,403.66,410.56,418.56,439.62,468.95,505.06,538.2,567.03,594.67,627.38,640.28,633.93,612.16,588.24,566.71,559.28,566.05,579.52,613.29,644.19,667.58,687.03,687.53,678.47,660.97,618.67,570.2,533.49,503.37,483.95,465.33,445.05,426.52,416.54,412.74,402.19,387.32,378.26,359.86,344.76,332.3],"fit":[336.19,342.89,351.08,360.81,372.07,384.82,398.97,414.4,430.96,448.44,466.64,485.29,504.15,522.91,541.3,559.03,575.8,591.35,605.4,617.74,628.13,636.41,642.42,646.08,647.3,646.08,642.42,636.41,628.13,617.74,605.4,591.35,575.8,559.03,541.3,522.91,504.15,485.29,466.64,448.44,430.96,414.4,398.97,384.82,372.07,360.81,351.08,342.89],"sigma":[2,3,4,5,6,7,8,9,10,12,14,16,19,22,25,29,34,40,47,55,64,75,88,102,120,141,165,193,226,265,310,364,427,500],"ds":[1.4739,1.9175,2.1412,2.2663,2.3426,2.3922,2.4262,2.4504,2.4683,2.4929,2.5092,2.5213,2.5359,2.5486,2.5605,2.576,2.5954,2.6189,2.6466,2.6781,2.7128,2.7534,2.7978,2.8409,2.8888,2.9348,2.976,3.0113,3.0389,3.0565,3.061,3.0495,3.018,2.9629],"ds_ir":2.963,"ds_max":3.061},"V48k_C_nf15":{"label":"Flat Measure Nf=15 Collapse (48k)","desc":"Bifurcation C_b hub spike (max V3 = 1688.9)","kind":"collapse","N41":48275.8,"N4":126278.8,"v3":[6.14,16.31,49.97,94.33,144.87,148.97,187.19,271.05,231.63,273.96,407.36,435.45,315.35,319.96,343.64,413.32,708.8,742.89,542.02,559.01,804.22,1064.02,1210.38,1101.17,951.01,1022.17,1205.28,1389.39,1625.39,1688.88,1392.27,1003.82,514.42,411.04,514.8,556.11,504.54,339.42,248.78,121.52,39.36,19.0,12.04,17.5,36.12,59.22,54.77,19.03],"fit":[6.14,6.14,6.14,6.44,8.94,16.02,29.8,52.09,84.27,127.23,181.31,246.29,321.35,405.15,495.85,591.18,688.52,785.07,877.86,963.99,1040.67,1105.37,1155.92,1190.61,1208.26,1208.26,1190.61,1155.92,1105.37,1040.67,963.99,877.86,785.07,688.52,591.18,495.85,405.15,321.35,246.29,181.31,127.23,84.27,52.09,29.8,16.02,8.94,6.44,6.14],"sigma":[2,3,4,5,6,7,8,9,10,12,14,16,19,22,25,29,34,40,47,55,64,75,88,102,120,141,165,193,226,265,310,364,427,500],"ds":[1.4739,1.9253,2.1608,2.2967,2.381,2.4363,2.4742,2.5015,2.5225,2.5542,2.5808,2.6072,2.6502,2.6986,2.7517,2.8278,2.927,3.0469,3.1829,3.3295,3.4813,3.6475,3.8175,3.9704,4.124,4.2461,4.3168,4.3167,4.2214,4.0085,3.6788,3.237,2.7398,2.252],"ds_ir":2.252,"ds_max":4.327},"V80k_C_nf15":{"label":"Flat Measure Nf=15 Collapse (80k)","desc":"Large-volume C_b spike (max V3 = 2761.0)","kind":"collapse","N41":80336.2,"N4":219985.5,"v3":[6.71,5.01,5.01,5.01,5.03,5.03,6.68,16.21,22.08,13.06,14.48,60.09,257.64,659.57,992.7,1200.21,1237.65,1390.09,1433.76,1311.47,1435.55,1848.52,1995.44,2244.11,2407.3,1521.02,771.89,862.61,1239.74,952.02,476.17,292.99,312.68,721.23,1715.75,2760.97,2652.46,1348.46,676.35,736.19,878.83,473.87,149.15,25.31,56.15,166.24,360.36,373.85,380.26,399.93,346.97,199.28,245.9,297.21,159.19,36.65],"fit":[15.77,26.21,41.63,62.76,90.21,124.41,165.63,213.94,269.24,331.23,399.44,473.22,551.75,634.08,719.13,805.72,892.56,978.36,1061.77,1141.44,1216.09,1284.47,1345.43,1397.93,1441.06,1474.09,1496.43,1507.7,1507.7,1496.43,1474.09,1441.06,1397.93,1345.43,1284.47,1216.09,1141.44,1061.77,978.36,892.56,805.72,719.13,634.08,551.75,473.22,399.44,331.23,269.24,213.94,165.63,124.41,90.21,62.76,41.63,26.21,15.77],"sigma":[2,3,4,5,6,7,8,9,10,12,14,16,19,22,25,29,34,40,47,55,64,75,88,102,120,141,165,193,226,265,310,364,427,500],"ds":[1.4739,1.9261,2.1633,2.3017,2.3889,2.4472,2.4883,2.5187,2.5426,2.5797,2.6109,2.6411,2.6887,2.7406,2.7964,2.875,2.9767,3.0993,3.2384,3.389,3.5461,3.7201,3.9016,4.0701,4.249,4.4084,4.5304,4.5983,4.5856,4.4601,4.2001,3.7867,3.2568,2.6818],"ds_ir":2.682,"ds_max":4.605}},"qricci":{"V24k_C_pure":{"deltas":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0],"mean":[1.8894,1.7265,1.6368,1.5558,1.5003,1.4238,1.3692,1.3032],"se":[0.0198,0.0105,0.0112,0.0115,0.0099,0.0076,0.0043,0.0047],"slope":-0.0692},"V48k_DW15":{"deltas":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0],"mean":[1.9467,1.7477,1.5998,1.4836,1.4155,1.3859,1.3576,1.3181],"se":[0.0201,0.0188,0.0242,0.029,0.0168,0.0188,0.0125,0.0165],"slope":-0.0668},"V48k_DW_1plus14":{"deltas":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0],"mean":[1.9704,1.7734,1.6323,1.5188,1.4626,1.4152,1.3639,1.3509],"se":[0.0147,0.0202,0.0132,0.0084,0.0062,0.0054,0.0059,0.011],"slope":-0.0681},"V80k_DW15":{"deltas":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0],"mean":[1.9273,1.7469,1.6185,1.5126,1.4498,1.3992,1.3702,1.3434],"se":[0.0217,0.0108,0.0047,0.0066,0.0149,0.0099,0.0089,0.0128],"slope":-0.065},"V80k_DW_1plus14":{"deltas":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0],"mean":[1.9544,1.7299,1.6116,1.5173,1.4383,1.4255,1.3681,1.3371],"se":[0.0092,0.0187,0.022,0.0294,0.0287,0.0137,0.0145,0.0206],"slope":-0.0628}},"su2":[{"beta":1.0,"kappa0":15.1,"regime":"strong_coupling_linear","plaq_sp":0.0171,"plaq_tl":0.014,"bessel_sp":0.0171,"bessel_tl":0.014,"coop_sp":1.001,"ds150":2.49,"n32_n41":1.4761},{"beta":2.2,"kappa0":15.1,"regime":"strong_coupling_linear","plaq_sp":0.0374,"plaq_tl":0.0308,"bessel_sp":0.0375,"bessel_tl":0.0307,"coop_sp":0.996,"ds150":2.534,"n32_n41":1.4646},{"beta":4.0,"kappa0":15.1,"regime":"strong_coupling_linear","plaq_sp":0.069,"plaq_tl":0.057,"bessel_sp":0.0681,"bessel_tl":0.0558,"coop_sp":1.013,"ds150":2.511,"n32_n41":1.4621},{"beta":12.0,"kappa0":15.1,"regime":"cooperative_crossover_and_weak","plaq_sp":0.3133,"plaq_tl":0.2484,"bessel_sp":0.1995,"bessel_tl":0.1646,"coop_sp":1.571,"ds150":2.74,"n32_n41":1.6338},{"beta":24.0,"kappa0":15.1,"regime":"cooperative_crossover_and_weak","plaq_sp":0.7358,"plaq_tl":0.6327,"bessel_sp":0.3706,"bessel_tl":0.3128,"coop_sp":1.986,"ds150":3.24,"n32_n41":2.2327},{"beta":48.0,"kappa0":15.1,"regime":"cooperative_crossover_and_weak","plaq_sp":0.8945,"plaq_tl":0.8291,"bessel_sp":0.5969,"bessel_tl":0.5309,"coop_sp":1.499,"ds150":3.514,"n32_n41":2.7778},{"beta":24.0,"kappa0":17.5,"regime":"C_dS_restored (retuned k0=17.5)","plaq_sp":0.6705,"plaq_tl":0.6111,"bessel_sp":0.3706,"bessel_tl":0.3128,"coop_sp":1.81,"ds150":2.936,"n32_n41":1.4482}]};
+
+const ensKeys = Object.keys(PAYLOAD.ensembles);
+const ensSel = document.getElementById("ensembleSel");
+ensKeys.forEach((k) => {
+  const opt = document.createElement("option");
+  opt.value = k;
+  opt.textContent = PAYLOAD.ensembles[k].label;
+  ensSel.appendChild(opt);
+});
+ensSel.value = "V48k_DW_1plus14";
+
+const su2Sel = document.getElementById("su2Sel");
+su2Sel.max = String(PAYLOAD.su2.length - 1);
+su2Sel.value = "4";
+
+const chkSplit = document.getElementById("chkSplit");
+const chkFit = document.getElementById("chkFit");
+const chkWire = document.getElementById("chkWire");
+const chkSpin = document.getElementById("chkSpin");
+const c3 = document.getElementById("view3d");
+const c2 = document.getElementById("view2d");
+const ctx3 = c3.getContext("2d");
+const ctx2 = c2.getContext("2d");
+
+let yaw = -0.72, pitch = 0.34, zoom = 1.0, activePlot = "qricci", pulse = 0.0;
+let dragging = false, lastX = 0, lastY = 0;
+
+c3.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("pointerup", () => { dragging = false; });
+window.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.008;
+  pitch = Math.max(-1.15, Math.min(1.15, pitch + (e.clientY - lastY) * 0.007));
+  lastX = e.clientX; lastY = e.clientY;
+});
+c3.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  zoom = Math.max(0.55, Math.min(2.1, zoom * (e.deltaY > 0 ? 0.93 : 1.08)));
+}, { passive: false });
+
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activePlot = btn.dataset.plot;
+    draw2D();
+  });
+});
+[ensSel, su2Sel, chkSplit, chkFit, chkWire].forEach((el) => el.addEventListener("input", () => { updateTelemetry(); draw2D(); }));
+
+function fitCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  return { w, h, dpr };
+}
+
+function updateTelemetry() {
+  const e = PAYLOAD.ensembles[ensSel.value];
+  const s = PAYLOAD.su2[Number(su2Sel.value)];
+  document.getElementById("su2ValLabel").textContent = `beta=${s.beta} (k0=${s.kappa0})`;
+  document.getElementById("desc3d").textContent = chkSplit.checked
+    ? "Left: Flat Nf=15 Cb Collapse (V48k_C_nf15)  |  Right: Covariant DeWitt 1+14 (V48k_DW_1plus14)"
+    : e.desc;
+
+  const stats = [
+    ["Spatial-Slice Volume <N41> / <N4>", `${e.N41.toLocaleString()} / ${e.N4.toLocaleString()}`],
+    ["Peak <V3> / Spectral d_s(IR)", `${Math.max(...e.v3).toFixed(1)}  |  d_s = ${e.ds_ir.toFixed(3)}`],
+    [`SU(2) beta=${s.beta} Plaquette (sp / tl)`, `${s.plaq_sp.toFixed(4)} / ${s.plaq_tl.toFixed(4)}`],
+    ["Coop. Bessel Enhancement & Regime", `${s.coop_sp.toFixed(2)}x  |  ${s.regime}`],
+  ];
+  document.getElementById("statsGrid").innerHTML = stats.map(
+    ([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  ).join("");
+}
+
+function buildMesh(v3Arr, cx, scale, xOff) {
+  const nT = v3Arr.length, nPhi = 22;
+  const closed = [...v3Arr, v3Arr[0]];
+  const rArr = closed.map((v) => Math.cbrt(Math.max(v, 1.0)));
+  const rMin = Math.min(...rArr), rMax = Math.max(...rArr);
+  const verts = [];
+  for (let i = 0; i <= nT; i++) {
+    const t = -8.4 + (16.8 * i) / nT;
+    const twist = (i % nT) * 0.14;
+    const ring = [];
+    for (let j = 0; j <= nPhi; j++) {
+      const a = (2 * Math.PI * j) / nPhi + twist;
+      ring.push([rArr[i] * Math.cos(a) + xOff, rArr[i] * Math.sin(a), t]);
+    }
+    verts.push(ring);
+  }
+  return { verts, rArr, rMin, rMax, cx, scale };
+}
+
+function drawMesh(ctx, mesh, fitArr, cy, mode, coopBoost, pulseIdx) {
+  const { verts, rArr, rMin, rMax, cx, scale } = mesh;
+  const nT = verts.length - 1, nPhi = verts[0].length - 1;
+  const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+  const cpit = Math.cos(pitch), spit = Math.sin(pitch);
+
+  const rot = (p) => {
+    const x1 = p[0] * cyaw - p[1] * syaw;
+    const y1 = p[0] * syaw + p[1] * cyaw;
+    const y2 = y1 * cpit - p[2] * spit;
+    const z2 = y1 * spit + p[2] * cpit;
+    return [x1, y2, z2];
+  };
+
+  const tris = [];
+  for (let i = 0; i < nT; i++) {
+    const rn = (0.5 * (rArr[i] + rArr[i + 1]) - rMin) / Math.max(rMax - rMin, 1e-6);
+    const dPulse = Math.min(Math.abs(i - pulseIdx), nT - Math.abs(i - pulseIdx));
+    const pGlow = Math.exp(-0.2 * dPulse * dPulse);
+    let br, bg, bb;
+    if (mode === "collapse") {
+      br = 120 + 135 * Math.pow(rn, 0.7); bg = 35 + 115 * Math.pow(rn, 1.5) + 55 * pGlow; bb = 95 + 110 * (1 - rn) + 55 * pGlow;
+    } else {
+      br = 16 + 70 * rn + 95 * coopBoost * rn + 75 * pGlow;
+      bg = 115 + 120 * rn + 40 * pGlow;
+      bb = 185 + 70 * (1 - 0.3 * rn) - 45 * coopBoost * rn;
+    }
+    for (let j = 0; j < nPhi; j++) {
+      const a = rot(verts[i][j]), b = rot(verts[i + 1][j]), c = rot(verts[i + 1][j + 1]), d = rot(verts[i][j + 1]);
+      for (const [p1, p2, p3] of [[a, b, c], [a, c, d]]) {
+        const ux = p2[0]-p1[0], uy = p2[1]-p1[1], uz = p2[2]-p1[2];
+        const vx = p3[0]-p1[0], vy = p3[1]-p1[1], vz = p3[2]-p1[2];
+        const nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+        const nL = Math.hypot(nx, ny, nz) || 1;
+        const shade = 0.38 + 0.62 * Math.abs((0.45*nx - 0.55*ny + 0.70*nz) / nL);
+        const depth = (p1[1] + p2[1] + p3[1]) / 3;
+        const pts = [p1, p2, p3].map((p) => {
+          const persp = 36 / (36 + p[1]);
+          return [cx + p[0] * scale * persp, cy - p[2] * scale * persp];
+        });
+        tris.push([depth, pts, `rgb(${Math.round(br*shade)},${Math.round(bg*shade)},${Math.round(bb*shade)})`]);
+      }
+    }
+  }
+  tris.sort((u, v) => v[0] - u[0]);
+  const showWire = chkWire.checked;
+  for (const [, pts, col] of tris) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath();
+    ctx.fillStyle = col; ctx.fill();
+    if (showWire) { ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 0.6; ctx.stroke(); }
+  }
+  if (chkFit.checked && fitArr) {
+    const fm = buildMesh(fitArr, cx, scale, 0);
+    ctx.strokeStyle = "rgba(245,158,11,0.85)"; ctx.lineWidth = 1.6;
+    const step = Math.max(1, Math.floor((fm.verts.length - 1) / 10));
+    for (let i = 0; i < fm.verts.length; i += step) {
+      ctx.beginPath();
+      fm.verts[i].forEach((pt, idx) => {
+        const p = rot(pt); const persp = 36 / (36 + p[1]);
+        const sx = cx + p[0] * scale * persp, sy = cy - p[2] * scale * persp;
+        if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+    }
+  }
+}
+
+function draw3D() {
+  const { w, h, dpr } = fitCanvas(c3);
+  ctx3.save(); ctx3.scale(dpr, dpr);
+  ctx3.fillStyle = "#050811"; ctx3.fillRect(0, 0, w, h);
+
+  const s = PAYLOAD.su2[Number(su2Sel.value)];
+  const coopBoost = Math.max(0, Math.min(1, (s.coop_sp - 1.0) / 1.0));
+  const cy = h * 0.52;
+
+  if (chkSplit.checked) {
+    const eL = PAYLOAD.ensembles["V48k_C_nf15"];
+    const eR = PAYLOAD.ensembles["V48k_DW_1plus14"];
+    const sc = Math.min(w, h) * 0.032 * zoom;
+    drawMesh(ctx3, buildMesh(eL.v3, w * 0.26, sc * 0.85, 0), eL.fit, cy, "collapse", 0, pulse % eL.v3.length);
+    drawMesh(ctx3, buildMesh(eR.v3, w * 0.74, sc, 0), eR.fit, cy, "covariant", coopBoost, pulse % eR.v3.length);
+    ctx3.font = "600 12px sans-serif";
+    ctx3.fillStyle = "#fb7185"; ctx3.fillText("Flat Measure Nf=15 (Cb Spike: 1688.9)", 16, 24);
+    ctx3.fillStyle = "#2dd4bf"; ctx3.fillText("Covariant DeWitt 1+14 (de Sitter: 642.6)", w * 0.52, 24);
+    ctx3.strokeStyle = "#1e293b"; ctx3.beginPath(); ctx3.moveTo(w * 0.5, 14); ctx3.lineTo(w * 0.5, h - 14); ctx3.stroke();
+  } else {
+    const e = PAYLOAD.ensembles[ensSel.value];
+    const sc = Math.min(w, h) * 0.038 * zoom * (e.kind === "collapse" ? 0.78 : 1.0);
+    drawMesh(ctx3, buildMesh(e.v3, w * 0.5, sc, 0), e.fit, cy, e.kind, coopBoost, pulse % e.v3.length);
+  }
+  ctx3.restore();
+}
+
+function draw2D() {
+  const { w, h, dpr } = fitCanvas(c2);
+  ctx2.save(); ctx2.scale(dpr, dpr);
+  ctx2.fillStyle = "#050811"; ctx2.fillRect(0, 0, w, h);
+  const pad = { l: 48, r: 16, t: 18, b: 30 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  const mapX = (x, x0, x1) => pad.l + ((x - x0) / (x1 - x0)) * pw;
+  const mapY = (y, y0, y1) => pad.t + ph - ((y - y0) / (y1 - y0)) * ph;
+
+  // Grid
+  ctx2.strokeStyle = "#172033"; ctx2.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const yy = pad.t + (ph * i) / 4;
+    ctx2.beginPath(); ctx2.moveTo(pad.l, yy); ctx2.lineTo(w - pad.r, yy); ctx2.stroke();
+  }
+
+  ctx2.font = "11px sans-serif"; ctx2.fillStyle = "#94a3b8";
+  if (activePlot === "qricci") {
+    const cols = { V24k_C_pure: "#38bdf8", V48k_DW15: "#2dd4bf", V48k_DW_1plus14: "#34d399", V80k_DW15: "#f59e0b", V80k_DW_1plus14: "#a78bfa" };
+    Object.entries(PAYLOAD.qricci).forEach(([k, q], idx) => {
+      ctx2.strokeStyle = cols[k]; ctx2.lineWidth = 2; ctx2.beginPath();
+      q.deltas.forEach((d, j) => {
+        const x = mapX(d, 0.8, 8.2), y = mapY(q.mean[j], 1.25, 2.02);
+        if (j === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+      });
+      ctx2.stroke();
+      ctx2.fillStyle = cols[k]; ctx2.fillText(`${k} (${q.slope})`, w - 210, 26 + idx * 14);
+    });
+    ctx2.fillStyle = "#94a3b8"; ctx2.fillText("delta (geodesic step)", w * 0.45, h - 8);
+    ctx2.fillText("2.0", 14, pad.t + 8); ctx2.fillText("1.25", 10, pad.t + ph);
+    document.getElementById("plotNote").textContent = "Klitgaard-Loll Quantum Ricci dbar/delta: negative slopes[2..8] (-0.063 to -0.069) match positive S4-like curvature.";
+  } else if (activePlot === "ds") {
+    const e = PAYLOAD.ensembles[ensSel.value];
+    const sMax = Math.max(...e.sigma);
+    ctx2.strokeStyle = e.kind === "collapse" ? "#fb7185" : "#22d3ee"; ctx2.lineWidth = 2.4; ctx2.beginPath();
+    e.sigma.forEach((sg, j) => {
+      const x = mapX(sg, 0, sMax), y = mapY(e.ds[j], 1.0, 4.8);
+      if (j === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+    });
+    ctx2.stroke();
+    ctx2.fillStyle = "#94a3b8"; ctx2.fillText("Diffusion time sigma", w * 0.45, h - 8);
+    ctx2.fillText("4.8", 16, pad.t + 8); ctx2.fillText("1.0", 16, pad.t + ph);
+    document.getElementById("plotNote").textContent = `Spectral dimension flow d_s(sigma) for ${e.label}: UV peak ${e.ds_max}, IR asymptote ${e.ds_ir}.`;
+  } else {
+    const sActive = PAYLOAD.su2[Number(su2Sel.value)];
+    const pts = PAYLOAD.su2.slice(0, 6);
+    [[ "bessel_sp", "#22d3ee", true ], [ "plaq_sp", "#22d3ee", false ], [ "plaq_tl", "#f59e0b", false ]].forEach(([key, col, dash]) => {
+      ctx2.save(); if (dash) ctx2.setLineDash([5, 4]);
+      ctx2.strokeStyle = col; ctx2.lineWidth = 2; ctx2.beginPath();
+      pts.forEach((p, j) => {
+        const x = mapX(p.beta, 0, 50), y = mapY(p[key], 0.0, 1.0);
+        if (j === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+      });
+      ctx2.stroke(); ctx2.restore();
+    });
+    const ax = mapX(sActive.beta, 0, 50), ay = mapY(sActive.plaq_sp, 0.0, 1.0);
+    ctx2.fillStyle = "#34d399"; ctx2.beginPath(); ctx2.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx2.fill();
+    ctx2.fillStyle = "#94a3b8"; ctx2.fillText("beta_SU(2)", w * 0.45, h - 8);
+    ctx2.fillText("1.0", 16, pad.t + 8); ctx2.fillText("0.0", 16, pad.t + ph);
+    document.getElementById("plotNote").textContent = `Dashed: single-plaquette Bessel I2/I1; solid: dynamical SU(2) sp (cyan) & tl (amber). Green dot = selected operating point.`;
+  }
+  ctx2.restore();
+}
+
+function tick() {
+  if (chkSpin.checked && !dragging) yaw += 0.008;
+  pulse += 0.14;
+  draw3D();
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener("resize", () => { draw3D(); draw2D(); });
+updateTelemetry();
+draw2D();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
