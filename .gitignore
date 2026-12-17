@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+build/
+runs/
+*.aux
+*.log
+*.out
+papers/*/main.pdf
+.DS_Store

@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "hygiene": "clean",
+  "sympy": {
+    "V41_alpha1": 0.02329237476562281,
+    "V32_alpha1": 0.02329237476562281,
+    "alpha_E_min_bound": "7/12",
+    "AJL_Delta_alpha1_zero": true,
+    "all_7_pachner_moves_preserve_DS_and_chi": true,
+    "rj_gaussian_norm": 1,
+    "s4_volume_exact": "8*pi**2*R0**4/3"
+  },
+  "cpp_bench": {
+    "geom_alpha1": {
+      "v41": 0.0232923747656228,
+      "v32": 0.0232923747656228,
+      "area_sp": 0.433012701892219,
+      "area_tl": 0.433012701892219
+    },
+    "geom_alpha1p5": {
+      "v41": 0.03125,
+      "v32": 0.0345481748995354,
+      "area_tl": 0.559016994374947
+    },
+    "stress_pure": {
+      "manifold_ok": 1,
+      "all_7_acc": 1,
+      "max_dS_err": 1.97175609173428e-13,
+      "max_rej_err": 0,
+      "rebuild_err": 0
+    },
+    "stress_nf15": {
+      "manifold_ok": 1,
+      "all_7_acc": 1,
+      "max_dS_err": 2.28306262783917e-12,
+      "max_rej_err": 0,
+      "rebuild_err": 1.36424205265939e-12,
+      "max_sc_dS_err": 9.59665680255739e-12,
+      "max_zm_dS_err": 5.99002618340005e-12,
+      "acc_sc": 12500,
+      "acc_zm": 451,
+      "acc_cnt": [
+        11,
+        11,
+        169,
+        165,
+        120,
+        119,
+        8
+      ]
+    },
+    "rj_gauss_bench": {
+      "rj_exact_log_err": 7.105427357601e-15,
+      "rj_mc_log_err": 0.00451194468453053
+    },
+    "sd_gather_err": 2.22044604925031e-16,
+    "cuda_sd_err": -1,
+    "metal_sd_err": -1,
+    "sym_inv_err": 9.09494701772928e-13,
+    "resume_err": 2.27373675443232e-12,
+    "ajl_phase_B": {
+      "max_ord": 1079.67642857143,
+      "peak_conc": 21.3721503313992,
+      "stalk_min": 5.27464285714286,
+      "cos3_r2": 0.402861034352013,
+      "dS_58": 2.00524073407106,
+      "kappa4": 1.25171666666667
+    },
+    "ajl_phase_A": {
+      "max_ord": 226.830714285714,
+      "peak_conc": 1.26069272412488,
+      "cos3_r2": 0.896593786215454,
+      "stalk_min": 16.4475,
+      "dS_58": 1.3526489668148,
+      "kappa4": 0.633816666666668
+    },
+    "ajl_phase_C": {
+      "max_ord": 466.998055555556,
+      "peak_conc": 2.81008192875351,
+      "cos3_r2": 0.952775139252833,
+      "cos3_r2_stalk": 0.977965322575242,
+      "stalk_min": 8.71888888888889,
+      "dS_58": 2.44905339418774,
+      "n32_over_n41": 1.31655782263267,
+      "kappa4": 0.296816666666667,
+      "acc": [
+        0.0787798206545547,
+        0.0787816230733412,
+        0.00442915755993635,
+        0.00443041456942835,
+        0.0240878029903759,
+        0.0240803598682241,
+        0.0421079658642658
+      ]
+    },
+    "ajl_phase_C_nf15": {
+      "cos3_r2": 0.103300532361035,
+      "cos3_r2_stalk": 0.101560839851035,
+      "peak_conc": 2.16354495457982,
+      "max_ord": 201.308571428571,
+      "dS_58": 2.25824408952594,
+      "acc28": 0.00201673554226011,
+      "acc82": 0.00201305839494796,
+      "mean_phi": 5.05610139507022,
+      "kappa4": -1.78358
+    }
+  },
+  "live_resume": {
+    "sym_inv_err": 9.09494701772928e-13,
+    "bench_resume_err": 2.27373675443232e-12,
+    "cli_resume_S_diff": 0.0,
+    "cli_resume_N4_diff": 0,
+    "cli_history_sweeps_match": true
+  },
+  "gpu_backends": {
+    "cuda_gpu": "none",
+    "metal_gpu": "none"
+  },
+  "report_sha256_16": "de4ac4295487f6a0"
+}

@@ -1,0 +1,1946 @@
+{
+  "caveats": {
+    "campaign_a1_a3": "At N41=8k, ajl_ac_k2p2 exhibits 1/N4 finite-volume hub floor ord/N4=0.0334 (vs 0.0198 at N41=24k); ajl_ac_k4p6 sits near the finite-volume A-C crossover with non-stationary N32 drift (-11.18%); ajl_ac_k5p4 sits in branched polymer Phase A (N32/N41=0.059, ds_sigma150=1.339~4/3), so its bimodal stalk cos3_r2_stalk=0.927 does not represent a de Sitter blob. At N41=24k (T=40), ajl_pure_24k_k2p2_d0p6 forms a broad droplet (min/max V3=171/369) with cos3_r2_stalk=0.605 and tridiag_leakage=0.272.",
+    "campaign_a2": "At Delta=0.0 (ajl_cb_d0p0), per-replica hub nucleation splits across replicas [0.0355, 0.0404, 0.0732, 0.0322], driving the large SE (+/- 0.0094) at the C_dS <-> C_b onset.",
+    "campaign_b": "At identical kappa0=+3.05, samek0_k3p05_DW0 enters a collapsed hybrid polymer/hub state (N32/N41=0.035, ord/N4=0.450, ds_sigma150=1.473). At identical kappa0=-20.06, samek0_km20p06_DW0 exhibits unthermalized monotonic N32 growth (+30.16% drift) with C_b onset ord/N4=0.0458, while samek0_km20p06_DW1 avoids vertex hubs (ord/N4=0.0241) yet sits unshifted in a high-N32 (2.40), low-N0 (0.0282), flattened-profile (R2_stalk=0.195) boundary regime.",
+    "campaign_c": "Matched ds_at_sigma150 compares all beta_SU(2) in [0, 48] at identical diffusion horizon sigma=150 (sd_max=400 for beta<=4 vs sd_max=150 for beta>=12). Single-plaquette linear valence estimates k_eff are restricted to beta<=4.0. For beta>=24 at fixed kappa0=15.10, cooperative gauge ordering (<P_sp>=0.736, 0.894) renormalizes the effective bare couplings, swelling N32/N41 (2.23->2.78), halving N0/N4 (0.047->0.031), broadening the S^4 droplet (R2_stalk=0.131, 0.457), and leaving beta=48 non-stationary in N32 (+10.44% drift) despite equilibrated plaquettes (+0.63% drift).",
+    "campaign_c2": "Retuning bare kappa0 at fixed beta_SU(2)=24.0 (kappa0=15.10 -> 17.5 -> 20.0 -> 23.0) provides strong single-volume (N_41=12k, 4 replicas) indication of centered stationary C_dS restoration at kappa0=17.50 (N32/N41=1.448, N0/N4=0.0688, R2_stalk=0.602, ord/N4=0.0257, drift=+2.35%, <P_sp>=0.6706 = 1.81x Bessel), crosses the non-stationary C_dS <-> A transition at kappa0=20.0 (+33.81% N32 drift, N32/N41=0.327), and enters branched-polymer Phase A at kappa0=23.0 (N32/N41=0.035, d_S(150)=1.260, P_sp=P_tl=0.509). The exact upper C_dS window edge inside kappa0 in (17.5, 20.0), multi-volume FSS, and beta_SU(2)=48.0 retuning remain open."
+  },
+  "gate1_published_ajl_pure_cdt": {
+    "a1_cdS_to_A_scan": [
+      {
+        "N0_over_N4": [
+          0.07589559998875298,
+          2.854143919745099e-05
+        ],
+        "N32_over_N41": [
+          1.281457823296904,
+          0.0007598788946050935
+        ],
+        "N4": [
+          18332.800000000003,
+          5.450451529461185
+        ],
+        "N41": [
+          8035.565624999999,
+          2.624317247518965
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.7415968419582024,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.684554451,
+        "ds_peak": 2.693243468,
+        "ds_peak_sigma": 125,
+        "ds_sd_max": 150,
+        "ds_tail": 2.684554451,
+        "elapsed_sec": 140.9547165,
+        "kappa0": 2.2,
+        "kappa4_final": 0.31390375,
+        "max_ord_over_N4": [
+          0.0334144322815103,
+          0.001030372680495717
+        ],
+        "n32_drift_pct": 2.421163061466643,
+        "n32_quartiles": [
+          10134.175,
+          10287.4375,
+          10386.25,
+          10381.075
+        ],
+        "n32_rep_drifts_pct": [
+          3.1255841776647872,
+          0.8186604474999992,
+          1.487025985029837,
+          4.289989026915888
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.03516555875546738,
+          0.031243448966655048,
+          0.0351851717033214,
+          0.032063549700597375
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k2p2",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.10398433248829184,
+          0.0002912060475004043
+        ],
+        "N32_over_N41": [
+          0.6848865611935562,
+          0.004541827188442994
+        ],
+        "N4": [
+          13552.709375,
+          40.259375970270746
+        ],
+        "N41": [
+          8043.703125,
+          3.122621490664163
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.9072083065509655,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.345072836,
+        "ds_peak": 2.345072836,
+        "ds_peak_sigma": 150,
+        "ds_sd_max": 150,
+        "ds_tail": 2.345072836,
+        "elapsed_sec": 142.9057497,
+        "kappa0": 3.6,
+        "kappa4_final": 0.42514125,
+        "max_ord_over_N4": [
+          0.04249268852671576,
+          0.00399629237030229
+        ],
+        "n32_drift_pct": 0.8355605764196855,
+        "n32_quartiles": [
+          5435.875,
+          5525.75,
+          5539.6125,
+          5534.7875
+        ],
+        "n32_rep_drifts_pct": [
+          1.0952014511075698,
+          0.2983828899321743,
+          3.5981227185816262,
+          -1.5900341593016272
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.05439856594261733,
+          0.0391682854428112,
+          0.03920738876431948,
+          0.03719651395711504
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k3p6",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.1346675784622187,
+          0.000982723711855472
+        ],
+        "N32_over_N41": [
+          0.3045014241571524,
+          0.009599132113542484
+        ],
+        "N4": [
+          10442.462500000001,
+          78.4869382710695
+        ],
+        "N41": [
+          8004.940625000001,
+          2.604645164373024
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.7717709083776365,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 1.763642624,
+        "ds_peak": 2.235616796,
+        "ds_peak_sigma": 6,
+        "ds_sd_max": 150,
+        "ds_tail": 1.763642624,
+        "elapsed_sec": 120.2590625,
+        "kappa0": 4.2,
+        "kappa4_final": 0.4978375,
+        "max_ord_over_N4": [
+          0.051350259430713446,
+          0.002098541271937541
+        ],
+        "n32_drift_pct": 6.110949382484656,
+        "n32_quartiles": [
+          2338.4875,
+          2424.6625,
+          2491.4875,
+          2495.45
+        ],
+        "n32_rep_drifts_pct": [
+          6.38941789568479,
+          10.225710831801553,
+          -3.462479083537133,
+          11.5280969464513
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": true,
+        "rep_max_ord_over_N4": [
+          0.050845192498896206,
+          0.05722008065836957,
+          0.04729924839042463,
+          0.0500365161751634
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k4p2",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.1585050523316457,
+          0.0001915178043235786
+        ],
+        "N32_over_N41": [
+          0.10883429718594834,
+          0.0012570802966728502
+        ],
+        "N4": [
+          8876.209375,
+          8.70630514908336
+        ],
+        "N41": [
+          8005.021874999999,
+          1.9703358361688559
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.8369548401029496,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 1.405940141,
+        "ds_peak": 2.208759674,
+        "ds_peak_sigma": 6,
+        "ds_sd_max": 150,
+        "ds_tail": 1.405940141,
+        "elapsed_sec": 103.260815,
+        "kappa0": 4.6,
+        "kappa4_final": 0.55149,
+        "max_ord_over_N4": [
+          0.06468612534908016,
+          0.0014741340236635407
+        ],
+        "n32_drift_pct": -11.184149710869852,
+        "n32_quartiles": [
+          945.65,
+          867.5,
+          870.2,
+          801.4
+        ],
+        "n32_rep_drifts_pct": [
+          -12.781347062077183,
+          -12.587859424920127,
+          -12.155099064057367,
+          -7.179848365579817
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": true,
+        "rep_max_ord_over_N4": [
+          0.06165102633743734,
+          0.06486277140774369,
+          0.06864007428100476,
+          0.06359062937013488
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k4p6",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.16404979211163423,
+          0.0002087651056741926
+        ],
+        "N32_over_N41": [
+          0.07288335632035212,
+          0.0013719511734314746
+        ],
+        "N4": [
+          8585.38125,
+          11.191824699492331
+        ],
+        "N41": [
+          8002.174999999999,
+          2.409135175050724
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.879909166038567,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 1.348861316,
+        "ds_peak": 2.204909275,
+        "ds_peak_sigma": 6,
+        "ds_sd_max": 150,
+        "ds_tail": 1.348861316,
+        "elapsed_sec": 98.79825542,
+        "kappa0": 5.0,
+        "kappa4_final": 0.61777875,
+        "max_ord_over_N4": [
+          0.08196902091324154,
+          0.005081174415666801
+        ],
+        "n32_drift_pct": -0.41122044353062387,
+        "n32_quartiles": [
+          573.85,
+          598.65,
+          583.05,
+          577.275
+        ],
+        "n32_rep_drifts_pct": [
+          0.03317189676904858,
+          -2.673314910489013,
+          2.453987730061335,
+          -1.1159083361009634
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.07682627648476605,
+          0.0747141373919547,
+          0.07939605465960856,
+          0.09693961511663685
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k5p0",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.16650505248425873,
+          2.8564833638778996e-05
+        ],
+        "N32_over_N41": [
+          0.05882061528068491,
+          0.0001399023361941588
+        ],
+        "N4": [
+          8476.4125,
+          2.9519017528254454
+        ],
+        "N41": [
+          8005.540625,
+          2.2878265648044787
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.9269509087599777,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 1.339287696,
+        "ds_peak": 2.188137562,
+        "ds_peak_sigma": 6,
+        "ds_sd_max": 150,
+        "ds_tail": 1.339287696,
+        "elapsed_sec": 96.75520046,
+        "kappa0": 5.4,
+        "kappa4_final": 0.6802725,
+        "max_ord_over_N4": [
+          0.08545457922324327,
+          0.004798201094255733
+        ],
+        "n32_drift_pct": 1.0133430226690012,
+        "n32_quartiles": [
+          471.725,
+          459.475,
+          481.175,
+          471.1125
+        ],
+        "n32_rep_drifts_pct": [
+          10.665865797151199,
+          -1.2910423971947682,
+          -3.0295913574448172,
+          -1.528297381198764
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.09701351534142327,
+          0.08700852727143679,
+          0.08410751237082975,
+          0.07368876190928327
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k5p4",
+        "slices": 28,
+        "target_n41": 8000
+      }
+    ],
+    "a1_n0n4_jump_k2p2_to_k5p4": 0.09060945249550575,
+    "a2_cdS_to_Cb_B_scan": [
+      {
+        "N0_over_N4": [
+          0.07589559998875298,
+          2.854143919745099e-05
+        ],
+        "N32_over_N41": [
+          1.281457823296904,
+          0.0007598788946050935
+        ],
+        "N4": [
+          18332.800000000003,
+          5.450451529461185
+        ],
+        "N41": [
+          8035.565624999999,
+          2.624317247518965
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.7415968419582024,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.684554451,
+        "ds_peak": 2.693243468,
+        "ds_peak_sigma": 125,
+        "ds_sd_max": 150,
+        "ds_tail": 2.684554451,
+        "elapsed_sec": 140.9547165,
+        "kappa0": 2.2,
+        "kappa4_final": 0.31390375,
+        "max_ord_over_N4": [
+          0.0334144322815103,
+          0.001030372680495717
+        ],
+        "n32_drift_pct": 2.421163061466643,
+        "n32_quartiles": [
+          10134.175,
+          10287.4375,
+          10386.25,
+          10381.075
+        ],
+        "n32_rep_drifts_pct": [
+          3.1255841776647872,
+          0.8186604474999992,
+          1.487025985029837,
+          4.289989026915888
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.03516555875546738,
+          0.031243448966655048,
+          0.0351851717033214,
+          0.032063549700597375
+        ],
+        "replicas": 4,
+        "run_id": "ajl_ac_k2p2",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.07489787731333,
+          6.059631184364564e-05
+        ],
+        "N32_over_N41": [
+          1.20313008536408,
+          0.003547132311184661
+        ],
+        "N4": [
+          17620.815625,
+          32.51844523649599
+        ],
+        "N41": [
+          7998.109375,
+          1.962588738705119
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.6380544199249285,
+        "delta": 0.2,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.657364766,
+        "ds_peak": 2.685194576,
+        "ds_peak_sigma": 108,
+        "ds_sd_max": 150,
+        "ds_tail": 2.657364766,
+        "elapsed_sec": 130.868546,
+        "kappa0": 2.2,
+        "kappa4_final": 0.72890625,
+        "max_ord_over_N4": [
+          0.03353804871496287,
+          0.0015451799001304503
+        ],
+        "n32_drift_pct": 1.1187373743340188,
+        "n32_quartiles": [
+          9581.9625,
+          9597.8,
+          9595.6125,
+          9715.45
+        ],
+        "n32_rep_drifts_pct": [
+          2.9019214100537756,
+          -2.0504768823377852,
+          2.057765174081935,
+          1.594447496669996
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.03710827264793401,
+          0.03509143490914343,
+          0.030548591270445895,
+          0.03140389603232811
+        ],
+        "replicas": 4,
+        "run_id": "ajl_cb_d0p2",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.06974202707054739,
+          0.0003052677893951882
+        ],
+        "N32_over_N41": [
+          1.214415201957036,
+          0.0124801601174492
+        ],
+        "N4": [
+          17866.378125,
+          104.92329655899779
+        ],
+        "N41": [
+          8068.18125,
+          3.0637688697910908
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.6290004587746765,
+        "delta": 0.0,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.694644738,
+        "ds_peak": 2.761759826,
+        "ds_peak_sigma": 95,
+        "ds_sd_max": 150,
+        "ds_tail": 2.694644738,
+        "elapsed_sec": 128.3809995,
+        "kappa0": 2.2,
+        "kappa4_final": 0.928405,
+        "max_ord_over_N4": [
+          0.045336901603293234,
+          0.009436498013522941
+        ],
+        "n32_drift_pct": 2.7589206472354944,
+        "n32_quartiles": [
+          9602.5,
+          9807.875,
+          9855.7,
+          9926.7125
+        ],
+        "n32_rep_drifts_pct": [
+          0.7108914219356377,
+          0.1907718422290086,
+          7.445050610733283,
+          3.0675348663214264
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.035543755382150106,
+          0.04035679842778172,
+          0.07320203146795728,
+          0.03224502113528381
+        ],
+        "replicas": 4,
+        "run_id": "ajl_cb_d0p0",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      {
+        "N0_over_N4": [
+          0.0557675840367683,
+          3.2720597643332635e-05
+        ],
+        "N32_over_N41": [
+          0.05847346109529004,
+          0.0007422724110270128
+        ],
+        "N4": [
+          8497.228125,
+          2.8010060274164803
+        ],
+        "N41": [
+          8027.85625,
+          3.6336122551579493
+        ],
+        "alpha_R2": 0.0,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.43480793964299225,
+        "delta": -0.1,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 2.212834628,
+        "ds_peak": 2.700676508,
+        "ds_peak_sigma": 65,
+        "ds_sd_max": 150,
+        "ds_tail": 2.212834628,
+        "elapsed_sec": 59.479956,
+        "kappa0": 2.2,
+        "kappa4_final": 1.1146625,
+        "max_ord_over_N4": [
+          0.4558296615315295,
+          0.00040030366445435527
+        ],
+        "n32_drift_pct": -1.913054018019469,
+        "n32_quartiles": [
+          461.8375,
+          494.4875,
+          461.1,
+          460.0625
+        ],
+        "n32_rep_drifts_pct": [
+          3.4440243301002904,
+          0.04158695832986941,
+          -3.4266677242801715,
+          -7.390209349913422
+        ],
+        "n_fields": 0,
+        "n_prod_blocks": 160,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.4550716187768056,
+          0.45696050122373055,
+          0.455642889188477,
+          0.45564363693710475
+        ],
+        "replicas": 4,
+        "run_id": "ajl_cb_dm0p1",
+        "slices": 28,
+        "target_n41": 8000
+      }
+    ],
+    "a3_pure_24k_minisuperspace": {
+      "N0_over_N4": [
+        0.07213009021489858,
+        7.145469040200347e-05
+      ],
+      "N32_over_N41": [
+        1.3105598211090754,
+        0.002165151162838066
+      ],
+      "N4": [
+        55552.82968750001,
+        54.97563122405177
+      ],
+      "N41": [
+        24043.0125,
+        1.361943215745521
+      ],
+      "alpha_R2": 0.0,
+      "beta_su2": 0.0,
+      "c_far": 0.0016711289263529685,
+      "cos3_r2_stalk": 0.6048031036758713,
+      "delta": 0.6,
+      "dewitt_measure": false,
+      "ds_at_sigma150": 2.904720346,
+      "ds_peak": 2.931385342,
+      "ds_peak_sigma": 212,
+      "ds_sd_max": 350,
+      "ds_tail": 2.837741956,
+      "elapsed_sec": 929.909851,
+      "gamma_N3": [
+        14.41798929666382,
+        1.6235236437540204
+      ],
+      "gamma_N41": [
+        28.83597859332764,
+        3.2470472875080407
+      ],
+      "k1_meas": [
+        0.03467889937438746,
+        0.003904983691915507
+      ],
+      "kappa0": 2.2,
+      "kappa4_final": 0.313835,
+      "max_ord_over_N4": [
+        0.01977790621874586,
+        0.0003316954782794919
+      ],
+      "n32_drift_pct": 1.1532138852554465,
+      "n32_quartiles": [
+        31242.70625,
+        31599.3,
+        31565.69375,
+        31631.56875
+      ],
+      "n32_rep_drifts_pct": [
+        0.7490523636267047,
+        1.0084980096544696,
+        1.434353224550806,
+        1.419039121755758
+      ],
+      "n_fields": 0,
+      "n_prod_blocks": 320,
+      "non_stationary_n32": false,
+      "rep_max_ord_over_N4": [
+        0.01901874412106187,
+        0.019671606296099493,
+        0.020633794212370486,
+        0.0197874802454516
+      ],
+      "replicas": 4,
+      "run_id": "ajl_pure_24k_k2p2_d0p6",
+      "slices": 40,
+      "target_n41": 24000,
+      "tridiag_leakage": 0.2721547638387911
+    },
+    "published_ajl_references": {
+      "Gamma_N41_AJL_1_over_k1": 26.3,
+      "Gamma_N41_AJL_exact_inv": 26.315789473684212,
+      "Gamma_N41_measured_24k": [
+        28.83597859332764,
+        3.2470472875080407
+      ],
+      "dS_branched_polymer_exact": 1.3333333333333333,
+      "dS_branched_polymer_measured_k5p4": 1.339287696,
+      "finite_volume_dS_note": "8k pure CDT gives d_S(150)=2.68-2.69 and 24k gives d_S_peak=2.931; asymptotic continuum d_S->4 (PRL 95, 171301 (2005)) requires N_4 >= 1.6e5-3.6e5.",
+      "gamma_comparison_caveat": "z=0.78 uses only our 24k statistical SE (+/-3.25) against the central published AJL value k_1=0.038 (Gamma_AJL=1/k_1~26.3, no published SE quoted) under the symmetric (V_{t+1}+V_t) N_41-unit convention; convention normalization should be verified directly against the original AJL sources.",
+      "k1_AJL_PRD78_063544_2008": 0.038,
+      "k1_measured_24k": [
+        0.03467889937438746,
+        0.003904983691915507
+      ],
+      "kappa0_c_8k_bracket_observed": [
+        4.2,
+        4.6
+      ],
+      "kappa0_c_Delta0p6_inf_vol_PRD85_124044_2012": 4.71,
+      "kappa0_c_single_volume_caveat": "The observed C_dS <-> A crossover bracket [4.2, 4.6] vs infinite-volume 4.71 is a single-volume (N_41=8k) check; multi-volume FSS of kappa0_c was not performed.",
+      "z_score_Gamma_vs_26p3": 0.7810106748626641
+    }
+  },
+  "gate2_sympy_scipy_checks": {
+    "bessel_strong_weak_limits_verified": true,
+    "single_plaquette_bessel_reference": [
+      {
+        "beta_eff_sp_k5p5": 0.06832429931249358,
+        "beta_eff_tl_k4p5": 0.05590169943749474,
+        "beta_su2": 1.0,
+        "i2_i1_sp": 0.017077753378755355,
+        "i2_i1_tl": 0.013973605497934524
+      },
+      {
+        "beta_eff_sp_k5p5": 0.15031345848748587,
+        "beta_eff_tl_k4p5": 0.12298373876248844,
+        "beta_su2": 2.2,
+        "i2_i1_sp": 0.0375430373925449,
+        "i2_i1_tl": 0.030726576644613948
+      },
+      {
+        "beta_eff_sp_k5p5": 0.2732971972499743,
+        "beta_eff_tl_k4p5": 0.22360679774997896,
+        "beta_su2": 4.0,
+        "i2_i1_sp": 0.06811265223920664,
+        "i2_i1_tl": 0.055785600297970896
+      },
+      {
+        "beta_eff_sp_k5p5": 0.8198915917499229,
+        "beta_eff_tl_k4p5": 0.6708203932499369,
+        "beta_su2": 12.0,
+        "i2_i1_sp": 0.199462627301457,
+        "i2_i1_tl": 0.16464649124564926
+      },
+      {
+        "beta_eff_sp_k5p5": 1.6397831834998458,
+        "beta_eff_tl_k4p5": 1.3416407864998738,
+        "beta_su2": 24.0,
+        "i2_i1_sp": 0.37056466326835835,
+        "i2_i1_tl": 0.3127817290159069
+      },
+      {
+        "beta_eff_sp_k5p5": 3.2795663669996915,
+        "beta_eff_tl_k4p5": 2.6832815729997477,
+        "beta_su2": 48.0,
+        "i2_i1_sp": 0.5968680207783306,
+        "i2_i1_tl": 0.5308947730315078
+      }
+    ],
+    "sympy_gamma_n41_ratio": 2,
+    "sympy_kin_action_identity_verified": true
+  },
+  "gate3_controls_and_high_beta_su2": {
+    "campaign_b_same_kappa0_controls": {
+      "samek0_k3p05_DW0": {
+        "N0_over_N4": [
+          0.17220510850397777,
+          2.7331124910796475e-05
+        ],
+        "N32_over_N41": [
+          0.03491626836209093,
+          6.6789151198735595e-06
+        ],
+        "N4": [
+          8299.727499999999,
+          1.5342445209286528
+        ],
+        "N41": [
+          8019.72,
+          1.5343782671384876
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.4535549397044424,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 1.473392899,
+        "ds_peak": 2.130065822,
+        "ds_peak_sigma": 5,
+        "ds_sd_max": 150,
+        "ds_tail": 1.473392899,
+        "elapsed_sec": 242.0976094,
+        "kappa0": 3.05,
+        "kappa4_final": 2.97761375,
+        "max_ord_over_N4": [
+          0.44962035047185567,
+          0.011347637357614805
+        ],
+        "n32_drift_pct": -0.005410962610243442,
+        "n32_quartiles": [
+          280.01,
+          280.01,
+          280.01,
+          280.0
+        ],
+        "n32_rep_drifts_pct": [
+          -0.010821339681842772,
+          0.0,
+          -0.010821339681842772,
+          0.0
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.46353772847545044,
+          0.46356521013207436,
+          0.41608155689326276,
+          0.45529690638663517
+        ],
+        "replicas": 4,
+        "run_id": "samek0_k3p05_DW0",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      "samek0_k3p05_DW1": {
+        "N0_over_N4": [
+          0.06724410656916524,
+          0.00020021189224425282
+        ],
+        "N32_over_N41": [
+          1.499060899655536,
+          0.007391412123963955
+        ],
+        "N4": [
+          20601.6625,
+          68.59508271674261
+        ],
+        "N41": [
+          8243.635,
+          3.8364795060053143
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.494662907598463,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.366228538,
+        "ds_peak": 2.668852933,
+        "ds_peak_sigma": 17,
+        "ds_sd_max": 150,
+        "ds_tail": 2.366228538,
+        "elapsed_sec": 360.6146723,
+        "kappa0": 3.05,
+        "kappa4_final": -0.05948625,
+        "max_ord_over_N4": [
+          0.025568327155921253,
+          0.0005568057973213527
+        ],
+        "n32_drift_pct": 4.491536392069056,
+        "n32_quartiles": [
+          11973.77,
+          12355.78,
+          12471.4,
+          12631.16
+        ],
+        "n32_rep_drifts_pct": [
+          1.5796104989098534,
+          4.437463985762573,
+          6.343866725868403,
+          5.673264389788775
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.025256588204115756,
+          0.025778804532355794,
+          0.02428221124026665,
+          0.02695570464694681
+        ],
+        "replicas": 4,
+        "run_id": "samek0_k3p05_DW1",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      "samek0_km20p06_DW0": {
+        "N0_over_N4": [
+          0.07478995570658159,
+          0.0011679888228132641
+        ],
+        "N32_over_N41": [
+          1.140714610424816,
+          0.030715059958853413
+        ],
+        "N4": [
+          17609.199999999997,
+          289.1646358334068
+        ],
+        "N41": [
+          8220.9825,
+          17.131392420057686
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.9733442772541699,
+        "delta": 0.6,
+        "dewitt_measure": false,
+        "ds_at_sigma150": 3.282836759,
+        "ds_peak": 3.306516467,
+        "ds_peak_sigma": 129,
+        "ds_sd_max": 150,
+        "ds_tail": 3.282836759,
+        "elapsed_sec": 496.5949323,
+        "kappa0": -20.06,
+        "kappa4_final": -0.62317125,
+        "max_ord_over_N4": [
+          0.04582620196371407,
+          0.0023554244284958547
+        ],
+        "n32_drift_pct": 30.160675368641193,
+        "n32_quartiles": [
+          8024.26,
+          8919.81,
+          9813.89,
+          10794.91
+        ],
+        "n32_rep_drifts_pct": [
+          27.073718250604383,
+          22.09082209291766,
+          42.280421403679405,
+          29.338370570020373
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": true,
+        "rep_max_ord_over_N4": [
+          0.041150992694549936,
+          0.046093315326074996,
+          0.052209466640357166,
+          0.043851033193874185
+        ],
+        "replicas": 4,
+        "run_id": "samek0_km20p06_DW0",
+        "slices": 28,
+        "target_n41": 8000
+      },
+      "samek0_km20p06_DW1": {
+        "N0_over_N4": [
+          0.028225889125592398,
+          0.00031464307990704217
+        ],
+        "N32_over_N41": [
+          2.3958747559153575,
+          0.03737452376243649
+        ],
+        "N4": [
+          27425.7925,
+          509.0633454750502
+        ],
+        "N41": [
+          8074.214999999999,
+          62.05686807276047
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 0.0,
+        "cos3_r2_stalk": 0.1946966211460195,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.77785657,
+        "ds_peak": 3.516016881,
+        "ds_peak_sigma": 63,
+        "ds_sd_max": 150,
+        "ds_tail": 2.77785657,
+        "elapsed_sec": 432.5691176,
+        "kappa0": -20.06,
+        "kappa4_final": -0.389185,
+        "max_ord_over_N4": [
+          0.024053611349574452,
+          0.0024229973425737516
+        ],
+        "n32_drift_pct": 1.5467317783969385,
+        "n32_quartiles": [
+          19237.26,
+          19230.3,
+          19390.05,
+          19548.7
+        ],
+        "n32_rep_drifts_pct": [
+          1.4131269387880425,
+          2.0854512277641124,
+          0.9474013897817848,
+          1.7995551774266114
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "rep_max_ord_over_N4": [
+          0.016945212212969882,
+          0.02742473191725724,
+          0.02503523999502417,
+          0.026809261273046517
+        ],
+        "replicas": 4,
+        "run_id": "samek0_km20p06_DW1",
+        "slices": 28,
+        "target_n41": 8000
+      }
+    },
+    "campaign_c2_b24_kappa0_retuning": [
+      {
+        "N0_over_N4": [
+          0.047422502724123974,
+          0.00018230142866273067
+        ],
+        "N32_over_N41": [
+          2.2326503620692875,
+          0.007608794075944629
+        ],
+        "N4": [
+          39506.6275,
+          106.77783792958412
+        ],
+        "N41": [
+          12220.895,
+          6.208408948085449
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 24.0,
+        "classified_regime": "broadened_shifted_C",
+        "coop_ratio_sp": 1.9856484997252282,
+        "coop_ratio_tl": 2.0228551932826377,
+        "cos3_r2_stalk": 0.13054802503571838,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 3.240485739,
+        "ds_peak": 3.26604075,
+        "ds_peak_sigma": 119,
+        "ds_sd_max": 150,
+        "ds_tail": 3.240485739,
+        "elapsed_sec": 1341.549174,
+        "kappa0": 15.1,
+        "kappa4_final": -2.0690275,
+        "max_ord_over_N4": [
+          0.02363081031366212,
+          0.0010757456708836675
+        ],
+        "mean_plaq_sp": [
+          0.7358111676700001,
+          0.0005745216602464042
+        ],
+        "mean_plaq_tl": [
+          0.6327121449037499,
+          0.00021410858144459504
+        ],
+        "n32_drift_pct": 3.6075633145296457,
+        "n32_quartiles": [
+          26763.47,
+          27077.75,
+          27470.72,
+          27830.99
+        ],
+        "n32_rep_drifts_pct": [
+          4.798574400178191,
+          2.2638020554393656,
+          3.070221166529917,
+          4.295779356551037
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 0.5506967601479656,
+        "rep_max_ord_over_N4": [
+          0.025155194271874105,
+          0.020451340052422818,
+          0.024253034138630555,
+          0.024663672791720995
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b24p0",
+        "single_plaq_bessel_sp": 0.37056466326835835,
+        "single_plaq_bessel_tl": 0.3127817290159069,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.06878002279747242,
+          0.00028180473527517525
+        ],
+        "N32_over_N41": [
+          1.4481727326571314,
+          0.010962282182816724
+        ],
+        "N4": [
+          29635.1725,
+          148.49826768770748
+        ],
+        "N41": [
+          12104.912499999999,
+          6.9791981093817546
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 24.0,
+        "classified_regime": "C_dS_restored",
+        "coop_ratio_sp": 1.8095318893389658,
+        "coop_ratio_tl": 1.953833072072348,
+        "cos3_r2_stalk": 0.6017184679507821,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.935515565,
+        "ds_peak": 2.935515565,
+        "ds_peak_sigma": 150,
+        "ds_sd_max": 150,
+        "ds_tail": 2.935515565,
+        "elapsed_sec": 883.2093755,
+        "kappa0": 17.5,
+        "kappa4_final": -1.927405833,
+        "max_ord_over_N4": [
+          0.02570126923196991,
+          0.0010442184738281713
+        ],
+        "mean_plaq_sp": [
+          0.6705485752462501,
+          0.000973085678121377
+        ],
+        "mean_plaq_tl": [
+          0.61112328649125,
+          0.0003116365787435094
+        ],
+        "n32_drift_pct": 2.3526422786447387,
+        "n32_quartiles": [
+          17306.74,
+          17436.65,
+          17615.79,
+          17761.86
+        ],
+        "n32_rep_drifts_pct": [
+          1.9444517480433703,
+          1.9538893358111111,
+          1.9863691967146269,
+          3.502319548114489
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 0.46904895438545885,
+        "rep_max_ord_over_N4": [
+          0.02455947535942696,
+          0.024090083944108043,
+          0.028720264252802222,
+          0.025435253371542416
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b24p0_k17p5",
+        "single_plaq_bessel_sp": 0.37056466326835835,
+        "single_plaq_bessel_tl": 0.3127817290159069,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.1298232952374745,
+          0.001007973061458826
+        ],
+        "N32_over_N41": [
+          0.32734361972300874,
+          0.010628678979944258
+        ],
+        "N4": [
+          15970.7175,
+          128.8785731722564
+        ],
+        "N41": [
+          12031.83,
+          2.0979553538305424
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 24.0,
+        "classified_regime": "C_dS_to_A_crossover_nonstationary",
+        "coop_ratio_sp": 1.4722047972600982,
+        "coop_ratio_tl": 1.766220392777978,
+        "cos3_r2_stalk": 0.46169192369486667,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 1.861544469,
+        "ds_peak": 2.297347532,
+        "ds_peak_sigma": 7,
+        "ds_sd_max": 150,
+        "ds_tail": 1.861544469,
+        "elapsed_sec": 646.0220568,
+        "kappa0": 20.0,
+        "kappa4_final": -1.7142625,
+        "max_ord_over_N4": [
+          0.03798105585347188,
+          0.0016912944729292397
+        ],
+        "mean_plaq_sp": [
+          0.5455470749587501,
+          0.0012977248373400388
+        ],
+        "mean_plaq_tl": [
+          0.5524414682762502,
+          0.0010424807280523427
+        ],
+        "n32_drift_pct": 33.813023391439835,
+        "n32_quartiles": [
+          3237.89,
+          3785.03,
+          4241.98,
+          4490.65
+        ],
+        "n32_rep_drifts_pct": [
+          37.42759780413371,
+          23.802653808918166,
+          39.27678159150376,
+          34.49910882561123
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": true,
+        "plaq_sp_drift_pct": 2.0085172808244507,
+        "rep_max_ord_over_N4": [
+          0.037889841013405784,
+          0.03596357696202237,
+          0.0427786558551245,
+          0.035292149583334875
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b24p0_k20p0",
+        "single_plaq_bessel_sp": 0.37056466326835835,
+        "single_plaq_bessel_tl": 0.3127817290159069,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.1681513873210489,
+          9.74177549878477e-05
+        ],
+        "N32_over_N41": [
+          0.03513405883344971,
+          0.0005813780458498391
+        ],
+        "N4": [
+          12427.0,
+          5.921878924800858
+        ],
+        "N41": [
+          12005.22,
+          1.222177019365748
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 24.0,
+        "classified_regime": "Phase_A_branched_polymer",
+        "coop_ratio_sp": 1.3724847058654437,
+        "coop_ratio_tl": 1.6278372752164703,
+        "cos3_r2_stalk": 0.3991637988186141,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 1.259845203,
+        "ds_peak": 2.236007506,
+        "ds_peak_sigma": 6,
+        "ds_sd_max": 150,
+        "ds_tail": 1.259845203,
+        "elapsed_sec": 546.7118997,
+        "kappa0": 23.0,
+        "kappa4_final": -1.235744167,
+        "max_ord_over_N4": [
+          0.05648477554457322,
+          0.004163099894673949
+        ],
+        "mean_plaq_sp": [
+          0.50859433287,
+          0.00011648063152125617
+        ],
+        "mean_plaq_tl": [
+          0.5091577574987503,
+          0.00022686092575382023
+        ],
+        "n32_drift_pct": -2.9616694007867275,
+        "n32_quartiles": [
+          430.24,
+          420.64,
+          419.91,
+          416.33
+        ],
+        "n32_rep_drifts_pct": [
+          -3.707881009445932,
+          -2.7679007181203312,
+          -3.5629614576982993,
+          -1.7165460108963284
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": -0.09840448182885377,
+        "rep_max_ord_over_N4": [
+          0.05411248552382928,
+          0.05711070197009929,
+          0.047347153876416616,
+          0.0673687608079477
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b24p0_k23p0",
+        "single_plaq_bessel_sp": 0.37056466326835835,
+        "single_plaq_bessel_tl": 0.3127817290159069,
+        "slices": 32,
+        "target_n41": 12000
+      }
+    ],
+    "campaign_c_su2_12k_beta_0_to_48": [
+      {
+        "N0_over_N4": [
+          0.06712152275173726,
+          4.8099151359727664e-05
+        ],
+        "N32_over_N41": [
+          1.4559334283309258,
+          0.0012923552174422277
+        ],
+        "N4": [
+          29590.585714285713,
+          21.775799461256188
+        ],
+        "N41": [
+          12048.539285714285,
+          3.9544875696826622
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 0.0,
+        "coop_ratio_sp": 1.0,
+        "coop_ratio_tl": 1.0,
+        "cos3_r2_stalk": 0.8932818777883367,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.468282629,
+        "ds_peak": 2.67346697,
+        "ds_peak_sigma": 19,
+        "ds_sd_max": 400,
+        "ds_tail": 2.367716332,
+        "elapsed_sec": 511.9297768,
+        "k_sp_linear_est": null,
+        "k_tl_linear_est": null,
+        "kappa0": 15.1,
+        "kappa4_final": -0.028155,
+        "max_ord_over_N4": [
+          0.02125428508156105,
+          0.0002803801528127332
+        ],
+        "mean_plaq_sp": [
+          1.0,
+          0.0
+        ],
+        "mean_plaq_tl": [
+          1.0,
+          0.0
+        ],
+        "n32_drift_pct": 1.9056548351599423,
+        "n32_quartiles": [
+          17341.371428571427,
+          17543.185714285715,
+          17557.057142857142,
+          17726.571428571428
+        ],
+        "n32_rep_drifts_pct": [
+          1.60465314342684,
+          3.9762539435955353,
+          -0.6160866237115488,
+          2.7038456987934523
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 140,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 0.0,
+        "regime": "frozen_identity_baseline",
+        "rep_max_ord_over_N4": [
+          0.021274423342774,
+          0.020985576304647646,
+          0.020730553073397964,
+          0.022026587605424582
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b0p0",
+        "single_plaq_bessel_sp": 1.0,
+        "single_plaq_bessel_tl": 1.0,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.0666641016350439,
+          0.00010121663873416723
+        ],
+        "N32_over_N41": [
+          1.4760723043949828,
+          0.004585539997951412
+        ],
+        "N4": [
+          29891.942857142858,
+          65.52479849405903
+        ],
+        "N41": [
+          12072.296428571428,
+          4.428638152339083
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 1.0,
+        "coop_ratio_sp": 1.0011491944105015,
+        "coop_ratio_tl": 1.0004578454852917,
+        "cos3_r2_stalk": 0.6124049332152154,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.489737555,
+        "ds_peak": 2.699476898,
+        "ds_peak_sigma": 21,
+        "ds_sd_max": 400,
+        "ds_tail": 2.364282395,
+        "elapsed_sec": 938.1063318,
+        "k_sp_linear_est": 5.50524985414416,
+        "k_tl_linear_est": 4.501474213384439,
+        "kappa0": 15.1,
+        "kappa4_final": -0.1549575,
+        "max_ord_over_N4": [
+          0.02154413302526247,
+          0.0005534240165124132
+        ],
+        "mean_plaq_sp": [
+          0.017097379037482145,
+          0.00017174750990953406
+        ],
+        "mean_plaq_tl": [
+          0.013980003250125,
+          2.9345539674884572e-05
+        ],
+        "n32_drift_pct": 1.1575314898186815,
+        "n32_quartiles": [
+          17727.571428571428,
+          17731.97142857143,
+          17890.27142857143,
+          17928.77142857143
+        ],
+        "n32_rep_drifts_pct": [
+          1.850377838703669,
+          0.6751392884454273,
+          2.25719981781118,
+          -0.11831731878865329
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 140,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 1.330977774295738,
+        "regime": "strong_coupling_linear",
+        "rep_max_ord_over_N4": [
+          0.022162190797073156,
+          0.022769681445350905,
+          0.020407933719048445,
+          0.020836726139577363
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b1p0",
+        "single_plaq_bessel_sp": 0.017077753378755355,
+        "single_plaq_bessel_tl": 0.013973605497934524,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.06702159985959572,
+          4.9050143204633034e-05
+        ],
+        "N32_over_N41": [
+          1.4645673001396078,
+          0.0021296821711777273
+        ],
+        "N4": [
+          29717.760714285716,
+          27.855890310668233
+        ],
+        "N41": [
+          12057.917857142857,
+          1.9486029794261104
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 2.2,
+        "coop_ratio_sp": 0.9960302681449245,
+        "coop_ratio_tl": 1.0030778194202512,
+        "cos3_r2_stalk": 0.7158986995808818,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.533856237,
+        "ds_peak": 2.672031743,
+        "ds_peak_sigma": 24,
+        "ds_sd_max": 400,
+        "ds_tail": 2.356796257,
+        "elapsed_sec": 1046.508548,
+        "k_sp_linear_est": 5.473016478375164,
+        "k_tl_linear_est": 4.511008207777216,
+        "kappa0": 15.1,
+        "kappa4_final": -0.2980308333,
+        "max_ord_over_N4": [
+          0.021016771098886885,
+          0.0006270778870120875
+        ],
+        "mean_plaq_sp": [
+          0.037394001601071425,
+          0.00013934064701455674
+        ],
+        "mean_plaq_tl": [
+          0.030821147498928576,
+          2.5903236520819836e-05
+        ],
+        "n32_drift_pct": 2.726476571560977,
+        "n32_quartiles": [
+          17444.9,
+          17472.157142857144,
+          17764.257142857143,
+          17958.057142857142
+        ],
+        "n32_rep_drifts_pct": [
+          2.957562058767884,
+          0.7228903744042731,
+          3.908107078021727,
+          3.340781146630375
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 140,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 0.6152858955232693,
+        "regime": "strong_coupling_linear",
+        "rep_max_ord_over_N4": [
+          0.020152263908214514,
+          0.020809456706034384,
+          0.022847665949024484,
+          0.020257697832274157
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b2p2",
+        "single_plaq_bessel_sp": 0.0375430373925449,
+        "single_plaq_bessel_tl": 0.030726576644613948,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.06697504381035872,
+          2.276267669930963e-05
+        ],
+        "N32_over_N41": [
+          1.462134361881855,
+          0.0016532928524399285
+        ],
+        "N4": [
+          29670.125000000004,
+          25.363419997697385
+        ],
+        "N41": [
+          12050.560714285715,
+          3.3586034056933025
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 4.0,
+        "coop_ratio_sp": 1.0128628643115176,
+        "coop_ratio_tl": 1.0219348377594681,
+        "cos3_r2_stalk": 0.8311701505969982,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.511042139,
+        "ds_peak": 2.683221205,
+        "ds_peak_sigma": 18,
+        "ds_sd_max": 400,
+        "ds_tail": 2.379812802,
+        "elapsed_sec": 1047.458165,
+        "k_sp_linear_est": 5.55348934498815,
+        "k_tl_linear_est": 4.589155970849202,
+        "kappa0": 15.1,
+        "kappa4_final": -0.5082225,
+        "max_ord_over_N4": [
+          0.022937524129893708,
+          0.0009013776529124497
+        ],
+        "mean_plaq_sp": [
+          0.06898877604285714,
+          0.00022171765351487353
+        ],
+        "mean_plaq_tl": [
+          0.05700924838982143,
+          5.570113974645974e-05
+        ],
+        "n32_drift_pct": 0.7010576423792375,
+        "n32_quartiles": [
+          17482.214285714286,
+          17652.285714285714,
+          17718.2,
+          17625.557142857142
+        ],
+        "n32_rep_drifts_pct": [
+          0.9122912141412665,
+          -1.1516380678181501,
+          1.5530562885885695,
+          1.5227707168655653
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 140,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": -0.5869232953447947,
+        "regime": "strong_coupling_linear",
+        "rep_max_ord_over_N4": [
+          0.02340845217979398,
+          0.024625957163195544,
+          0.020383770897057944,
+          0.023331916279527357
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b4p0",
+        "single_plaq_bessel_sp": 0.06811265223920664,
+        "single_plaq_bessel_tl": 0.055785600297970896,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.06278312265652539,
+          8.536685445295904e-05
+        ],
+        "N32_over_N41": [
+          1.6337775993631662,
+          0.0037557964799383343
+        ],
+        "N4": [
+          32125.774999999998,
+          63.933427680674406
+        ],
+        "N41": [
+          12197.4525,
+          7.204555705709274
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 12.0,
+        "coop_ratio_sp": 1.570646568806935,
+        "coop_ratio_tl": 1.5089608224512656,
+        "cos3_r2_stalk": 0.8379843283159132,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 2.740220745,
+        "ds_peak": 2.740220745,
+        "ds_peak_sigma": 150,
+        "ds_sd_max": 150,
+        "ds_tail": 2.740220745,
+        "elapsed_sec": 1134.144229,
+        "k_sp_linear_est": null,
+        "k_tl_linear_est": null,
+        "kappa0": 15.1,
+        "kappa4_final": -1.372806667,
+        "max_ord_over_N4": [
+          0.02541205865865177,
+          0.0013132663260594915
+        ],
+        "mean_plaq_sp": [
+          0.3132852911762499,
+          0.000238753410356891
+        ],
+        "mean_plaq_tl": [
+          0.24844510484375001,
+          0.00017113450864931812
+        ],
+        "n32_drift_pct": 3.2695630488608662,
+        "n32_quartiles": [
+          19541.17,
+          19866.13,
+          20108.5,
+          20197.49
+        ],
+        "n32_rep_drifts_pct": [
+          3.7826803873300188,
+          4.91493324322413,
+          1.6668733797901942,
+          2.762877473659626
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 1.0745970937391063,
+        "regime": "cooperative_crossover_and_weak",
+        "rep_max_ord_over_N4": [
+          0.02465465904825646,
+          0.022122736435107492,
+          0.026688844844877678,
+          0.02818199430636545
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b12p0",
+        "single_plaq_bessel_sp": 0.199462627301457,
+        "single_plaq_bessel_tl": 0.16464649124564926,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.047422502724123974,
+          0.00018230142866273067
+        ],
+        "N32_over_N41": [
+          2.2326503620692875,
+          0.007608794075944629
+        ],
+        "N4": [
+          39506.6275,
+          106.77783792958412
+        ],
+        "N41": [
+          12220.895,
+          6.208408948085449
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 24.0,
+        "coop_ratio_sp": 1.9856484997252282,
+        "coop_ratio_tl": 2.0228551932826377,
+        "cos3_r2_stalk": 0.13054802503571838,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 3.240485739,
+        "ds_peak": 3.26604075,
+        "ds_peak_sigma": 119,
+        "ds_sd_max": 150,
+        "ds_tail": 3.240485739,
+        "elapsed_sec": 1341.549174,
+        "k_sp_linear_est": null,
+        "k_tl_linear_est": null,
+        "kappa0": 15.1,
+        "kappa4_final": -2.0690275,
+        "max_ord_over_N4": [
+          0.02363081031366212,
+          0.0010757456708836675
+        ],
+        "mean_plaq_sp": [
+          0.7358111676700001,
+          0.0005745216602464042
+        ],
+        "mean_plaq_tl": [
+          0.6327121449037499,
+          0.00021410858144459504
+        ],
+        "n32_drift_pct": 3.6075633145296457,
+        "n32_quartiles": [
+          26763.47,
+          27077.75,
+          27470.72,
+          27830.99
+        ],
+        "n32_rep_drifts_pct": [
+          4.798574400178191,
+          2.2638020554393656,
+          3.070221166529917,
+          4.295779356551037
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": false,
+        "plaq_sp_drift_pct": 0.5506967601479656,
+        "regime": "cooperative_crossover_and_weak",
+        "rep_max_ord_over_N4": [
+          0.025155194271874105,
+          0.020451340052422818,
+          0.024253034138630555,
+          0.024663672791720995
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b24p0",
+        "single_plaq_bessel_sp": 0.37056466326835835,
+        "single_plaq_bessel_tl": 0.3127817290159069,
+        "slices": 32,
+        "target_n41": 12000
+      },
+      {
+        "N0_over_N4": [
+          0.030635919351206704,
+          0.00020107214434341217
+        ],
+        "N32_over_N41": [
+          2.777755537215313,
+          0.03250548978911266
+        ],
+        "N4": [
+          46905.085,
+          510.1611699012375
+        ],
+        "N41": [
+          12412.8475,
+          28.829763663905833
+        ],
+        "alpha_R2": 0.002,
+        "beta_su2": 48.0,
+        "coop_ratio_sp": 1.4985926243771608,
+        "coop_ratio_tl": 1.5616475147058873,
+        "cos3_r2_stalk": 0.4568657579909038,
+        "delta": 0.6,
+        "dewitt_measure": true,
+        "ds_at_sigma150": 3.513972135,
+        "ds_peak": 3.702130905,
+        "ds_peak_sigma": 98,
+        "ds_sd_max": 150,
+        "ds_tail": 3.513972135,
+        "elapsed_sec": 1516.63052,
+        "k_sp_linear_est": null,
+        "k_tl_linear_est": null,
+        "kappa0": 15.1,
+        "kappa4_final": -2.745026667,
+        "max_ord_over_N4": [
+          0.030981126522909377,
+          0.0037821934842329967
+        ],
+        "mean_plaq_sp": [
+          0.8944620136650001,
+          0.0007199535034114312
+        ],
+        "mean_plaq_tl": [
+          0.8290705028750003,
+          6.812266717452818e-05
+        ],
+        "n32_drift_pct": 10.43619988146024,
+        "n32_quartiles": [
+          32459.91,
+          33966.91,
+          35252.28,
+          36289.85
+        ],
+        "n32_rep_drifts_pct": [
+          10.33109907052888,
+          12.3592460292087,
+          8.226045538516317,
+          10.962836159520757
+        ],
+        "n_fields": 15,
+        "n_prod_blocks": 200,
+        "non_stationary_n32": true,
+        "plaq_sp_drift_pct": 0.6289590048441015,
+        "regime": "cooperative_crossover_and_weak",
+        "rep_max_ord_over_N4": [
+          0.04049943703023869,
+          0.027150846111079416,
+          0.02312643664559546,
+          0.03314778630472394
+        ],
+        "replicas": 4,
+        "run_id": "su2_V12k_b48p0",
+        "single_plaq_bessel_sp": 0.5968680207783306,
+        "single_plaq_bessel_tl": 0.5308947730315078,
+        "slices": 32,
+        "target_n41": 12000
+      }
+    ]
+  },
+  "stationarity_flags": {
+    "drift_threshold_abs_pct": 5.0,
+    "non_stationary_runs": {
+      "ajl_ac_k4p2": {
+        "n32_drift_pct": 6.110949382484656,
+        "n32_quartiles": [
+          2338.4875,
+          2424.6625,
+          2491.4875,
+          2495.45
+        ],
+        "n32_rep_drifts_pct": [
+          6.38941789568479,
+          10.225710831801553,
+          -3.462479083537133,
+          11.5280969464513
+        ]
+      },
+      "ajl_ac_k4p6": {
+        "n32_drift_pct": -11.184149710869852,
+        "n32_quartiles": [
+          945.65,
+          867.5,
+          870.2,
+          801.4
+        ],
+        "n32_rep_drifts_pct": [
+          -12.781347062077183,
+          -12.587859424920127,
+          -12.155099064057367,
+          -7.179848365579817
+        ]
+      },
+      "samek0_km20p06_DW0": {
+        "n32_drift_pct": 30.160675368641193,
+        "n32_quartiles": [
+          8024.26,
+          8919.81,
+          9813.89,
+          10794.91
+        ],
+        "n32_rep_drifts_pct": [
+          27.073718250604383,
+          22.09082209291766,
+          42.280421403679405,
+          29.338370570020373
+        ]
+      },
+      "su2_V12k_b24p0_k20p0": {
+        "n32_drift_pct": 33.813023391439835,
+        "n32_quartiles": [
+          3237.89,
+          3785.03,
+          4241.98,
+          4490.65
+        ],
+        "n32_rep_drifts_pct": [
+          37.42759780413371,
+          23.802653808918166,
+          39.27678159150376,
+          34.49910882561123
+        ]
+      },
+      "su2_V12k_b48p0": {
+        "n32_drift_pct": 10.43619988146024,
+        "n32_quartiles": [
+          32459.91,
+          33966.91,
+          35252.28,
+          36289.85
+        ],
+        "n32_rep_drifts_pct": [
+          10.33109907052888,
+          12.3592460292087,
+          8.226045538516317,
+          10.962836159520757
+        ]
+      }
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,379 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.65cm,columnsep=0.58cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -0.2ex}%
+  {1.1ex \@plus 0.2ex}%
+  {\normalfont\small\bfseries\centering\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.4ex \@minus -0.2ex}%
+  {0.8ex \@plus 0.2ex}%
+  {\normalfont\small\bfseries\itshape}}
+\makeatother
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+{\large\bfseries Covariant Fujikawa--DeWitt Scalar Measure and Suppression of Bifurcation Collapse in Four-Dimensional Causal Dynamical Triangulations with $R^2$ Curvature}\\[8pt]
+{J\'ozsef Olcs\'ak}\\[2pt]
+{\small\itshape Independent Researcher, Budapest, Hungary}\\[2pt]
+{\footnotesize \texttt{ORCID:\,\href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}} \quad $\cdot$ \quad \texttt{jolcsak@gmail.com}}\\[4pt]
+{\small (Dated: 17 December 2026)}
+\end{center}
+\vspace{0.15cm}
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\noindent\rule{\linewidth}{0.4pt}\\[4pt]
+\textbf{Abstract.}
+We investigate the phase stability of four-dimensional Causal Dynamical Triangulations (4D CDT) augmented with hinge-summed Starobinsky $R^2$ curvature and $N_f$ minimally coupled real scalar fields across $69$ primary Monte Carlo ensembles ($N_{41} \in [8{,}000, 80{,}000]$, total $4$-simplices up to $2.20\times 10^5$, equilateral time-space asymmetry $\alpha_E=1$), anchored against $14$ baseline pure-CDT literature benchmarks and identical-$\kappa_0$ measure-control runs plus a $20$-ensemble statistical upgrade campaign extending DeWitt scaling to six volumes ($12\mathrm{k}\to 80\mathrm{k}$, $N_4\approx 2.04\times 10^5$) and larger-volume AJL/threshold cross-checks. With a light-sector Starobinsky plateau potential ($m_V=0.15$ in $62$ primary matter ensembles, cross-checked against a $m_V=0$ control), we find that the naive flat scalar measure $\prod_v d^{N_f}\phi_v$ induces an uncompensated $+\frac{N_f}{2}\sum_v\ln v_{\mathrm{dual}}(v)$ vertex-degree term in the effective gravitational action---a local non-linear operator that cannot be expressed as a linear combination of the bare Regge--Einstein--Hilbert counterterms $(N_0, N_{41}, N_{32})$. Across a $16$-point scan in the bare inverse Newton coupling $\kappa_0 \in [-26,-13]$, constraint-removal tests, $(\Delta,\alpha_{R^2})$ scans, and identical-$\kappa_0$ controls at $\kappa_0=+3.05$ ($\max(\mathrm{deg})/N_4 = 0.4496\pm 0.0113$ flat vs.\ $0.02557\pm 0.00056$ covariant), $N_f=15$ light scalars under the flat measure collapse into the singular-vertex bifurcation phase $C_b$ (infinite-volume hub fraction $b_0=0.0213\pm 0.0019$, Hausdorff dimension $d_H=2.05$, peak spectral dimension $d_S^{\mathrm{peak}}=4.60$), while violating heavy-mass decoupling as $m_H^2\to 10^4$ ($\Delta S_{\mathrm{flat}}=-116.57$). A ten-point $N_{41}=8{,}000$ scan brackets the flat-measure crossover at $N_f^{\mathrm{crit}}=7.6\pm 0.5$ between operational fluctuation ($7.11$) and vertex-order ($8.13$) criteria (supported at $N_{41}=16{,}000$ across $N_f\in\{6,7,8,9\}$, where $v_3^{\mathrm{peak}}/v_3^{\mathrm{stalk}}$ jumps $4.00\to 40.64$), leaving small scalar sectors ($N_f=1$, $d_H=3.24$) inside the extended de~Sitter phase $C_{\mathrm{dS}}$ while destabilizing enlarged multiplets ($N_f\ge 15$). Analytically, we show that for equilateral triangulations the ratio of diagonal scalar kinetic stiffness to dual vertex volume is identically $K_{\mathrm{kin}}/v_{\mathrm{dual}}=8$ and $\mathrm{Tr}(v^{-1/2}Lv^{-1/2})=8N_0$, so restoring the diffeomorphism-invariant Fujikawa--DeWitt measure $\prod_v v_{\mathrm{dual}}(v)^{N_f/2} d^{N_f}\phi_v$ eliminates the vertex-degree logarithm and restores $\mathcal{O}(m_H^{-4})$ Appelquist--Carazzone decoupling ($4.45\times 10^{-7}$ at $m_H^2=10^4$), reducing heavy fluctuations to a linear bare-coupling shift $\Delta\kappa_0^{\mathrm{loc}}(m_H)$. In three-volume ($1\;\mathrm{dof}$) finite-size scaling ($12\mathrm{k}\to 48\mathrm{k}$), covariant DeWitt quantization removes $C_b$ collapse for both $N_f=15$ light scalars ($m_H=0, m_V=0.15$; $b_0=0.0071\pm 0.0018$ with Birge-scaled $\chi^2_{\mathrm{red}}=22.03$, $d_H=3.11$, $R^2_{\mathrm{stalk}}=0.501$) and hierarchical $1+14$ matter ($m_H=6.0$; $b_0=0.0082\pm 0.0009$, $b_0|_{N_4^{-1/2}}=+0.0008\pm 0.0022$, $d_H=3.53$, $48\mathrm{k}$ $R^2_{\mathrm{stalk}}=0.844$, $d_S:2.538\to 2.797$). Extending both covariant branches across six volumes ($12\mathrm{k},16\mathrm{k},24\mathrm{k},36\mathrm{k},48\mathrm{k},80\mathrm{k}_{\mathrm{ext}}$, $4\;\mathrm{dof}$) up to $34\mathrm{k}\text{--}58\mathrm{k}$ sweeps ($N_4\approx 2.03\text{--}2.04\times 10^5$) establishes decelerating $N_{32}$ relaxation ($+0.73\%$ and $+0.31\%$ $34\mathrm{k}\text{--}46\mathrm{k}$ vs.\ $46\mathrm{k}\text{--}58\mathrm{k}$ half-window $N_4$ drift) and pure power-law exponents $\alpha=0.5219\pm 0.0269$ (covariant $N_f=15$ light, $\chi^2_{\mathrm{red}}=1.43$, $b_0|_{N_4^{-1/2}}=-0.00082\pm 0.00067$) and $\alpha=0.5452\pm 0.0220$ (covariant $1+14$ massive, $\chi^2_{\mathrm{red}}=1.81$, $b_0|_{N_4^{-1/2}}=-0.00114\pm 0.00046$, vs.\ $1/N_4$ $\chi^2_{\mathrm{red}}=8.16$ and $9.07$), while exposing broad-ring profile drift and $\tau_{\mathrm{int}}(N_4)$ block-window saturation at $80\mathrm{k}$. Dynamical fermions, non-Abelian gauge links, and real-time Lorentzian evolution remain outside the present quenched Euclidean study.\\[3pt]
+\noindent\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{0.2cm}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+Causal Dynamical Triangulations (CDT) provides a background-independent, non-perturbative regularization of the gravitational path integral via piecewise-flat Lorentzian simplicial manifolds equipped with a global proper-time foliation~\cite{Ambjorn2001,Ambjorn2005a,Loll2020}. In four dimensions, the pure gravitational model exhibits an extended semiclassical regime, Phase~$C_{\mathrm{dS}}$, whose global spatial-volume profile and effective minisuperspace dynamics closely match a four-sphere de~Sitter instanton~\cite{Ambjorn2008a,Ambjorn2008b,Ambjorn2012}, accompanied by dynamical dimensional reduction of the spectral dimension from four at large scales to roughly two at short distances~\cite{Ambjorn2005b}. Alongside $C_{\mathrm{dS}}$, subsequent mapping of the phase diagram revealed a bifurcation phase $C_b$ characterized by macroscopic vertex condensation and singular effective-transfer-matrix behavior~\cite{Ambjorn2014,Ambjorn2015,Ambjorn2017}.
+
+A central question for quantum gravity phenomenology is how dynamical matter and higher-derivative curvature terms back-react on $C_{\mathrm{dS}}$. Higher-derivative $R^2$ terms arise both as counterterms and in Starobinsky inflationary models~\cite{Starobinsky1980,Ambjorn1993}, while realistic matter embeddings in particle physics involve multiple scalar degrees of freedom---ranging from the four real components of the Standard Model Higgs doublet (five if augmented by a real inflaton) to fifteen or more real scalars in grand-unified or supersymmetric extensions. Previous matter-coupled 4D CDT studies have primarily examined low scalar multiplicities or harmonic coordinate maps~\cite{Ambjorn2021}. Whether large scalar sectors inevitably destroy $C_{\mathrm{dS}}$ in favor of branched-polymer ($A$) or bifurcation ($C_b$) phases~\cite{Laiho2017}, or whether an apparent multi-scalar instability originates from the discrete path-integral measure itself, has remained unresolved.
+
+The ambiguity in the discrete functional measure is well known from Euclidean dynamical triangulations (EDT)~\cite{Ambjorn1992,deBakker1995}. When a continuum scalar action $\int d^4x\sqrt{g}\,[ \frac{1}{2}g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi + V(\phi)]$ is discretized on a simplicial complex, integrating out the scalar fields with a naive flat vertex measure $\prod_v d^{N_f}\phi_v$ leaves behind a spurious local entropy term proportional to $+\frac{N_f}{2}\sum_v\ln v_{\mathrm{dual}}(v)$~\cite{DeWitt1967,Fujikawa1979}. On a fluctuating triangulation whose vertex coordination numbers $d_v$ are dynamical variables subject only to the global simplex sum rule $\sum_v d_v = 5N_4$, Jensen concavity favors concentrating coordination volume onto a single macroscopic vertex, mimicking the physical $C_b$ bifurcation transition even when all scalar fluctuations are heavy.
+
+In this work, we test this mechanism systematically across $69$ unique 4D CDT Monte Carlo ensembles combining hinge-summed $R^2$ curvature, scalar fields, and an exact toggle between the naive flat measure and the covariant Fujikawa--DeWitt measure $\mathcal{D}_g\phi = \prod_v v_{\mathrm{dual}}(v)^{N_f/2} d^{N_f}\phi_v$. First, we prove analytically that for equilateral 4-simplices ($\alpha_E=1$) the diagonal kinetic stiffness obeys $K_{\mathrm{kin}}(v)/v_{\mathrm{dual}}(v)=8$, which guarantees exact cancellation of the vertex-degree logarithm in the DeWitt measure and restores $\mathcal{O}(m_H^{-4})$ Appelquist--Carazzone decoupling~\cite{AppelquistCarazzone1975}. Second, we establish numerically that the flat measure triggers an irreversible $C_b$ collapse above $N_f^{\mathrm{crit}}=7.6\pm 0.5$ across $\kappa_0$, constraint, potential, and $(\Delta,\alpha_{R^2})$ ablations. Third, we show that enabling the covariant Fujikawa--DeWitt measure eliminates $C_b$ for $N_f=15$ light scalars ($m_H=0, m_V=0.15$) and stabilizes a hierarchical $1+14$ heavy-decoupling ensemble ($m_H=6.0$) across both baseline three-volume finite-size scaling ($12\mathrm{k}\to 48\mathrm{k}$) and a dedicated statistical upgrade adding intermediate volumes ($16\mathrm{k}, 36\mathrm{k}$), extended $80\mathrm{k}$ relaxation up to $58{,}000$ sweeps ($N_4\approx 2.04\times 10^5$), larger-volume $16\mathrm{k}$ $N_f^{\mathrm{crit}}$ ($N_f=6\text{--}9$) checks, and $16\mathrm{k}$ pure-CDT $C_{\mathrm{dS}}\leftrightarrow A$ AJL benchmarks. The companion paper~\cite{CompanionPaperII} analyzes Quantum Ricci curvature, dynamical $\mathrm{SU}(2)$ gauge links up to weak coupling $\beta_{\mathrm{SU(2)}}=48$, and K\"ahler--Dirac fermion obstructions.
+
+The remainder of the paper is structured as follows. Section~\ref{sec:action} defines the discrete action, derives the equilateral stiffness identity and decoupling asymptotics, and summarizes the Monte Carlo validation. Section~\ref{sec:flat_anomaly} presents the flat-measure $\kappa_0$ scan, ablation tests, and determination of $N_f^{\mathrm{crit}}$. Section~\ref{sec:dewitt_restoration} analyzes covariant restoration across nine finite-size scaling (FSS) branches. Section~\ref{sec:limitations} discusses methodological limitations, and Section~\ref{sec:conclusions} states our conclusions.
+
+\section{Lattice Action, Scalar Measure, and Decoupling Mechanism}
+\label{sec:action}
+
+\subsection{Foliated Regge--Starobinsky Action}
+We consider closed simplicial $4$-manifolds $\mathcal{M}_4$ of fixed topology $S^1\times S^3$ foliated into $T$ equidistant spatial $S^3$ hypersurfaces ($N_4 = N_{41} + N_{32}$). Throughout, the Dehn--Sommerville manifold identities ($2N_3 = 5N_4$, $N_2 = 2N_0 - 2\chi + 2N_4$, $N_1 = 3N_0 - 3\chi + \frac{1}{2}N_4$ for Euler characteristic $\chi=0$) hold identically after every local move. At unit squared timelike-to-spatial edge asymmetry ($\alpha_E = 1.0$) with $N_f = n_l + n_h$ real scalars partitioned into $n_l$ light fields $\phi_v^{(L)}$ and $n_h$ heavy fields $\phi_v^{(H)}$, the Euclidean lattice action implemented in our simulation code reads
+\begin{equation}
+\begin{aligned}
+  S[\mathcal{T},\phi]
+  &= -(\kappa_0 + 6\Delta) N_0 + (\kappa_4^{\mathrm{code}} + \Delta) N_4 + \Delta N_{41} \\
+  &\quad + \alpha_{R^2} \sum_{h\in\Delta_2(\mathcal{T})} \frac{(A_h \varepsilon_h)^2}{V_h}
+  + \frac{1}{2}\sum_{\langle ij\rangle} w_{ij} \|\phi_i - \phi_j\|^2 \\
+  &\quad + \sum_{v\in\Delta_0(\mathcal{T})} v_{\mathrm{dual}}(v)\!\left[ m_V^2\left(1 - e^{-\sqrt{2/3}\,\|\phi_v^{(L)}\|}\right)^{\!2} \right. \\
+  &\qquad \left. + \frac{1}{2}m_H^2 \|\phi_v^{(H)}\|^2 \right] \\
+  &\quad + \epsilon_{\mathrm{vol}}(N_{41}-N_{41}^{\mathrm{target}})^2 + S_{\mathrm{DW}}[\mathcal{T}],
+\end{aligned}
+\label{eq:action}
+\end{equation}
+where $\kappa_4^{\mathrm{code}} = \kappa_4^{\mathrm{AJL}} - \Delta$ rewrites the standard Ambj\o rn--Jurkiewicz--Loll Regge action $-\kappa_0 N_0 + \kappa_4^{\mathrm{AJL}} N_4 + \Delta(N_{41}-6N_0)$~\cite{Ambjorn2005a} up to dynamically tuned $\kappa_4$. The quadratic curvature term sums over $2$-dimensional hinges (triangles) $h\in\Delta_2(\mathcal{T})$ with area $A_h$, deficit angle $\varepsilon_h = 2\pi - \sum_{\sigma\supset h}\theta_\sigma(h)$, dual volume $V_h = \frac{1}{10}\sum_{\sigma\supset h} V_4(\sigma)$, and hinge scalar curvature $R_h = 2A_h\varepsilon_h/V_h$, corresponding to $S_{R^2} = \frac{\alpha_{R^2}}{4}\sum_h V_h R_h^2$. Each vertex $v$ carries dual $4$-volume $v_{\mathrm{dual}}(v) = \frac{1}{5}V_4^{\mathrm{eq}} d_v$ ($\sum_v d_v = 5N_4$), and $w_{ij}$ denotes the standard piecewise-linear finite-element (P1-FEM) stiffness weight summed over incident $4$-simplices.
+
+In Eq.~\eqref{eq:action}, $62$ of the $63$ scalar-coupled ensembles include an active Starobinsky plateau potential in the light sector with $m_V = 0.15$ (small-field mass $m_{\mathrm{eff}}^2 = \frac{4}{3}m_V^2 = 0.03$ and plateau energy density $m_V^2 = 0.0225$); six pure-gravity reference runs have $N_f=0$, and one dedicated control run at $N_{41}=24{,}000$ sets $m_V=0$ explicitly to verify that the light potential does not alter the $C_b$ transition.
+
+\subsection{Covariant Path-Integral Measure and Decoupling}
+In continuum quantum field theory on curved backgrounds~\cite{DeWitt1967,Fujikawa1979}, coordinate invariance requires the local functional measure $\mathcal{D}_g\phi = \prod_x [-g(x)]^{N_f/4} d^{N_f}\phi(x)$, whose simplicial counterpart weights each vertex by its dual $4$-volume:
+\begin{equation}
+\begin{aligned}
+  \mathcal{D}_g \phi
+  &= \prod_{v} \left[ v_{\mathrm{dual}}(v)^{N_f / 2}\, d^{N_f}\phi_v \right], \\
+  S_{\mathrm{DW}}[\mathcal{T}]
+  &= -\frac{N_f}{2} \sum_{v} \ln v_{\mathrm{dual}}(v).
+\end{aligned}
+\label{eq:dw_measure}
+\end{equation}
+Disabling $S_{\mathrm{DW}}$ reduces the measure to the naive flat product $\prod_v d^{N_f}\phi_v$. The mathematical consequence of omitting $S_{\mathrm{DW}}$ is summarized below.
+
+\begin{proposition}[Equilateral Stiffness Identity and $\mathcal{O}(m_H^{-4})$ Decoupling]
+\label{prop:dewitt}
+Let $\mathcal{M}_4$ be triangulated by equilateral $4$-simplices ($\alpha_E = 1$, $V_4^{\mathrm{eq}} = \sqrt{5}/96$, edge weight $w_{\mathrm{eq}} = \frac{2}{5}V_4^{\mathrm{eq}}$) in the Gaussian limit ($m_V=0$).
+\begin{enumerate}
+  \item Every vertex $v$ of simplex coordination $d_v$ (with $4d_v$ incident edge--simplex pairs) carries diagonal scalar stiffness $K_{\mathrm{kin}}(v) = 4 d_v w_{\mathrm{eq}}$, satisfying the exact ratio
+  \begin{equation}
+    \frac{K_{\mathrm{kin}}(v)}{v_{\mathrm{dual}}(v)} = \frac{4 d_v \cdot \frac{2}{5}V_4^{\mathrm{eq}}}{\frac{1}{5}d_v V_4^{\mathrm{eq}}} = 8,
+  \end{equation}
+  verified directly on the minimal equilateral $(2,8)$ Pachner cell ($d_v = 8$, $v_{\mathrm{dual}} = \frac{8}{5}V_4^{\mathrm{eq}}$).
+  \item Under the flat measure, a single-vertex Gaussian integral evaluates to
+  \[\begin{aligned}
+    Z_{\mathrm{flat}}
+    &= \int d^{N_f}\phi_v\,\exp\!\left[-\frac{1}{2}v_{\mathrm{dual}}(v)m_H^2\|\phi_v\|^2\right] \\
+    &= \left(\frac{2\pi}{v_{\mathrm{dual}}(v)m_H^2}\right)^{\!N_f/2},
+  \end{aligned}\]
+  generating an uncompensated $+\frac{N_f}{2}\sum_v \ln d_v$ term in $S_{\mathrm{eff}}^{\mathrm{flat}}$. Subject to the constraint $\sum_v d_v = 5N_4$, concavity of $\ln d_v$ rewards maximal degree variance, driving vertex condensation ($C_b$) even as $m_H\to\infty$. Under Eq.~\eqref{eq:dw_measure}, $Z_{\mathrm{DW}} = (2\pi/m_H^2)^{N_f/2}$ satisfies $\partial Z_{\mathrm{DW}}/\partial d_v \equiv 0$.
+  \item On any graph with uniform proportionality $L_{ii} = \deg_i = 8 v_{\mathrm{dual}}(i)$, the normalized Laplacian $\tilde{L} = v^{-1/2} L v^{-1/2}$ has constant diagonal $\tilde{L}_{ii}=8$, making $\mathrm{Tr}(\tilde{L}) = 8N_0$ invariant under degree redistribution at fixed $N_0$. Expanding the effective action per heavy scalar mode,
+  \[
+    S_{\mathrm{eff}}^{\mathrm{DW}}(m_H^2)
+    = \frac{N_0}{2}\ln m_H^2 + \frac{\mathrm{Tr}(\tilde{L})}{2m_H^2} - \frac{\mathrm{Tr}(\tilde{L}^2)}{4m_H^4} + \mathcal{O}(m_H^{-6}),
+  \]
+  eliminates the $\mathcal{O}(m_H^{-2})$ coefficient identically and restores Appelquist--Carazzone decoupling~\cite{AppelquistCarazzone1975} at $\mathcal{O}(m_H^{-4})$.
+\end{enumerate}
+\end{proposition}
+
+Exact determinant evaluation on a controlled $N=40$ hub-versus-10-regular test graph (fixed $\sum_i \deg_i = 400$, $N_f=15$, Fig.~\ref{fig:dewitt_bridge}a) verifies this scaling directly: the flat action difference $\Delta S_{\mathrm{eff}}^{\mathrm{flat}} = S_{\mathrm{hub}} - S_{\mathrm{reg}}$ drops from $-103.13$ at $m_H^2=0$ to $-116.57$ at $m_H^2=10^4$, favoring the singular hub across all masses. Enabling the DeWitt factor reverses the massless preference to $+13.44$ ($m_H^2=0$) and decays cleanly with log--log slope $-2.050$ in $m_H^2$ ($\mathcal{O}(m_H^{-4.1})$ in $m_H$) down to $+4.452\times 10^{-7}$ at $m_H^2=10^4$.
+
+\subsection{Monte Carlo Implementation and Literature Benchmarks}
+Simulations were performed with a deterministic C++20/Metal (\texttt{DF64} extended-precision) implementation of the seven foliated 4D CDT Pachner moves~\cite{Ambjorn2005a} supplemented by heat-bath/Metropolis scalar updates. Before running matter-coupled production campaigns, micro-canonical diagnostics verified all seven Pachner move types with symmetric acceptances, agreement between incremental and full-complex action evaluations to $\le 1.83\times 10^{-12}$, reversible-jump detailed balance including the $S_{\mathrm{DW}}$ factor to $1.58\times 10^{-14}$ (Monte Carlo consistency $4.04\times 10^{-3}$), checkpoint-resume bitwise/numerical agreement to $\le 1.82\times 10^{-12}$, and heavy-scalar energy equipartition at $1.0025$.
+
+To anchor the simulation engine directly against published pure-gravity 4D CDT results ($N_f=0$, $\alpha_{R^2}=0$, $4$ independent replicas), we reproduced three canonical Ambj\o rn--Jurkiewicz--Loll benchmarks with explicit side-by-side reference values. Along $\Delta=0.6$ at $N_{41}=8{,}000$, scanning $\kappa_0 \in \{2.2, 3.6, 4.2, 4.6, 5.0, 5.4\}$ drives $N_{32}/N_{41}$ from $1.281\pm 0.001$ down to $0.059\pm 0.000$ while $N_0/N_4$ jumps from $0.0759$ to $0.1665$ across the $C_{\mathrm{dS}}\leftrightarrow A$ transition at $\kappa_0\in[4.2,4.6]$---compared here as a single-volume ($8\mathrm{k}$) check against the infinite-volume transition $\kappa_0^c(\Delta=0.6)\approx 4.71$ reported in~\cite{Ambjorn2011,Ambjorn2012b}, without multi-volume FSS of $\kappa_0^c$ (and with expected finite-volume crossover $N_{32}$ drift $+6.11\%$ at $\kappa_0=4.2$ and $-11.18\%$ at $\kappa_0=4.6$)---reaching the branched-polymer spectral dimension $d_S(\sigma=150)=1.339$ against exact $4/3=1.333$ at $\kappa_0=5.4$. At $(\kappa_0=2.2,\Delta=0.6)$, our $8\mathrm{k}$ pure-CDT run measures $d_S(\sigma=150)=2.68\text{--}2.69$ ($d_S^{\mathrm{peak}}=2.931$ at $24\mathrm{k}$), reflecting the standard finite-volume shift below asymptotic $d_S\to 4$ (which requires $N_4\gtrsim 1.6\text{--}3.6\times 10^5$~\cite{Ambjorn2005b}). Varying asymmetry at fixed $\kappa_0=2.2$ ($N_{41}=8{,}000$) across $\Delta \in \{0.6, 0.2, 0.0, -0.1\}$ tracks extended geometry down to $\Delta=0.2$ ($\max(\mathrm{deg})/N_4 = 0.0335\pm 0.0016$, $N_{32}/N_{41}=1.203\pm 0.004$), per-replica hub nucleation at the bifurcation boundary $\Delta=0.0$ ($0.0453\pm 0.0094$ from individual replicas $[0.0355, 0.0404, 0.0732, 0.0322]$), and abrupt collapse into singular vertex condensation at $\Delta=-0.1$ ($0.4558\pm 0.0004$, $N_{32}/N_{41}=0.058\pm 0.001$)~\cite{Ambjorn2014,Ambjorn2015}. Finally, at $(\kappa_0=2.2, \Delta=0.6, N_{41}=24{,}000, T=40)$, full-covariance minisuperspace reconstruction using $S_{\mathrm{kin}}=\frac{1}{\Gamma}\sum_t (V_{t+1}-V_t)^2/(V_{t+1}+V_t)$ yields $\Gamma_{N_3}=14.42\pm 1.62$, or $\Gamma_{N_{41}}=2\Gamma_{N_3}=28.84\pm 3.25$ ($k_1 = 1/\Gamma_{N_{41}} = 0.0347\pm 0.0039$, $c_{\mathrm{far}}=0.001671$ matching $8\epsilon_{\mathrm{vol}}=0.001600$, $\max(\mathrm{deg})/N_4=0.01978\pm 0.00033$, $R^2_{\mathrm{stalk}}=0.605$), within $0.78\sigma$ (using only our statistical standard error $\pm 3.25$ under this symmetric $(V_{t+1}+V_t)$ $N_{41}$-unit normalization) of the central published AJL value $k_1 = 0.038$ ($\Gamma_{\mathrm{AJL}}=1/k_1\approx 26.3$, quoted without published uncertainty)~\cite{Ambjorn2008b,Ambjorn2012,Ambjorn2012c}. Repeating the $C_{\mathrm{dS}}\leftrightarrow A$ scan at twice the volume ($N_{41}=16{,}000$, $T=32$, $\Delta=0.6$, $\kappa_0\in\{4.2,4.6,4.8,5.0\}$) confirms the transition behavior cleanly: $N_{32}/N_{41}$ falls from $0.360\pm 0.014$ to $0.084\pm 0.004$, $0.055\pm 0.001$, and $0.043\pm 0.001$ while $N_0/N_4$ rises from $0.1255\pm 0.0012$ to $0.1638\pm 0.0001$ ($d_S^{\mathrm{peak}}=2.256\to 2.192$), consistent with shifting $\kappa_0^c(\Delta=0.6)$ toward $\approx 4.71$ at larger $N_{41}$. Table~\ref{tab:campaigns} summarizes the seven primary simulation series ($69$ unique ensembles) analyzed below, supplemented by these $10 + 4$ pure-CDT benchmarks, $4$ identical-$\kappa_0$ control runs, and the extended covariant/threshold upgrade series.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of the seven 4D CDT simulation series ($69$ unique ensembles; equilateral $\alpha_E=1.0$, volume-fixing stiffness $\epsilon_{\mathrm{vol}}=2\times 10^{-4}$). Series~I--V use the flat scalar measure ($\texttt{DW}=0$), whereas Series~VI--VII activate the covariant Fujikawa--DeWitt measure ($\texttt{DW}=1$). Sixty-two matter runs use $m_V=0.15$; Series~I includes a dedicated $m_V=0$ control at $N_{41}=24{,}000$.}
+\label{tab:campaigns}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Series & Runs & $N_{41}$ / $T$ & $\kappa_0$ & $\alpha_{R^2}$ & $\Delta$ & $(n_l,n_h)$ & $m_V / m_H$ & \texttt{DW} & Rep.\ / Sweeps \\
+\midrule
+I (Baseline \& FSS) & 11 & $12\text{--}80\mathrm{k} / 32\text{--}56$ & $-20.06,\,1.8,\,2.2$ & $0,\,0.002$ & $0.6$ & $(0,0),(15,0)$ & $0,0.15 / 0$ & 0 & $4\text{--}8$ / $38\text{--}56\mathrm{k}$ \\
+II ($\kappa_0$ valley scan) & 16 & $8\mathrm{k} / 28$ & $[-26.0, -13.0]$ & $0.002$ & $0.6$ & $(15,0)$ & $0.15 / 0$ & 0 & $4$ / $24\mathrm{k}$ \\
+III (Valley FSS) & 6 & $12\text{--}48\mathrm{k} / 32\text{--}48$ & $-21.0,\,-22.0$ & $0.002$ & $0.6$ & $(15,0)$ & $0.15 / 0$ & 0 & $4$ / $32\text{--}40\mathrm{k}$ \\
+IV (Guard \& $(\Delta,\alpha_{R^2})$) & 12 & $8\mathrm{k} / 28$ & $-22.5\text{ to }+0.68$ & $0.002\text{--}0.05$ & $0.6,\,1.2$ & $(1\text{--}15,0)$ & $0.15 / 0$ & 0 & $4$ / $20\mathrm{k}$ \\
+V ($N_f$ threshold \& FSS) & 10 & $8\text{--}48\mathrm{k} / 28\text{--}48$ & $-11.52\text{ to }+0.68$ & $0.002$ & $0.6$ & $(1\text{--}9,0)$ & $0.15 / 0$ & 0 & $4$ / $20\text{--}36\mathrm{k}$ \\
+VI (DeWitt $m_H$ scan) & 8 & $8\mathrm{k} / 28$ & $0.50\text{ to }13.50$ & $0.002$ & $0.6$ & $(15,0),(1,14)$ & $0.15 / 0\text{--}6.0$ & 1 & $4$ / $20\mathrm{k}$ \\
+VII (Covariant FSS) & 6 & $12\text{--}48\mathrm{k} / 32\text{--}48$ & $3.05,\,15.10$ & $0.002$ & $0.6$ & $(15,0),(1,14)$ & $0.15 / 0,\,6.0$ & 1 & $4$ / $28\text{--}36\mathrm{k}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Flat-Measure Entropic Collapse and Critical Species Multiplicity}
+\label{sec:flat_anomaly}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_flat_measure_threshold.pdf}
+  \caption{Flat-measure vertex condensation and critical scalar multiplicity. (a) Across $\kappa_0\in[-26,-13]$ ($N_{41}=8{,}000$, Series~II), $N_f=15$ flat-measure scalars ($m_V=0.15$) never enter the $C_{\mathrm{dS}}$ target band ($\min \max(\mathrm{deg})/N_4 = 0.0397$ at $\kappa_0=-21.5$), and removing the sub-plaquette guard constraint (red squares, Series~IV) reproduces the same $C_b$ collapse. (b) A ten-point multiplicity scan over $N_f\in\{0,1,3,5,6,7,8,9,10,15\}$ ($N_{41}=8{,}000$ for $N_f\ge 1$, $12{,}000$ pure-gravity baseline at $N_f=0$; $\alpha_{R^2}=0.002$, $\Delta=0.6$) locates a sharp transition at $N_f^{\mathrm{crit}}=7.6\pm 0.5$. The Standard Model Higgs sector ($N_f=4$, or $5$ with a single inflaton) sits below threshold, whereas $N_f=15$ lies deep inside the flat-measure anomaly regime.}
+  \label{fig:nf_crit}
+\end{figure*}
+
+Prior to enabling the covariant DeWitt weight, flat-measure simulations of $N_f=15$ light scalars ($m_V=0.15$) coupled to CDT$+R^2$ ($\alpha_{R^2}=0.002$, $\Delta=0.6$) exhibited strong vertex-hub condensation ($C_b$). Four diagnostic tests rule out bare-coupling mistuning or algorithmic constraints as the cause and pin down the multiplicity threshold.
+
+First, scanning $\kappa_0 \in [-26.0, -13.0]$ at $N_{41}=8{,}000$ (Series~II, $16$ runs) yields a minimum hub fraction $\max(\mathrm{deg})/N_4 = 0.0397$ near $\kappa_0=-21.5$ [Fig.~\ref{fig:nf_crit}(a)], above the typical $C_{\mathrm{dS}}$ ceiling ($<0.035$). Three-volume finite-size scaling along the valley at $\kappa_0=-20.06$ (Series~I, up to $N_{41}=80{,}000$, $\langle N_4\rangle=2.20\times 10^5$), $-21.00$, and $-22.00$ (Series~III) confirms non-vanishing infinite-volume hub intercepts $b_0|_{10^3/N_4} = 0.0213\pm 0.0019$, $0.0439\pm 0.0090$, and $0.1003\pm 0.0230$, accompanied by anomalous spectral-dimension peaks $d_S^{\mathrm{peak}} = 4.60, 4.50, 4.63$ and normalized volume fluctuations up to $12.64$.
+
+Second, disabling the light-sector Starobinsky potential ($m_V: 0.15 \to 0$) at $N_{41}=24{,}000$ and $\kappa_0=-20.06$ leaves every geometric and field observable statistically unchanged: $\max(\mathrm{deg})/N_4 = 0.03105\pm 0.00258$ vs.\ $0.03126\pm 0.00211$, $\langle|\phi|\rangle = 4.819\pm 0.020$ vs.\ $4.813\pm 0.023$, $N_{32}/N_{41}=1.518$ vs.\ $1.518$, and $\cos^3$ volume-profile goodness-of-fit $R^2_{\mathrm{stalk}}=0.831$ vs.\ $0.789$. Thus, the $C_b$ instability originates from the flat scalar path-integral measure rather than the potential $V(m_V)$.
+
+Third, removing the sub-plaquette constraint guard (retaining only the field-amplitude cap $\|\phi_v\|\le 30.0$, Series~IV) yields $\max(\mathrm{deg})/N_4 \in [0.0402, 0.1983]$ across $\kappa_0\in[-21.5,-15.5]$ [red squares in Fig.~\ref{fig:nf_crit}(a)], excluding algorithmic artifact. Likewise, raising $\alpha_{R^2}\in[0.02,0.05]$ or $\Delta=1.2$ freezes global volume fluctuations ($\sqrt{\mathrm{Tr}\,C_{tt'}}/N_{41}^{1/2} = 0.09\text{--}2.27$) without eliminating vertex hubs ($\max(\mathrm{deg})/N_4 = 0.0383\text{--}0.0656$).
+
+Fourth, scanning $N_f \in \{1,3,5,6,7,8,9,10\}$ at $N_{41}=8{,}000$ along $\kappa_0 = 0.68 - 1.524(N_f-1)$, bracketed by the $12{,}000$-simplex pure-gravity baseline ($N_f=0$) and $N_f=15$ at $\kappa_0=-20.06$ (Series~V), pinpoints an operational $8\mathrm{k}$ crossover bracket at
+\begin{equation}
+  N_f^{\mathrm{crit}} = 7.6 \pm 0.5,
+\end{equation}
+delimited between the volume-fluctuation threshold $\sqrt{\mathrm{Tr}\,C_{tt'}}/N_{41}^{1/2} = 4.0$ at $N_f = 7.11$ and the vertex-order criterion $\max(\mathrm{deg})/N_4 = 0.045$ at $N_f = 8.13$ [Fig.~\ref{fig:nf_crit}(b)]; the quoted $\pm 0.5$ half-width represents the separation between those two $8\mathrm{k}$ operational thresholds rather than a sharp thermodynamic critical exponent. An explicit larger-volume four-point check at $N_{41}=16{,}000$ ($N_f\in\{6,7,8,9\}$, $\kappa_0=-6.94, -8.46, -9.99, -11.51$) reproduces the same operational crossover band rather than pinpointing a sharp continuum threshold: $\langle N_4\rangle$ grows from $37{,}187$ to $39{,}420$, $\max(\mathrm{deg})/N_4$ increases across $0.02523\pm 0.00131$, $0.02948\pm 0.00055$, $0.03369\pm 0.00358$, and $0.03345\pm 0.00350$, $v_3^{\mathrm{peak}}/v_3^{\mathrm{stalk}}$ sharpens tenfold ($4.00\to 17.94\to 25.54\to 40.64$), and $d_S^{\mathrm{peak}}$ rises from $3.225$ to $3.512$ ($N_f=8$) and $3.496$ ($N_f=9$), with $N_f=9$ already exhibiting non-stationary $+6.37\%$ $N_{32}$ drift across production thirds. Multi-volume FSS ($12\mathrm{k}\to 48\mathrm{k}$) confirms extended $C_{\mathrm{dS}}$ geometry below threshold at $N_f=1$ ($b_0=0.0081\pm 0.0018$, $\chi^2_{\mathrm{red}}=3.60$, $b_0|_{N_4^{-1/2}}=-0.0002\pm 0.0062$, $d_H=3.24$, $d_S^{\mathrm{peak}}=2.82$). At $N_f=3$, the linear hub intercept extrapolates cleanly ($b_0=0.0061\pm 0.0009$, $b_0|_{N_4^{-1/2}}=-0.0040\pm 0.0039$), but the Hausdorff profile fit reaches the lower grid boundary $d_H = 2.05$ with elevated profile-collapse residual (\texttt{collapse\_loss} $=0.0257$ vs.\ $0.0026\text{--}0.0059$ on clean branches) due to shifted thick-stalk maxima at $24\mathrm{k}$ and $48\mathrm{k}$. Minimal scalar sectors such as a single real inflaton plus the four real Standard Model Higgs components ($1+4=5 < 7.6$) therefore avoid flat-measure collapse, whereas enlarged unified or supersymmetric multiplets ($N_f \ge 15$) require covariant measure weighting.
+
+\section{Covariant Measure Restoration and Finite-Size Scaling}
+\label{sec:dewitt_restoration}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_dewitt_decoupling.pdf}
+  \caption{Covariant Fujikawa--DeWitt measure restoration and Appelquist--Carazzone decoupling. (a) Exact $N=40$ hub-vs.-regular graph test ($N_f=15$): the flat measure fails decoupling ($\Delta S_{\mathrm{flat}}\to -116.6$), whereas the covariant DeWitt measure disfavors the hub at $m_H^2=0$ ($+13.44$) and decays as $\mathcal{O}(m_H^{-4})$ to $4.45\times 10^{-7}$ at $m_H^2=10^4$. (b) Hierarchical $1\;\text{light} + 14\;\text{heavy}$ 4D CDT runs ($m_H\in[0.5,6.0]$, $N_{41}=8{,}000$, Series~VI): heavy-sector RMS amplitude $\langle|\phi|\rangle$ decreases from $2.88$ to $1.42$, hub concentration remains $\le 2.53\%$, and empirical $\kappa_0(m_H)$ matches $1.45 + 7\ln(1+m_H^2/8)$ within $0.3\%\text{--}2.5\%$.}
+  \label{fig:dewitt_bridge}
+\end{figure*}
+
+Enabling the covariant Fujikawa--DeWitt measure (Series~VI and VII) removes the $N_f=15$ entropic collapse across every tested coupling and volume. Because shifting between the flat and DeWitt measures changes the path-integral normalization by $(2\pi/K_{\mathrm{new}})^{N_f/2}$ per inserted vertex, their respective $C_{\mathrm{dS}}$ windows sit at shifted bare $\kappa_0$. To verify directly that measure dependence---rather than bare-coupling offset---drives the $C_b$ pathology, we also ran an identical-$\kappa_0$ control matrix at $N_{41}=8{,}000$ ($N_f=15, m_H=0, m_V=0.15$, Table~\ref{tab:samek0}). At identical $\kappa_0 = +3.05$, switching off the DeWitt factor (\texttt{DW=0}) causes instant hybrid polymer/hub collapse ($\max(\mathrm{deg})/N_4 = 0.4496\pm 0.0113$, $N_{32}/N_{41}=0.035\pm 0.000$, $d_S(150)=1.473$), whereas covariant weighting (\texttt{DW=1}) maintains $C_{\mathrm{dS}}$ geometry ($0.02557\pm 0.00056$, $N_{32}/N_{41}=1.499\pm 0.007$). Conversely, at identical $\kappa_0 = -20.06$, the flat measure sits on the $C_b$ vertex-hub onset ($0.04583\pm 0.00236$, with non-stationary monotonic $+30.16\%$ $N_{32}$ drift), while the DeWitt run avoids vertex hubs ($0.02405\pm 0.00242$) and sits unshifted in a high-$N_{32}$ ($2.396\pm 0.037$), low-$N_0/N_4$ ($0.0282\pm 0.0003$), flattened-profile ($R^2_{\mathrm{stalk}}=0.195$) boundary regime.
+
+\begin{table*}[t]
+\centering
+\caption{Identical-$\kappa_0$ flat (\texttt{DW=0}) vs.\ covariant DeWitt (\texttt{DW=1}) control matrix at $N_{41}=8{,}000$ ($N_f=15$ light scalars, $m_H=0$, $m_V=0.15$, $\alpha_{R^2}=0.002$, $\Delta=0.6$, $4$ replicas, $8{,}000$ thermalization + $10{,}000$ production sweeps). Note the non-stationary $N_{32}$ drift ($+30.16\%$) of the flat $\kappa_0=-20.06$ run.}
+\label{tab:samek0}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\kappa_0$ / Measure & $\langle N_4\rangle$ & $N_0/N_4$ & $N_{32}/N_{41}$ & $\max(\mathrm{deg})/N_4$ & $R^2_{\mathrm{stalk}}$ & $d_S(150)$ & Phase ($N_{32}$ drift) \\
+\midrule
+$+3.05$ / Flat (\texttt{DW=0}) & $8{,}299.7\pm 1.5$ & $0.1722\pm 0.0000$ & $0.035\pm 0.000$ & $0.4496\pm 0.0113$ & $0.454$ & $1.473$ & Collapsed ($-0.01\%$) \\
+$+3.05$ / DeWitt (\texttt{DW=1}) & $20{,}601.7\pm 68.6$ & $0.0672\pm 0.0002$ & $1.499\pm 0.007$ & $0.0256\pm 0.0006$ & $0.495$ & $2.366$ & $C_{\mathrm{dS}}$ ($+4.49\%$) \\
+$-20.06$ / Flat (\texttt{DW=0}) & $17{,}609.2\pm 289.2$ & $0.0748\pm 0.0012$ & $1.141\pm 0.031$ & $0.0458\pm 0.0024$ & $0.973$ & $3.283$ & $C_b$ onset ($+30.16\%$*) \\
+$-20.06$ / DeWitt (\texttt{DW=1}) & $27{,}425.8\pm 509.1$ & $0.0282\pm 0.0003$ & $2.396\pm 0.037$ & $0.0241\pm 0.0024$ & $0.195$ & $2.778$ & Unshifted ($+1.55\%$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across the $N_{41}=8{,}000$ covariant series with $N_f=15$ light scalars ($m_H=0, m_V=0.15$, $\kappa_0\in[0.50,3.50]$), $\max(\mathrm{deg})/N_4$ falls to $0.0238\text{--}0.0270$ with bounded fluctuations ($1.29\text{--}1.87$) and clean $\cos^3$ volume profiles ($R^2_{\mathrm{stalk}}=0.755$ at $\kappa_0=1.45$, $N_{32}/N_{41}=1.80$, $\langle|\phi|\rangle=24.15$, safely below the $\|\phi_v\|\le 30.0$ field cap, reaching at most $\langle|\phi|\rangle=24.82$ at $\kappa_0=0.50$). Increasing $\kappa_0$ slightly ($1.45\to 3.05$ for $N_f=15$ light scalars, and $13.50\to 15.10$ for $1+14$ massive scalars) centers all $12\mathrm{k}\text{--}48\mathrm{k}$ FSS ensembles cleanly around $N_{32}/N_{41}\approx 1.39\text{--}1.48$.
+
+To probe heavy-mass decoupling dynamically, Series~VI fixes $n_l=1$ light field ($m_V=0.15$) and increases the mass $m_H\in\{0.5,1.5,3.0,6.0\}$ of $n_h=14$ heavy modes relative to the lattice cutoff scale. Across this sequence, the heavy RMS amplitude decreases monotonically from $\langle|\phi|\rangle = 2.881\to 2.564\to 2.042\to 1.416$ (compared with $24.15$ at $m_H=0$), while $\max(\mathrm{deg})/N_4 \le 0.0253$ and volume fluctuations drop to $1.053$. Physically, the sharp contrast with the flat measure arises because $\sum_v \ln d_v$ is a local non-linear vertex-degree operator that cannot be expressed as a linear combination of the bare Regge--Einstein--Hilbert counterterms $(N_0, N_{41}, N_{32})$, whereas under covariant DeWitt quantization the vertex-degree logarithm cancels identically and heavy scalar fluctuations reduce at leading order to a strictly linear counterterm proportional to $N_0$, absorbed directly into the bare inverse Newton coupling $\kappa_0$. Because $K_{\mathrm{kin}}=8v_{\mathrm{dual}}$ in the single-vertex approximation (Proposition~\ref{prop:dewitt}), integrating out $14$ heavy modes predicts $\Delta\kappa_0^{\mathrm{loc}}(m_H) = 7\ln(1+m_H^2/8)$. Adding this expression to the $m_H=0$ baseline ($\kappa_0=1.45$) yields $[1.665, 3.185, 6.726, 13.383]$, matching the empirically tuned values $[1.67, 3.20, 6.90, 13.50]$ to $0.3\%\text{--}2.5\%$ [Fig.~\ref{fig:dewitt_bridge}(b)]; in the larger FSS ensembles, $15.10 - 3.05 = 12.05$ agrees within $+0.117$ of $\Delta\kappa_0^{\mathrm{loc}}(6.0)=11.933$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_fss_extrapolation_profiles.pdf}
+  \caption{Three-volume finite-size scaling ($12\mathrm{k}\to 48\mathrm{k}$). (a) Weighted linear extrapolations of $\max(\mathrm{deg})/N_4$ versus $10^3/\langle N_4\rangle$, with $N_4^{-1/2}\to 0$ intercepts in parentheses (extreme flat $N_f=15$ $\kappa_0=-22$ at $b_0=0.1003$ lies above the vertical range and is shown in Fig.~\ref{fig:sd_atlas}b): all six non-$C_b$ branches vanish within $\le 1.1\sigma$ under $N_4^{-1/2}$. (b) Rescaled $S^4$ volume profiles $\tilde{V}_3(\tilde{\tau})$ for DeWitt $1+14$ ($d_H=3.53$, $48\mathrm{k}$ $R^2_{\mathrm{stalk}}=0.844$), DeWitt $N_f=15$ ($48\mathrm{k}$, $R^2_{\mathrm{stalk}}=0.501$), and the collapsed flat $N_f=15$ $80\mathrm{k}$ profile (inset, peak $\approx 17$).}
+  \label{fig:fss_profiles}
+\end{figure*}
+
+Table~\ref{tab:master_fss} and Fig.~\ref{fig:fss_profiles} summarize all nine FSS branches under both $10^3/\langle N_4\rangle$ and $100/\sqrt{\langle N_4\rangle}$ weighted regressions, applying one-sided Birge uncertainty scaling ($\sqrt{\chi^2_{\mathrm{red}}}$ when $\chi^2_{\mathrm{red}}>1$). Because eight of the nine branches span three volumes ($12\mathrm{k}, 24\mathrm{k}, 48\mathrm{k}$), each two-parameter linear extrapolation carries only a single residual degree of freedom ($1\;\mathrm{dof}$). Both covariant DeWitt branches confirm stable $C_{\mathrm{dS}}$ bulk geometry with a clear physical distinction:
+the hierarchical $1+14$ sector ($m_H=6.0$, $\kappa_0=15.10$) yields the sharpest $S^4$ droplet, with $b_0|_{10^3/N_4}=0.0082\pm 0.0009$ ($\chi^2_{\mathrm{red}}=0.19$), $b_0|_{N_4^{-1/2}}=+0.0008\pm 0.0022$, Hausdorff dimension $d_H=3.53$ (\texttt{collapse\_loss} $=0.0052$, master $R^2_{\cos^3}=0.759$), recovering from an intermediate $24\mathrm{k}$ profile dip ($R^2_{\mathrm{stalk}}: 0.891 \to 0.318 \to 0.844$ at $48\mathrm{k}$). Its $48\mathrm{k}$ spectral dimension $d_S(\sigma)$ [Fig.~\ref{fig:sd_atlas}(a)] reaches a short-distance shoulder $2.703$ ($\sigma=20$), dips modestly to $2.538$ ($\sigma=100$), and recovers to $2.797$ at $\sigma=500$. By contrast, the $N_f=15$ light DeWitt branch ($m_H=0, m_V=0.15, \kappa_0=3.05$) also eliminates vertex condensation ($b_0|_{10^3/N_4}=0.0071\pm 0.0018$ with Birge $\chi^2_{\mathrm{red}}=22.03$, $b_0|_{N_4^{-1/2}}=-0.0005\pm 0.0016$, $d_H=3.11$, \texttt{collapse\_loss} $=0.0057$), but retains softer spatial slices ($48\mathrm{k}$ $R^2_{\mathrm{stalk}}=0.501$) and a deeper intermediate spectral-dimension dip from $2.681$ ($\sigma=17$) down to $2.300$ ($\sigma=174$) before climbing back to $2.458$ at $\sigma=500$.
+
+\begin{table*}[t]
+\centering
+\caption{Nine-branch finite-size scaling comparison across 4D CDT ensembles ($N_{41}=12\mathrm{k}\to 48\mathrm{k}$, and flat $N_f=15$ at $\kappa_0=-20.06$ up to $80\mathrm{k}$). Quoted intercepts use Birge-scaled WLS errors under $x=10^3/\langle N_4\rangle$ and $x=100/\sqrt{\langle N_4\rangle}$; $d_H$, $\cos^3$ stalk $R^2_{\mathrm{stalk}}$, and $d_S^{\mathrm{peak}}$ are evaluated at the largest volume of each branch.}
+\label{tab:master_fss}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Branch & Matter / Couplings & $N_{\mathrm{vol}}$ & $b_0\,(10^3/N_4)$ & $b_0\,(N_4^{-1/2})$ & $d_H$ & $R^2_{\mathrm{stalk}}$ & $d_S^{\mathrm{peak}}$ & Phase \\
+\midrule
+Pure CDT (Ref.) & $N_f=0,\;\alpha_{R^2}=0$ & 3 & $0.0119\pm 0.0010$ & $+0.0039\pm 0.0040$ & 3.09 & 0.900 & 3.06 & $C_{\mathrm{dS}}$ \\
+CDT+$R^2$ (Ref.) & $N_f=0,\;\alpha_{R^2}=0.002$ & 3 & $0.0078\pm 0.0005$ & $+0.0007\pm 0.0010$ & 2.98 & 0.848 & 2.66 & $C_{\mathrm{dS}}$ \\
+Flat $N_f=15$ & Flat, $\kappa_0=-20.06$ & 4 & $0.0213\pm 0.0019$ & $+0.0126\pm 0.0047$ & 2.05 & 0.514 & 4.60 & $C_b$ \\
+Flat $N_f=15$ & Flat, $\kappa_0=-21.00$ & 3 & $0.0439\pm 0.0090$ & $+0.0418\pm 0.0161$ & 2.05 & 0.184 & 4.50 & $C_b$ \\
+Flat $N_f=15$ & Flat, $\kappa_0=-22.00$ & 3 & $0.1003\pm 0.0230$ & $+0.1286\pm 0.0355$ & 4.77 & 0.434 & 4.63 & $C_b$ \\
+Flat $N_f=1$ & Flat, $N_f=1$ ($m_V=0.15$) & 3 & $0.0081\pm 0.0018$ & $-0.0002\pm 0.0062$ & 3.24 & 0.422 & 2.82 & $C_{\mathrm{dS}}$ \\
+Flat $N_f=3$* & Flat, $N_f=3$ ($d_H$ floor*) & 3 & $0.0061\pm 0.0009$ & $-0.0040\pm 0.0039$ & 2.05* & 0.715 & 3.17 & $C_{\mathrm{dS}}$* \\
+DeWitt $N_f=15$ & DeWitt, $m_H=0$ & 3 & $0.0071\pm 0.0018$ & $-0.0005\pm 0.0016$ & 3.11 & 0.501 & 2.68 & $C_{\mathrm{dS}}$ \\
+DeWitt $1+14$ & DeWitt, $1+14$ ($m_H=6.0$) & 3 & $0.0082\pm 0.0009$ & $+0.0008\pm 0.0022$ & 3.53 & 0.844 & 2.80 & $C_{\mathrm{dS}}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Six-volume covariant DeWitt finite-size scaling upgrade ($N_{41}\in\{12\mathrm{k},16\mathrm{k},24\mathrm{k},36\mathrm{k},48\mathrm{k},80\mathrm{k}_{\mathrm{ext}}\}$, $4\;\mathrm{dof}$) using the late $34\mathrm{k}\text{--}58\mathrm{k}$ stationary window at $80\mathrm{k}$. Power-law fits $\max(\mathrm{deg})/N_4 = A N_4^{-\alpha}$ strongly favor $\alpha\approx 1/2$ over linear $10^3/N_4$ extrapolations, driving $b_0|_{N_4^{-1/2}}\approx 0$. Quoted errors on $\alpha$ and $b_0$ use Birge scaling when $\chi^2_{\mathrm{red}}>1$.}
+\label{tab:fss_6vol}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Branch & $\alpha$ (Birge / raw) & $\chi^2_{\mathrm{red}}$ ($\alpha$) & $b_0\,(N_4^{-1/2})$ & $\chi^2_{\mathrm{red}}$ ($N_4^{-1/2}$) & $b_0\,(10^3/N_4)$ & $\chi^2_{\mathrm{red}}$ ($1/N_4$) & $d_H$ ($R^2_m$) \\
+\midrule
+DeWitt $N_f=15$ & $0.5219\pm 0.0269$ ($0.0225$) & 1.43 & $-0.00082\pm 0.00067$ & 1.25 & $0.00656\pm 0.00090$ & 8.16 & 3.078 (0.793) \\
+DeWitt $1+14$ & $0.5452\pm 0.0220$ ($0.0163$) & 1.81 & $-0.00114\pm 0.00046$ & 1.44 & $0.00527\pm 0.00056$ & 9.07 & 2.795 (0.773) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+To break the $1\;\mathrm{dof}$ degeneracy and discriminate directly between $1/N_4$ and $N_4^{-1/2}$ finite-size scaling, we executed a six-volume covariant upgrade adding intermediate ensembles ($16\mathrm{k}$, $36\mathrm{k}$) and extended $80\mathrm{k}$ runs out to $58{,}000$ sweeps ($34\mathrm{k}\text{--}58\mathrm{k}$ late window, $4\;\mathrm{dof}$, Table~\ref{tab:fss_6vol}). Across $N_4 = [28{,}681,\, 38{,}500,\, 57{,}780,\, 86{,}494,\, 114{,}919,\, 203{,}751]$ for the covariant $N_f=15$ light branch, $\max(\mathrm{deg})/N_4$ decreases monotonically as $[0.02014\pm 0.00048,\, 0.01767\pm 0.00057,\, 0.01470\pm 0.00020,\, 0.01156\pm 0.00030,\, 0.00977\pm 0.00030,\, 0.00691\pm 0.00060]$, yielding a pure power-law exponent $\alpha = 0.5219\pm 0.0269$ (Birge SE; raw SE $0.0225$, $\chi^2_{\mathrm{red}}=1.43$) and clean $N_4^{-1/2}$ linear scaling ($b_0=-0.00082\pm 0.00067$, $\chi^2_{\mathrm{red}}=1.25$) versus rejected $1/N_4$ scaling ($\chi^2_{\mathrm{red}}=8.16$, $b_0=0.00656\pm 0.00090$). For the hierarchical covariant $1+14$ massive branch across $N_4 = [29{,}273,\, 39{,}165,\, 59{,}755,\, 89{,}181,\, 118{,}974,\, 203{,}234]$, $\max(\mathrm{deg})/N_4$ decreases as $[0.02240\pm 0.00074,\, 0.01827\pm 0.00072,\, 0.01486\pm 0.00071,\, 0.01243\pm 0.00024,\, 0.01184\pm 0.00074,\, 0.00768\pm 0.00013]$, giving $\alpha = 0.5452\pm 0.0220$ (raw SE $0.0163$, $\chi^2_{\mathrm{red}}=1.81$) and $\chi^2_{\mathrm{red}}=1.44$ under $N_4^{-1/2}$ ($b_0=-0.00114\pm 0.00046$) versus $\chi^2_{\mathrm{red}}=9.07$ under $1/N_4$. In both $80\mathrm{k}_{\mathrm{ext}}$ runs, thermalization over three successive windows ($16\mathrm{k}\text{--}34\mathrm{k} \to 34\mathrm{k}\text{--}46\mathrm{k} \to 46\mathrm{k}\text{--}58\mathrm{k}$) decelerates monotonically in $N_{32}$ third-split drift ($+5.10\%\to +0.89\%\to +0.30\%$ for $N_f=15$ light; $+2.83\%\to +0.08\%\to +0.14\%$ for $1+14$ massive), leaving $34\mathrm{k}\text{--}46\mathrm{k}$ vs.\ $46\mathrm{k}\text{--}58\mathrm{k}$ half-window $N_4$ drifts at $+0.73\%$ and $+0.31\%$, respectively ($d_S^{\mathrm{peak}}=2.715$ and $2.802$), with zero $C_b$ collapse; however, integrated autocorrelation times $\tau_{\mathrm{int}}(N_4) = 29.02$ ($4/4$ replicas block-window saturated over $240$ blocks) for covariant $N_f=15$ and $10.95$ ($1/4$ saturated) for covariant $1+14$, together with broad drifting spatial profiles ($R^2_{\mathrm{stalk}}=0.6131$ and $0.2668$, six-volume $d_H=3.0775$ and $2.7950$), show that slow large-volume topological modes remain active at $N_4\approx 2\times 10^5$. Because $80\mathrm{k}_{\mathrm{ext}}$ window saturation implies that block-mean standard errors ($\pm 0.00060$ and $\pm 0.00013$) may underestimate true statistical uncertainty ($\sim 8$ effective independent samples across $240$ blocks at $\tau_{\mathrm{int}}\approx 29$), we tested fit sensitivity directly: inflating the $80\mathrm{k}_{\mathrm{ext}}$ error bar by $3\times$ preserves $\alpha = 0.5155\pm 0.0264$ ($N_4^{-1/2}$ $\chi^2_{\mathrm{red}} = 1.14$ vs.\ $1/N_4$ $5.95$) for covariant $N_f=15$ light and shifts covariant $1+14$ to $\alpha = 0.5177\pm 0.0289$ ($b_0|_{N_4^{-1/2}} = -0.00059\pm 0.00069$, $\chi^2_{\mathrm{red}} = 1.21$ vs.\ $1/N_4$ $4.42$); dropping $80\mathrm{k}_{\mathrm{ext}}$ entirely ($12\mathrm{k}\text{--}48\mathrm{k}$, $3\;\mathrm{dof}$) still rejects $1/N_4$ on covariant $N_f=15$ ($\chi^2_{\mathrm{red}} = 1.50$ vs.\ $7.50$), whereas on covariant $1+14$ alone both $N_4^{-1/2}$ ($\chi^2_{\mathrm{red}}=1.19$) and $1/N_4$ ($\chi^2_{\mathrm{red}}=0.27$) remain statistically consistent without the $80\mathrm{k}$ anchor. Physically, $\max(\mathrm{deg})/N_4 \sim N_4^{-\alpha}$ ($\alpha \approx 0.52\text{--}0.55$) implies zero intensive hub density alongside sub-extensive growth of the single highest vertex coordination as $\max(\mathrm{deg}) \propto N_4^{1-\alpha}$ (reaching $1{,}409$ and $1{,}561$ at $N_4 \approx 2.04\times 10^5$); crucially, pure 4D CDT ($\alpha \approx 0.44$, $\max(\mathrm{deg}) = 1{,}814$ at $N_4 \approx 1.10\times 10^5$) and pure CDT+$R^2$ ($\alpha \approx 0.49$, $\max(\mathrm{deg}) = 1{,}294$ at $N_4 \approx 1.13\times 10^5$) exhibit the exact same $\sim N_4^{1/2}$ sub-extensive peak-degree growth inside $C_{\mathrm{dS}}$, confirming that it is a baseline de~Sitter triangulated-geometry property rather than a residual scalar artifact.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_spectral_dim_phase_map.pdf}
+  \caption{Spectral dimension flow and finite-size scaling phase map. (a) At $N_{41}=48{,}000$, flat-measure $N_f=15$ enters the $C_b$ condensate regime ($d_S^{\mathrm{peak}}\approx 4.33$; $4.60$ at $80\mathrm{k}$), whereas covariant DeWitt quantization preserves bounded flow: $N_f=15$ ($m_H=0$) dips ($2.681\to 2.300\to 2.458$) while hierarchical $1+14$ ($2.703\to 2.538\to 2.797$) recovers above its short-distance shoulder. (b) Hausdorff dimension $d_H$ versus asymptotic hub intercept $b_0(10^3/\langle N_4\rangle)$ across all nine FSS branches (asterisk marks the $d_H=2.05$ optimizer floor for $N_f=3$).}
+  \label{fig:sd_atlas}
+\end{figure*}
+
+\section{Discussion and Limitations}
+\label{sec:limitations}
+
+Several clear methodological boundaries govern the interpretation of these results. First, all ensembles reported here couple real scalar fields and hinge-summed $R^2$ curvature to Euclideanized $S^1\times S^3$ triangulations, omitting dynamical lattice fermions and non-Abelian gauge fields; dynamical $\mathrm{SU}(2)$ gauge links and K\"ahler--Dirac operators are analyzed separately in~\cite{CompanionPaperII}. Second, at $N_{41} \le 48{,}000$ ($N_4\le 1.2\times 10^5$), measured Hausdorff ($d_H=3.53$) and infrared spectral dimensions ($d_S^{\mathrm{IR}}=2.80$) exhibit expected finite-volume deviations from four, and all runs remain in the Euclidean regime without real-time Lorentzian Cauchy evolution.
+
+Third, the exact stiffness identity $K_{\mathrm{kin}}/v_{\mathrm{dual}}=8$ in Proposition~\ref{prop:dewitt} holds strictly at equilateral edge asymmetry $\alpha_E=1$; its extension to general $\alpha_E\neq 1$ is tested explicitly in~\cite{CompanionPaperII}. Moreover, $m_H=6.0$ models heavy scalar decoupling relative to an effective lattice scale below the Planck mass rather than simulating Planck-scale grand-unified thresholds directly. Fourth, four specific numerical caveats must be kept visible: the flat $N_f=3$ branch hits the optimizer's lower grid bound $d_H=2.05$ (\texttt{collapse\_loss} $=0.0257$); both covariant $1+14$ massive and $N_f=15$ light branches exhibit non-monotonic spatial-profile quality with volume (the $1+14$ $R^2_{\mathrm{stalk}}$ dips to $0.318$ at $24\mathrm{k}$, recovers to $0.859$ at $36\mathrm{k}$ and $0.844$ at $48\mathrm{k}$, and broadens to $0.267$ with a drifting ring at $80\mathrm{k}_{\mathrm{ext}}$); in our $4\;\mathrm{dof}$ six-volume fits, $N_4^{-1/2}$ scaling is favored ($\chi^2_{\mathrm{red}}=1.25$ and $1.44$) over naive $1/N_4$ extrapolations ($\chi^2_{\mathrm{red}}=8.16$ and $9.07$), though on the $1+14$ branch alone this $1/N_4$ rejection depends on the $80\mathrm{k}_{\mathrm{ext}}$ point whose $\tau_{\mathrm{int}}(N_4)=29.02$ ($4/4$ window-saturated) in the $N_f=15$ run and $10.95$ ($1/4$ saturated) in the $1+14$ run signal slow large-volume relaxation (and the four-point $16\mathrm{k}$ $N_f=6\text{--}9$ scan delimits an operational crossover band rather than a sharp continuum threshold). Finally, $62$ of the $63$ primary matter ensembles include $m_V=0.15$ in the light sector, verified via explicit $m_V=0$ control to affect $C_b$ diagnostics at the sub-percent level.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The apparent incompatibility between large scalar multiplicities ($N_f=15$) and the de~Sitter phase $C_{\mathrm{dS}}$ of four-dimensional CDT+$R^2$ quantum gravity is an artifact of the non-covariant flat vertex measure above $N_f^{\mathrm{crit}}=7.6\pm 0.5$. Small light-scalar sectors such as $N_f\le 5$ remain inside the flat-measure safe window, whereas enlarged multiplets drive Jensen-concavity vertex condensation and violate heavy-mass decoupling. Restoring the diffeomorphism-invariant Fujikawa--DeWitt measure $\prod_v v_{\mathrm{dual}}(v)^{N_f/2}d^{N_f}\phi_v$ cancels the vertex-degree logarithm at $\alpha_E=1$, restores $\mathcal{O}(m_H^{-4})$ Appelquist--Carazzone decoupling, eliminates $C_b$ collapse across all six volumes up to $N_{41}=80{,}000$ ($N_4\approx 2.04\times 10^5$) with $N_4^{-1/2}$ scaling ($\alpha=0.522\text{--}0.545$, matching the baseline pure-CDT $\sim N_4^{1/2}$ sub-extensive peak-degree growth), and produces well-formed $S^4$-like volume droplets ($d_H=3.53$, $48\mathrm{k}$ $R^2_{\mathrm{stalk}}=0.844$) alongside honest slow-relaxation and autocorrelation-sensitivity caveats at $80\mathrm{k}$.
+
+\section*{Data and Code Availability}
+
+The complete C++20/Metal/CUDA Pachner-move engine, \texttt{SymPy} analytic verification scripts, live micro-benchmarks (\texttt{make verify}), deterministic figure generator (\texttt{make figures}), and archived large-volume campaign summaries (\texttt{data/campaigns/}) together with exact reproduction CLI commands are available at \url{https://github.com/jolcsak/cdt4d-dewitt-su2-ricci}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ambjorn2001}
+J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll,
+Nucl.\ Phys.\ B \textbf{610}, 347 (2001).
+
+\bibitem{Ambjorn2005a}
+J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ D \textbf{72}, 064014 (2005).
+
+\bibitem{Loll2020}
+R.~Loll,
+Class.\ Quantum Grav.\ \textbf{37}, 013002 (2020).
+
+\bibitem{Ambjorn2008a}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ Lett.\ \textbf{100}, 091304 (2008).
+
+\bibitem{Ambjorn2008b}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ D \textbf{78}, 063544 (2008).
+
+\bibitem{Ambjorn2012}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rep.\ \textbf{519}, 127 (2012).
+
+\bibitem{Ambjorn2012c}
+J.~Ambj\o rn, J.~Gizbert-Studnicki, A.~G\"orlich, and J.~Jurkiewicz,
+JHEP \textbf{09}, 017 (2012).
+
+\bibitem{Ambjorn2005b}
+J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ Lett.\ \textbf{95}, 171301 (2005).
+
+\bibitem{Ambjorn2011}
+J.~Ambj\o rn, S.~Jordan, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ Lett.\ \textbf{107}, 211303 (2011).
+
+\bibitem{Ambjorn2012b}
+J.~Ambj\o rn, S.~Jordan, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ D \textbf{85}, 124044 (2012).
+
+\bibitem{Ambjorn2014}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, A.~Kreienbuehl, and R.~Loll,
+Class.\ Quantum Grav.\ \textbf{31}, 165003 (2014).
+
+\bibitem{Ambjorn2015}
+J.~Ambj\o rn, D.~N.~Coumbe, J.~Gizbert-Studnicki, and J.~Jurkiewicz,
+JHEP \textbf{08}, 033 (2015).
+
+\bibitem{Ambjorn2017}
+J.~Ambj\o rn, D.~Coumbe, J.~Gizbert-Studnicki, A.~G\"orlich, and J.~Jurkiewicz,
+Phys.\ Rev.\ D \textbf{95}, 124029 (2017).
+
+\bibitem{Starobinsky1980}
+A.~A.~Starobinsky,
+Phys.\ Lett.\ B \textbf{91}, 99 (1980).
+
+\bibitem{Ambjorn1993}
+J.~Ambj\o rn, J.~Jurkiewicz, and C.~F.~Kristjansen,
+Nucl.\ Phys.\ B \textbf{393}, 601 (1993).
+
+\bibitem{Ambjorn2021}
+J.~Ambj\o rn, Z.~Drogosz, J.~Gizbert-Studnicki, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Class.\ Quantum Grav.\ \textbf{38}, 195030 (2021).
+
+\bibitem{Laiho2017}
+J.~Laiho, S.~Bassler, D.~Coumbe, D.~Du, and J.~T.~Neelakanta,
+Phys.\ Rev.\ D \textbf{96}, 064015 (2017).
+
+\bibitem{Ambjorn1992}
+J.~Ambj\o rn, Z.~Burda, J.~Jurkiewicz, and C.~F.~Kristjansen,
+Acta Phys.\ Polon.\ B \textbf{23}, 991 (1992).
+
+\bibitem{deBakker1995}
+B.~V.~de Bakker and J.~Smit,
+Nucl.\ Phys.\ B \textbf{439}, 239 (1995).
+
+\bibitem{DeWitt1967}
+B.~S.~DeWitt,
+Phys.\ Rev.\ \textbf{162}, 1195 (1967).
+
+\bibitem{Fujikawa1979}
+K.~Fujikawa,
+Phys.\ Rev.\ Lett.\ \textbf{42}, 1195 (1979).
+
+\bibitem{AppelquistCarazzone1975}
+T.~Appelquist and J.~Carazzone,
+Phys.\ Rev.\ D \textbf{11}, 2856 (1975).
+
+\bibitem{CompanionPaperII}
+J.~Olcs\'ak,
+\emph{Dynamical $\mathrm{SU}(2)$ Gauge Fields, Quantum Ricci Curvature, and Fermionic and Complex-Action Obstructions in Covariant Four-Dimensional Causal Dynamical Triangulations} (companion manuscript, 2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use the C++20/GPU 4D CDT engine, verification scripts, figures, or manuscripts in this repository, please cite it as below."
+type: software
+title: "4D Causal Dynamical Triangulations Engine: Fujikawa-DeWitt Scalar Measure, Dynamical SU(2) Gauge Links, and Quantum Ricci Curvature"
+version: 1.0.0
+date-released: 2026-12-17
+authors:
+  - family-names: Olcsák
+    given-names: József
+    orcid: "https://orcid.org/0009-0003-7311-6522"
+    affiliation: "Independent Researcher, Budapest, Hungary"
+url: "https://github.com/jolcsak/cdt4d-dewitt-su2-ricci"
+license: MIT
+keywords:
+  - causal-dynamical-triangulations
+  - lattice-quantum-gravity
+  - pachner-moves
+  - fujikawa-dewitt-measure
+  - quantum-ricci-curvature
+  - su2-lattice-gauge-theory
+  - cpp20
+  - parallel-tempering

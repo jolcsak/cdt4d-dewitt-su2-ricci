@@ -1,0 +1,330 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.65cm,columnsep=0.58cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -0.2ex}%
+  {1.1ex \@plus 0.2ex}%
+  {\normalfont\small\bfseries\centering\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.4ex \@minus -0.2ex}%
+  {0.8ex \@plus 0.2ex}%
+  {\normalfont\small\bfseries\itshape}}
+\makeatother
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+{\large\bfseries Dynamical $\mathrm{SU}(2)$ Gauge Fields, Quantum Ricci Curvature, and Fermionic and Complex-Action Obstructions in Covariant Four-Dimensional Causal Dynamical Triangulations}\\[8pt]
+{J\'ozsef Olcs\'ak}\\[2pt]
+{\small\itshape Independent Researcher, Budapest, Hungary}\\[2pt]
+{\footnotesize \texttt{ORCID:\,\href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}} \quad $\cdot$ \quad \texttt{jolcsak@gmail.com}}\\[4pt]
+{\small (Dated: 17 December 2026)}
+\end{center}
+\vspace{0.15cm}
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\noindent\rule{\linewidth}{0.4pt}\\[4pt]
+\textbf{Abstract.}
+We extend our companion investigation of four-dimensional Causal Dynamical Triangulations (4D CDT) with hinge-summed $R^2$ curvature and covariant Fujikawa--DeWitt scalar quantization across four interconnected directions: (i)~continuous heavy-mass decoupling and lattice-anisotropy scaling up to $N_{41}=80{,}000$ ($\langle N_4\rangle \approx 2.00\times 10^5$), (ii)~minisuperspace effective-action reconstruction, Klitgaard--Loll Quantum Ricci curvature, and replica-exchange sampling, (iii)~dynamical simplicial $\mathrm{SU}(2)$ Regge--Wilson gauge fields coupled to fluctuating triangulations, and (iv)~quantitative benchmarks of the K\"ahler--Dirac determinant and complexified-action sign problems. Along matched decoupling trajectories at $N_{41}=24{,}000$, the mean vertex count $\langle N_0\rangle$ varies by $0.139\%$ across $m_H\in\{2,4,6,10\}$ ($\Delta\kappa_0=+15.38$) and $0.616\%$ when including massless scalars ($m_H=0$, $\Delta\kappa_0=+18.34$), while general time-space asymmetry $\alpha_E\in\{0.80,1.00,1.25\}$ tuned via $k_{\mathrm{ratio}}(\alpha_E)=20(3\alpha_E-1)/(8\alpha_E-3)$ agrees to $0.374\%$. At $N_{41}=80{,}000$ ($T=64$), covariant ensembles remain free of $C_b$ vertex condensation ($\max(\mathrm{deg})/N_4 = 0.00698$ and $0.00781$), though Madras--Sokal autocorrelation diagnostics reveal residual $+3.1\%\text{--}5.6\%$ drift in $N_{32}$; extending both $80\mathrm{k}$ chains out to $58{,}000$ sweeps ($34\mathrm{k}\text{--}58\mathrm{k}$ late window, $N_4\approx 2.03\text{--}2.04\times 10^5$) drives $N_{32}$ third-split drifts monotonically down ($+5.10\%\to +0.89\%\to +0.30\%$ for covariant $N_f=15$; $+2.83\%\to +0.08\%\to +0.14\%$ for covariant $1+14$, half-window $34\mathrm{k}\text{--}46\mathrm{k}$ vs.\ $46\mathrm{k}\text{--}58\mathrm{k}$ $N_4$ drift $+0.73\%$ and $+0.31\%$) alongside $\tau_{\mathrm{int}}(N_4)=29.02$ ($4/4$ block-saturated) and $10.95$ ($1/4$ saturated). Inverse-covariance reconstruction extracts Hartle--Hawking stiffness $\Gamma_{N_3}=5.775\pm 0.450$ ($\Gamma_{N_{41}}=2\Gamma_{N_3}=11.55\pm 0.90$) at $80\mathrm{k}$, roughly half the pure-CDT benchmark ($\Gamma_{N_{41}}=28.84\pm 3.25$ at $\kappa_0=2.2, \Delta=0.6$); Quantum Ricci sphere distances yield uniformly negative slopes ($-0.0583$ to $-0.0679$, corresponding to positive curvature $K_q>0$), $8$-replica parallel tempering at $6\mathrm{k}$ achieves $25.6\%\text{--}31.0\%$ swaps ($3$ round trips), whereas a diagnostic $12\mathrm{k}$ attempt drops to $5.9\%\text{--}14.9\%$ swap acceptance with $0$ completed round trips (incomplete round-trip mixing). Coupling dynamical $\mathrm{SU}(2)$ link variables across $\beta_{\mathrm{SU(2)}}\in[0,48]$ ($N_{41}=12\mathrm{k}$, plus $24\mathrm{k}$ at $\beta=2.2$ and $\beta=24.0$) matches strong-coupling Bessel scaling up to $\beta\le 4.0$ ($k_{\mathrm{sp}}\approx 5.5, k_{\mathrm{tl}}\approx 4.5$), undergoes a cooperative plaquette crossover preserving $C_{\mathrm{dS}}$ at $\beta=12.0$ ($\max(\mathrm{deg})/N_4=0.0254\pm 0.0013$, $R^2_{\mathrm{stalk}}=0.838$), and reveals strong fixed-$\kappa_0$ back-reaction for $\beta\ge 24.0$. Extended $\kappa_0$-retuning at $\beta=24.0$ provides stationary two-volume confirmation at $N_{41}=24\mathrm{k}, \kappa_0=17.50$ ($N_{32}/N_{41}=1.485\pm 0.005$, $N_0/N_4=0.0663$, $\langle P_{\mathrm{sp}}\rangle=0.6743$, $1.82\times$ cooperative, $+2.24\%$ drift) and narrows the $12\mathrm{k}$ upper boundary across $\kappa_0\in\{18.50,19.20\}$ ($N_{32}/N_{41}=1.154\to 0.848$), while weak-coupling $\beta=48.0$ retuning across $\kappa_0\in\{18.50,21.00\}$ shifts $N_{32}/N_{41}=2.032\to 1.138$ ($+5.19\%$ and $+16.96\%$ non-stationary $N_{32}$ drift, $\langle P_{\mathrm{sp}}\rangle=0.8697\to 0.8305$), leaving converged weak-coupling stationary tuning and multi-volume FSS open. Finally, exact $12\mathrm{k}$ K\"ahler--Dirac spectra ($\dim \le 219{,}990$) yield exact $S^1\times S^3$ Betti numbers $[1,1,0,1,1]$ and $\mathrm{SU}(2)$ Kramers-doublet gap lifting ($\lambda_1=4.2345$), whereas counterterm-projected determinant reweighting collapses rapidly ($22.8\%\to 9.6\%$ Kish effective sample size for $N_{41}=150\to 400$) and upper-half-plane complex Wick rotation ($\alpha=e^{+i\phi}$) isolates an intensive projected sign-wall density $\Delta f_{\mathrm{proj}}/N_4 \approx 0.0338$ across $N_{41}=1{,}000\text{--}4{,}000$, alongside convergent super-Hubble Picard--Lefschetz thimbles ($\max|\Delta\mathrm{Im}\,\Phi|<9.4\times 10^{-7}$).\\[3pt]
+\noindent\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{0.2cm}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+In the companion paper~\cite{CompanionPaperI}, we demonstrated across $69$ ensembles in four-dimensional Causal Dynamical Triangulations (4D CDT)~\cite{Ambjorn2001,Ambjorn2005a,Loll2020} with $R^2$ curvature~\cite{Starobinsky1980,Ambjorn1993} that the naive flat scalar measure generates an entropic bifurcation collapse ($C_b$) above $N_f^{\mathrm{crit}}=7.6\pm 0.5$, whereas restoring the covariant Fujikawa--DeWitt measure $\prod_v v_{\mathrm{dual}}(v)^{N_f/2} d^{N_f}\phi_v$ eliminates vertex condensation and stabilizes a hierarchical $1+14$ scalar sector up to $N_{41}=48{,}000$. Establishing covariant stability at intermediate volumes immediately raises four deeper questions required for realistic gauge--matter--gravity models on dynamical simplicial lattices.
+
+First, does Fujikawa--DeWitt invariance extend beyond the single heavy mass $m_H=6.0$ and equilateral edge asymmetry $\alpha_E=1.0$ analyzed in~\cite{CompanionPaperI}, and does the de~Sitter phase $C_{\mathrm{dS}}$ persist when the $4$-simplex count is doubled to $N_{41}=80{,}000$ ($\langle N_4\rangle \approx 2.0\times 10^5$)? Large lattices require explicit autocorrelation and block-drift monitoring~\cite{MadrasSokal1988} to distinguish genuine equilibrium from slow topological relaxation along the periodic $S^1$ time ring. Second, how closely do the covariant matter-coupled ensembles match standard geometric observables of pure 4D CDT---specifically the effective minisuperspace kinetic stiffness $\Gamma_{\mathrm{eff}}$~\cite{Ambjorn2008a,Ambjorn2008b,Ambjorn2012}, the quasi-local Quantum Ricci curvature of Klitgaard and Loll~\cite{KlitgaardLoll2018,KlitgaardLoll2020}, and phase-boundary sampling under replica-exchange Monte Carlo~\cite{HukushimaNemoto1996}? Third, realistic unified gauge theories contain non-Abelian gauge fields; in particular, can dynamical $\mathrm{SU}(2)$ Regge--Wilson link variables~\cite{Wilson1974} co-evolve with topology-changing Pachner moves and covariant scalars without disrupting $C_{\mathrm{dS}}$? Fourth, once quenched scalar--gauge--gravity sectors are under control, what are the quantitative computational barriers facing unquenched simplicial K\"ahler--Dirac fermions~\cite{BanksDothanHorn1982,Catterall2018} and direct analytic continuation to Lorentzian signature~\cite{Ambjorn2001,FLT2017,Cristoforetti2012}?
+
+In this work, we address all four questions systematically using the same Euclideanized 4D CDT+$R^2$ action defined in~\cite{CompanionPaperI}, augmented with dynamical $\mathrm{SU}(2)$ link holonomies, replica-exchange parallel tempering, Klitgaard--Loll geodesic sphere pairs, exact sparse K\"ahler--Dirac homology and eigenspectra, and upper-half-plane Wick continuation. Section~\ref{sec:decoupling_80k} derives the general-$\alpha_E$ decoupling law and analyzes the $24{,}000$-simplex scans and $80{,}000$-simplex scaling runs. Section~\ref{sec:geometry_pt} presents the minisuperspace stiffness extraction, Quantum Ricci curvature measurements, and $8$-replica parallel tempering across $\kappa_0\in[14.15,15.20]$. Section~\ref{sec:su2} formulates and tests dynamical $\mathrm{SU}(2)$ gauge coupling from strong coupling ($\beta_{\mathrm{SU(2)}}\le 4.0$) through the cooperative crossover up to $\beta_{\mathrm{SU(2)}}=48.0$. Section~\ref{sec:fermion_wick} quantifies the exact K\"ahler--Dirac determinant reweighting wall, the complex Wick sign wall, and reduced Picard--Lefschetz thimbles, and Section~\ref{sec:conclusions} summarizes our findings and remaining open problems.
+
+\section{Decoupling Invariance, Anisotropy Scaling, and Large-Volume Relaxation}
+\label{sec:decoupling_80k}
+
+\subsection{General-\texorpdfstring{$\alpha_E$}{alpha\_E} DeWitt Matching and Five-Point Decoupling}
+Extending the single-vertex kinetic stiffness identity of~\cite{CompanionPaperI} to arbitrary squared timelike-to-spatial edge length ratio $\alpha_E > 7/12$ on the minimal $(2,8)$ Pachner cell yields, via symbolic elimination, the closed-form stiffness-to-volume ratio
+\begin{equation}
+  k_{\mathrm{ratio}}(\alpha_E) = \frac{20(3\alpha_E - 1)}{8\alpha_E - 3},
+  \label{eq:kratio}
+\end{equation}
+giving $k_{\mathrm{ratio}}(1)=8$, $k_{\mathrm{ratio}}(0.80)=8.2353$, and $k_{\mathrm{ratio}}(1.25)=7.8571$. Equation~\eqref{eq:kratio} determines the exact bare-coupling shift $\Delta\kappa_0^{\mathrm{DW}}(\alpha_E,m_H)$ needed to keep the effective gravitational coupling invariant across changes in both $\alpha_E$ and heavy scalar mass $m_H$.
+
+Prior to analyzing finite-size scaling and large-volume averages, we benchmarked our Madras--Sokal automatic windowing estimator~\cite{MadrasSokal1988} for integrated autocorrelation times $\tau_{\mathrm{int}}$ on synthetic AR(1) chains ($\rho=0.85$), recovering $\hat{\tau}_{\mathrm{int}} = 6.1282$ against the exact value $6.1667$ ($0.623\%$ relative error).
+
+Across five $N_{41}=24{,}000$ DeWitt-quantized ensembles spanning $m_H \in \{0, 2, 4, 6, 10\}$ ($\Delta\kappa_0 = +15.38$ over the four massive points $m_H\in\{2,4,6,10\}$, and $+18.34$ from $m_H=0$ to $m_H=10$; Table~\ref{tab:scaling_24k_80k} and Fig.~\ref{fig:scaling}a), the mean vertex count $\langle N_0\rangle$ varies by only $0.139\%$ across $m_H\in\{2,4,6,10\}$ and $0.616\%$ across the full five-point curve $\{0,2,4,6,10\}$. Simultaneously, across three lattice anisotropies $\alpha_E\in\{0.80,1.00,1.25\}$ matched via Eq.~\eqref{eq:kratio} at $m_H=6.0$, $\langle N_0\rangle$ varies by only $0.374\%$, while the peak spectral dimension stays tightly clustered in $d_S^{\mathrm{peak}}\in[2.622,2.740]$ and $\max(\mathrm{deg})/N_4\in[0.0141,0.0161]$ confirms complete absence of $C_b$ vertex hubs.
+
+\begin{table*}[t]
+\centering
+\caption{Covariant DeWitt $1+14$ decoupling invariance ($N_{41}=24{,}000$, $m_H\in\{0,2,4,6,10\}$ and $\alpha_E\in\{0.80,1.00,1.25\}$) and large-volume $N_{41}=80{,}000$ ($T=64$) extensions ($m_V=0.15$ light potential, $\alpha_{R^2}=0.002$, $\Delta=0.6$). Spreads in $\langle N_0\rangle$ at $24\mathrm{k}$ are $0.139\%$ ($m_H\ge 2$), $0.616\%$ (all five $m_H$), and $0.374\%$ ($\alpha_E$).}
+\label{tab:scaling_24k_80k}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ensemble ($\alpha_E$, $m_H$, $N_{41}$) & $\kappa_0$ & $\langle N_0\rangle$ & $\langle N_4\rangle$ & $\max(\mathrm{deg})/N_4$ & $d_S^{\mathrm{peak}}$ & $R^2_{\mathrm{stalk}}$ & $N_{32}$ Drift \\
+\midrule
+$\alpha_E=0.80$, $m_H=6.0$, $24\mathrm{k}$ & $15.1518$ & $3875.44\pm 2.19$ & $52{,}507.8$ & $0.01613\pm 0.00070$ & $2.622$ & $0.558$ & $+2.55\%$ \\
+$\alpha_E=1.25$, $m_H=6.0$, $24\mathrm{k}$ & $15.0682$ & $3885.56\pm 2.19$ & $62{,}811.9$ & $0.01407\pm 0.00029$ & $2.740$ & $0.655$ & $+1.55\%$ \\
+$N_f=15$, $m_H=0.0$, $24\mathrm{k}$ & $3.0500$ & $3911.65\pm 1.96$ & $57{,}780.3$ & $0.01470\pm 0.00020$ & $2.694$ & $0.437$ & $+1.91\%$ \\
+$1+14$, $m_H=2.0$, $24\mathrm{k}$ & $6.0050$ & $3893.07\pm 1.64$ & $58{,}493.6$ & $0.01523\pm 0.00050$ & $2.673$ & $0.573$ & $+1.82\%$ \\
+$1+14$, $m_H=4.0$, $24\mathrm{k}$ & $10.8570$ & $3887.65\pm 1.34$ & $59{,}456.4$ & $0.01596\pm 0.00044$ & $2.713$ & $0.768$ & $+1.47\%$ \\
+$1+14$, $m_H=6.0$, $24\mathrm{k}$ & $15.1000$ & $3889.96\pm 2.48$ & $59{,}754.8$ & $0.01486\pm 0.00071$ & $2.705$ & $0.318$ & $+1.02\%$ \\
+$1+14$, $m_H=10.0$, $24\mathrm{k}$ & $21.3856$ & $3887.68\pm 1.19$ & $59{,}688.3$ & $0.01536\pm 0.00045$ & $2.699$ & $0.753$ & $+1.72\%$ \\
+\midrule
+$N_f=15$, $m_H=0.0$, $80\mathrm{k}$ ($T=64$) & $3.0500$ & $12{,}775.04\pm 2.76$ & $198{,}341.8$ & $0.00698\pm 0.00025$ & $2.710$ & $0.470$ & $+5.60\%$ \\
+$1+14$, $m_H=6.0$, $80\mathrm{k}$ ($T=64$) & $15.1000$ & $12{,}689.14\pm 0.92$ & $200{,}213.9$ & $0.00781\pm 0.00016$ & $2.831$ & $0.298$ & $+3.12\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_decoupling_anisotropy_fss.pdf}
+  \caption{Heavy-mass decoupling, lattice anisotropy invariance, and four-volume scaling. (a) At $N_{41}=24{,}000$, matching $\kappa_0$ across $m_H\in\{2,4,6,10\}$ ($\Delta\kappa_0=+15.38$) keeps $\langle N_0\rangle$ constant within $0.139\%$ ($0.616\%$ when including $m_H=0$ at $\Delta\kappa_0=+18.34$), while matched $\alpha_E\in\{0.80,1.00,1.25\}$ agrees to $0.374\%$. (b) Extending both covariant branches from $12\mathrm{k}$ to $80\mathrm{k}$ ($N_4\approx 2.00\times 10^5$) drives $\max(\mathrm{deg})/N_4$ down to $0.00698$ and $0.00781$ with no $C_b$ instability, while revealing $+3.1\%\text{--}5.6\%$ residual $N_{32}$ relaxation drift on the $T=64$ ring.}
+  \label{fig:scaling}
+\end{figure*}
+
+\subsection{High-Volume \texorpdfstring{$N_{41}=80{,}000$}{N41 = 80,000} Scaling and Relaxation Drift}
+Extending both covariant branches ($N_f=15$ massless at $\kappa_0=3.05$, and $1+14$ at $m_H=6.0, \kappa_0=15.10$) to $N_{41}=80{,}000$ on $T=64$ slices ($\langle N_4\rangle \approx 2.00\times 10^5$, Fig.~\ref{fig:scaling}b) suppresses peak vertex coordination further to $\max(\mathrm{deg})/N_4 = 0.00698$ and $0.00781$. Weighted linear four-volume fits versus $10^3/\langle N_4\rangle$ yield small asymptotic intercepts $b_0=0.00546\pm 0.00133$ and $b_0=0.00535\pm 0.00054$ (with Birge $\sqrt{\chi^2_{\mathrm{red}}}$ error scaling for $\chi^2_{\mathrm{red}}=26.49$ and $5.59$, respectively), while peak spectral dimensions remain $d_S^{\mathrm{peak}} = 2.710$ and $2.831$.
+
+However, our block-level autocorrelation audit explicitly exposes incomplete global relaxation on the $T=64$ temporal ring: comparing the first $50$ against the final $50$ measurement blocks (out of $180$ total post-thermalization blocks) shows a coherent drift in $N_{32}$ of $+5.60\%$ ($N_f=15, m_H=0$) and $+3.12\%$ ($1+14, m_H=6.0$), accompanied by Madras--Sokal window saturation in $N_4$ ($\hat{\tau}_{\mathrm{int}} \approx 25\text{--}28$ blocks) and broadened spatial volume profiles ($R^2_{\mathrm{stalk}}=0.470$ and $0.298$; four-volume Hausdorff fits $d_H=2.915$ and $2.738$). Thus, while the $80\mathrm{k}$ runs establish unambiguous absence of $C_b$ collapse up to $2\times 10^5$ 4-simplices, they should be classified strictly as broadened, slowly drifting $C_{\mathrm{dS}}$ ensembles rather than fully equilibrated asymptotic configurations.
+
+To test whether extending the Monte Carlo trajectories eliminates the global volume drift, we continued both $80\mathrm{k}$ ensembles through $58{,}000$ sweeps ($16\mathrm{k}\text{--}58\mathrm{k}$ production) and analyzed successive windows ($16\mathrm{k}\text{--}34\mathrm{k} \to 34\mathrm{k}\text{--}46\mathrm{k} \to 46\mathrm{k}\text{--}58\mathrm{k}$). Across these three windows, the production-third $N_{32}$ drift decelerates monotonically ($+5.10\%\to +0.89\%\to +0.30\%$ for $N_f=15, m_H=0$; $+2.83\%\to +0.08\%\to +0.14\%$ for $1+14, m_H=6.0$). Over the stationary late window ($34\mathrm{k}\text{--}58\mathrm{k}$, $240$ blocks), $\langle N_4\rangle = 203{,}750.7\pm 293.5$ (covariant $N_f=15$, $+0.73\%$ $34\mathrm{k}\text{--}46\mathrm{k}$ vs.\ $46\mathrm{k}\text{--}58\mathrm{k}$ half-window $N_4$ drift, $N_{32}/N_{41}=1.539\pm 0.004$, $\max(\mathrm{deg})/N_4=0.00691\pm 0.00060$, $R^2_{\mathrm{stalk}}=0.6131$, $d_S^{\mathrm{peak}}=2.715$) and $\langle N_4\rangle = 203{,}233.7\pm 181.0$ (covariant $1+14$, $+0.31\%$ half-window $N_4$ drift, $N_{32}/N_{41}=1.536\pm 0.002$, $\max(\mathrm{deg})/N_4=0.00768\pm 0.00013$, $R^2_{\mathrm{stalk}}=0.2668$, $d_S^{\mathrm{peak}}=2.802$), confirming $N_4^{-1/2}$ power-law hub scaling ($\alpha = 0.5219\pm 0.0269$ and $0.5452\pm 0.0220$ across six volumes in~\cite{CompanionPaperI}). Even over $34\mathrm{k}\text{--}58\mathrm{k}$, however, $\tau_{\mathrm{int}}(N_4) = 29.02$ ($4/4$ replicas block-window saturated) in the $N_f=15$ run and $10.95$ ($1/4$ saturated) in the $1+14$ run together with the broad drifting profile in the $1+14$ run confirm that slow large-volume relaxation modes remain non-negligible.
+
+\section{Effective Minisuperspace Action, Quantum Ricci Curvature, and Parallel Tempering}
+\label{sec:geometry_pt}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_qricci_and_pt.pdf}
+  \caption{Intrinsic geometry and replica-exchange sampling. (a) Klitgaard--Loll normalized geodesic sphere distances $\bar{d}(S_p^\delta, S_{p'}^\delta)/\delta$ exhibit monotonic negative slopes ($-0.0583$ to $-0.0679$ over $\delta\in[2,8]$) across all six representative 4D CDT ensembles (spanning pure gravity, flat-measure $N_f=15$, and covariant $48\mathrm{k}$ and slowly drifting $80\mathrm{k}$ configurations), indicating positive Quantum Ricci curvature $K_q>0$. (b) Eight-replica parallel tempering across $\kappa_0\in[14.15,15.20]$ ($N_{41}=6{,}000$, $25.6\%\text{--}31.0\%$ adjacent swap rates, $3$ round trips) shows smooth $\langle N_0\rangle$ response and $\max(\mathrm{deg})/N_4\le 0.0303$. Inset quotes reconstructed minisuperspace stiffnesses $\Gamma_{\mathrm{eff}}$.}
+  \label{fig:geom_pt}
+\end{figure*}
+
+To compare covariant matter-coupled geometries quantitatively against standard pure-gravity 4D CDT, we extract the effective Hartle--Hawking minisuperspace action $S_{\mathrm{eff}}[N_3]$ by inverting the aligned spatial-volume covariance matrix $C_{tt'}=\langle \delta N_3(t)\delta N_3(t')\rangle$ via full eigendecomposition~\cite{Ambjorn2008b,Ambjorn2012}. Using the standard discrete kinetic term $\frac{1}{\Gamma}\sum_t K(N_3(t),N_3(t+1))$ with $K(x,y)=(x-y)^2/(x+y)$ and discrete Hessian $\partial_{xy}^2 K = -8xy/(x+y)^3$, the pipeline was validated first on synthetic Ambj\o rn--Jurkiewicz--Loll chains at $\Gamma_{\mathrm{true}}=28.0$, recovering $\Gamma = 28.30\pm 0.50$ ($1.06\%$ error). Because foliated triangulations obey $N_{41}(t)=2N_3(t)$ identically and $K(2x,2y)=2K(x,y)$, converting between slice-tetrahedron ($N_3$) and $(4,1)$-simplex ($N_{41}$) volume variables satisfies $\Gamma_{N_{41}} = 2\Gamma_{N_3}$. Evaluated on a $24\mathrm{k}$ pure-gravity AJL reference ensemble ($\kappa_0=2.2, \Delta=0.6$) reported in~\cite{CompanionPaperI}, this pipeline yields $\Gamma_{N_3}=14.42\pm 1.62$, or $\Gamma_{N_{41}}=28.84\pm 3.25$ ($k_1 = 1/\Gamma_{N_{41}} = 0.0347\pm 0.0039$, $c_{\mathrm{far}}=0.001671$), within $0.78\sigma$ (using only our statistical SE $\pm 3.25$ under the symmetric $(V_{t+1}+V_t)$ $N_{41}$-unit convention) of the central published AJL benchmark $k_1 = 0.038$ ($\Gamma_{\mathrm{AJL}}=1/k_1\approx 26.3$, without published error bar)~\cite{Ambjorn2008b,Ambjorn2012,Ambjorn2012c}. Applied to our covariant matter ensembles, inverse-covariance reconstruction yields effective kinetic stiffnesses $\Gamma_{N_3} = 8.20\pm 0.69$, $7.98\pm 2.52$, and $8.24\pm 1.06$ across $24\mathrm{k}$ $m_H\in\{2,4,10\}$; $\Gamma_{N_3} = 6.675\pm 0.672$ ($N_f=15, m_H=0$) and $5.775\pm 0.450$ ($1+14, m_H=6$, or $\Gamma_{N_{41}}=11.55\pm 0.90$) at $80\mathrm{k}$; and $\Gamma_{N_3} = 10.904\pm 4.335$ on the $24\mathrm{k}$ $\mathrm{SU}(2)$-coupled run at $\beta_{\mathrm{SU(2)}}=2.2$ (Fig.~\ref{fig:geom_pt}b, inset)---roughly a twofold softening relative to pure gravity alongside large statistical errors on $\mathrm{SU}(2)$-coupled runs ($10.9\pm 4.3$). In every case, because $N_{41}=2\sum_t N_3(t)$, the non-adjacent precision background $c_{\mathrm{far}}\in[0.00146,0.00189]$ reproduces the exact global volume-fixing second derivative $\partial_{N_3(t)N_3(t')}^2 S_{\mathrm{vol}} = 8\epsilon_{\mathrm{vol}}=0.00160$.
+
+As a coordinate-free local curvature observable, we implemented the Klitgaard--Loll Quantum Ricci curvature~\cite{KlitgaardLoll2018,KlitgaardLoll2020}, measuring the average geodesic distance $\bar{d}(S_p^\delta, S_{p'}^\delta)/\delta$ between overlapping pairs of dual geodesic spheres of radius $\delta\in[1,8]$. Calibration on flat $14^4$ hypercubic $\mathbb{Z}^4$ lattices and positively curved $S^2$ meshes confirmed zero-curvature plateauing versus negative curvature-induced slope. Across all six representative 4D CDT configurations tested (spanning pure gravity, flat-measure $N_f=15$, and covariant $48\mathrm{k}$ and slowly drifting $80\mathrm{k}$ runs; Fig.~\ref{fig:geom_pt}a), linear fits over $\delta\in[2,8]$ yield consistent negative slopes characteristic of positive de~Sitter-like Quantum Ricci curvature ($K_q>0$): $-0.0679\pm 0.0015$ (pure CDT $24\mathrm{k}$), $-0.0620\pm 0.0024$ (flat $N_f=15$ $12\mathrm{k}$), $-0.0663\pm 0.0034$ (DeWitt $N_f=15$ $48\mathrm{k}$), $-0.0583\pm 0.0021$ (DeWitt $1+14$ $48\mathrm{k}$), $-0.0650\pm 0.0017$ (DeWitt $N_f=15$ $80\mathrm{k}$), and $-0.0649\pm 0.0036$ (DeWitt $1+14$ $80\mathrm{k}$).
+
+To verify ergodicity and exclude hidden first-order metastability near $\kappa_0\approx 15$, we implemented $8$-replica parallel tempering~\cite{HukushimaNemoto1996} across $\kappa_0\in[14.15, 15.20]$ at $N_{41}=6{,}000$. Because the pseudocritical cosmological parameter $\kappa_4(\kappa_0)$ shifts steeply with $\kappa_0$, naive swaps suffer immediate volume mismatch; following ordinary least-squares smoothing of $\kappa_4(\kappa_0)$ frozen prior to production swaps preserves exact replica-exchange detailed balance (validated against single-$\kappa_0$ runs to $1.28\%$ and $3.65\%$ at $49.2\%$ benchmark swap rate). Over the $\kappa_0\in[14.15,15.20]$ ladder (Fig.~\ref{fig:geom_pt}b), adjacent swap acceptances remain $25.6\%\text{--}31.0\%$ with three complete replica round trips, $\langle N_0\rangle$ grows smoothly from $1020.06$ to $1051.22$, and $\max(\mathrm{deg})/N_4\in[0.0255,0.0303]$ exhibits zero metastability. When scaling the same $8$-replica $\kappa_0\in[14.15,15.20]$ ladder up to $N_{41}=12{,}000$ (with $8\mathrm{k}\text{--}28\mathrm{k}$ sweeps), swap acceptances between adjacent replicas drop to $[6.0\%, 5.9\%, 12.8\%, 11.3\%, 13.0\%, 9.8\%, 14.9\%]$ with zero completed end-to-end round trips over $28{,}000$ sweeps (incomplete round-trip mixing), despite stationary replica observables ($\langle N_4\rangle=31{,}266.7$, $N_{32}/N_{41}=1.586$, $R^2_{\mathrm{stalk}}=0.868$, $d_S^{\mathrm{peak}}=2.761$); finer $\kappa_0$-spacing is therefore required for converged replica exchange above $N_{41}=6{,}000$.
+
+\section{Dynamical \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Regge--Wilson Gauge Fields}
+\label{sec:su2}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_dynamical_su2_cdt.pdf}
+  \caption{Dynamical $\mathrm{SU}(2)$ Regge--Wilson gauge links coupled to covariant $1+14$ scalars ($m_H=6.0, \alpha_{R^2}=0.002$). (a) At fixed $\kappa_0=15.10$, mean spatial and timelike plaquettes follow single-plaquette Bessel curves $I_2(\beta_{\mathrm{eff},h})/I_1(\beta_{\mathrm{eff},h})$ ($k_{\mathrm{sp}}\approx 5.5, k_{\mathrm{tl}}\approx 4.5$) for $\beta_{\mathrm{SU(2)}}\le 4.0$ and jump $1.5\text{--}2.0\times$ above independent-plaquette curves across $\beta_{\mathrm{SU(2)}}=12\text{--}48$. (b) Hub fraction $\max(\mathrm{deg})/N_4$ stays below $C_b$ ($0.0310$ at $\beta=48.0$), while fixed-$\kappa_0$ simplex ratio $N_{32}/N_{41}$ rises from $1.46$ ($\beta\le 4$) through $1.63$ ($\beta=12$) to $2.23\text{--}2.78$ at $\beta=24\text{--}48$; retuning bare $\kappa_0=15.10\to 17.50$ at $\beta=24.0$ (red cross) restores stationary $C_{\mathrm{dS}}$ ($N_{32}/N_{41}=1.45$, $R^2_{\mathrm{stalk}}=0.602$, $\langle P_{\mathrm{sp}}\rangle=0.671$).}
+  \label{fig:su2_cdt}
+\end{figure*}
+
+To test non-Abelian gauge--gravity back-reaction in fluctuating four-dimensional quantum geometry, we attach dynamical $\mathrm{SU}(2)$ link variables $U_{ij}\in\mathrm{SU}(2)$ (stored in normalized unit-quaternion representation) to every oriented $1$-simplex $(i<j)$. Gauge-field updates sweep over active edges via Metropolis moves, while topology-changing $(2,8)$, $(4,6)$, and $(2,4)$ Pachner moves sample new internal link matrices uniformly from the $\mathrm{SU}(2)$ Haar measure, preserving local gauge invariance and detailed balance. The gauge action sums Wilson plaquettes~\cite{Wilson1974} weighted by simplicial hinge geometry over all triangles $h\in\Delta_2(\mathcal{T})$:
+\begin{equation}
+\begin{aligned}
+  S_{\mathrm{SU(2)}}
+  &= \beta_{\mathrm{SU(2)}} \sum_{h=(v_0<v_1<v_2)} \frac{v_h}{A_h^2} \\
+  &\quad \times \left[1 - \frac{1}{2}\mathrm{Re}\,\mathrm{Tr}\!\left(U_{v_0 v_1} U_{v_1 v_2} U_{v_0 v_2}^\dagger\right)\right],
+\end{aligned}
+\label{eq:su2_action}
+\end{equation}
+where $v_h$ and $A_h$ are the dual volume and triangle area of hinge $h$. At equilateral asymmetry $\alpha_E=1$, a hinge surrounded by $k_h$ $4$-simplices has $v_h = 0.1\,k_h V_4^{\mathrm{eq}}$ ($V_4^{\mathrm{eq}}=\sqrt{5}/96$) and $A_h=\sqrt{3}/4$, yielding the effective plaquette coupling $\beta_{\mathrm{eff},h} = \beta_{\mathrm{SU(2)}} k_h \sqrt{5}/180$. In the strong- and intermediate-coupling regime ($\beta_{\mathrm{eff},h} \lesssim 1$), the single-plaquette Haar integral gives
+\begin{equation}
+  \left\langle \frac{1}{2}\mathrm{Re}\,\mathrm{Tr}\,U_h \right\rangle \approx \frac{I_2(\beta_{\mathrm{eff},h})}{I_1(\beta_{\mathrm{eff},h})} \approx \frac{\beta_{\mathrm{SU(2)}} k_h \sqrt{5}}{720}.
+  \label{eq:bessel}
+\end{equation}
+
+Unit tests on single plaquettes and full triangulations verified $I_2(2)/I_1(2)=0.43313$ against Monte Carlo $0.43636$ ($0.75\%$ error), exact $\mathrm{SU}(2)$ gauge invariance to machine zero ($0.0$), incremental-versus-full action errors of $5.42\times 10^{-12}$ (link sweep) and $1.93\times 10^{-12}$ (Pachner move), and exact checkpoint resume ($0.0$). Table~\ref{tab:su2_runs} and Fig.~\ref{fig:su2_cdt} summarize eight coupled production ensembles spanning $\beta_{\mathrm{SU(2)}}\in\{0.0,1.0,2.2,4.0,12.0,24.0,48.0\}$ at $N_{41}=12{,}000$ (fixed bare $\kappa_0=15.10$, step sizes $\epsilon_{\mathrm{link}}=0.35, 0.25, 0.18$ for $\beta=12,24,48$) together with $\beta_{\mathrm{SU(2)}}=2.2$ at $N_{41}=24{,}000$ ($\langle N_4\rangle = 59{,}528$). At $\beta_{\mathrm{SU(2)}}\le 4.0$, link variables sit in the linear strong-coupling regime where measured spatial and timelike plaquettes follow Eq.~\eqref{eq:bessel} with effective mean hinge valences $k_{\mathrm{sp}}^{\mathrm{eff}} = 5.47\text{--}5.55$ and $k_{\mathrm{tl}}^{\mathrm{eff}} = 4.50\text{--}4.59$, while leaving the underlying $C_{\mathrm{dS}}$ geometry virtually unchanged ($N_{32}/N_{41}=1.456\text{--}1.476$, $\max(\mathrm{deg})/N_4\le 0.0229$, $d_S(\sigma=150)=2.468\text{--}2.534$).
+
+Extending the gauge coupling to $\beta_{\mathrm{SU(2)}}\in\{12.0,24.0,48.0\}$ tests genuine non-perturbative gauge back-reaction across the $\mathrm{SU}(2)$ plaquette crossover. While link observables themselves thermalize smoothly ($+0.55\%\text{--}1.07\%$ drift), measured plaquettes jump sharply above the single-plaquette Bessel prediction $I_2(\beta_{\mathrm{eff}})/I_1(\beta_{\mathrm{eff}})$ to $\langle P_{\mathrm{sp}}\rangle = 0.3133, 0.7358, 0.8945$ and $\langle P_{\mathrm{tl}}\rangle = 0.2485, 0.6327, 0.8291$, yielding cooperative enhancement ratios $\langle P_{\mathrm{sp}}\rangle/(I_2/I_1) = 1.57\times$, $1.99\times$, and $1.50\times$ driven by multi-plaquette Bianchi correlations on the 4D triangulation. At $\beta_{\mathrm{SU(2)}}=12.0$, $C_{\mathrm{dS}}$ remains intact ($\max(\mathrm{deg})/N_4 = 0.02541\pm 0.00131$, $R^2_{\mathrm{stalk}}=0.838$, $N_{32}/N_{41}=1.634\pm 0.004$, $d_S(150)=2.740$). Above the crossover ($\beta_{\mathrm{SU(2)}}=24.0$ and $48.0$) at fixed bare $\kappa_0=15.10$, however, gauge ordering induces substantial effective coupling renormalization: $N_{32}/N_{41}$ swells from $1.634\to 2.233\to 2.778$, $N_0/N_4$ drops from $0.0628\to 0.0474\to 0.0306$, the $\cos^3$ volume droplet broadens strongly ($R^2_{\mathrm{stalk}}=0.131$ at $\beta=24$, $0.457$ at $\beta=48$), matched $d_S(150)$ increases to $3.240$ and $3.514$, and the $\beta=48.0$ triangulation retains non-stationary $+10.44\%$ $N_{32}$ drift (with $\max(\mathrm{deg})/N_4=0.03098\pm 0.00378$).
+
+To test directly whether this back-reaction reflects bare-coupling renormalization rather than a destruction of $C_{\mathrm{dS}}$, we performed a four-point $\kappa_0$-retuning scan at $\beta_{\mathrm{SU(2)}}=24.0$ ($\kappa_0 \in \{15.10, 17.50, 20.00, 23.00\}$, Table~\ref{tab:su2_runs} and Fig.~\ref{fig:su2_cdt}b) and expanded it with a $5$-ensemble weak-coupling upgrade probing $N_{41}=24{,}000$, the upper $\beta=24.0$ boundary, and $\beta=48.0$ retuning (bottom five rows of Table~\ref{tab:su2_runs}). At $12\mathrm{k}, \beta=24.0$, raising $\kappa_0$ from $15.10$ to $17.50$ ($\Delta\kappa_0 = +2.40$) restores the centered stationary $C_{\mathrm{dS}}$ bulk almost identically to the $\beta=0$ baseline ($\langle N_4\rangle = 29{,}635.2\pm 148.5$, $N_{32}/N_{41}=1.448\pm 0.011$, $N_0/N_4=0.0688$, $\max(\mathrm{deg})/N_4=0.02570\pm 0.00104$, $R^2_{\mathrm{stalk}}=0.602$, $d_S(150)=2.936$, $+2.35\%$ $N_{32}$ drift, $\langle P_{\mathrm{sp}}\rangle = 0.67055\pm 0.00097 = 1.81\times$ Bessel). Crucially, doubling the volume to $N_{41}=24{,}000$ at $(\beta_{\mathrm{SU(2)}}=24.0, \kappa_0=17.50)$ provides a stationary two-volume confirmation of gauge-coupled $C_{\mathrm{dS}}$: $\langle N_4\rangle = 59{,}932.5\pm 135.2$, $N_{32}/N_{41}=1.485\pm 0.005$, $N_0/N_4=0.0663$, $\max(\mathrm{deg})/N_4=0.01794\pm 0.00106$ (dropping by $30\%$ relative to $12\mathrm{k}$), $R^2_{\mathrm{stalk}}=0.532$, $d_S(150)/d_S^{\mathrm{peak}}=3.071/3.135$, $\langle P_{\mathrm{sp}}\rangle = 0.6743$, $\langle P_{\mathrm{tl}}\rangle = 0.6133$ ($1.82\times$ cooperative enhancement), and only $+2.24\%$ third-split $N_{32}$ drift (confirming stationary $N_{32}$). Between $\kappa_0=17.50$ and $20.00$ at $12\mathrm{k}, \beta=24.0$, new runs at $\kappa_0=18.50$ ($N_{32}/N_{41}=1.154$, $R^2_{\mathrm{stalk}}=0.673$, $d_S^{\mathrm{peak}}=2.776$) and $19.20$ ($N_{32}/N_{41}=0.848$, $d_S^{\mathrm{peak}}=2.606$) localize the upper crossover, prior to $\kappa_0=20.00$ and Phase~$A$ ($\kappa_0=23.00$, $d_S(150)=1.260$), though both $12\mathrm{k}$ boundary points retain non-stationary $N_{32}$ drifts ($+5.69\%$ and $+12.53\%$). Similarly, at $\beta_{\mathrm{SU(2)}}=48.0$ ($12\mathrm{k}$), increasing $\kappa_0$ from $15.10$ to $18.50$ and $21.00$ compresses $N_{32}/N_{41}$ cleanly down ($2.778\to 2.032\to 1.138$, $d_S^{\mathrm{peak}}=3.702\to 3.192\to 2.770$, $\langle P_{\mathrm{sp}}\rangle = 0.8945\to 0.8697\to 0.8305$), but leaves non-stationary drifts ($+5.19\%$ and $+16.96\%$), marking stationary $\kappa_0(\beta=48)$ bracket location around $\kappa_0\approx 19.5\text{--}20.2$ and multi-volume weak-coupling FSS as open extensions.
+
+\begin{table*}[t]
+\centering
+\caption{Dynamical $\mathrm{SU}(2)$ Regge--Wilson gauge fields coupled to covariant DeWitt $1+14$ scalars at $N_{41}=12\mathrm{k}$ and $24\mathrm{k}$ ($m_H=6.0, m_V=0.15, \alpha_{R^2}=0.002$). Top and second blocks fix bare $\kappa_0=15.10$ (with $\beta_{\mathrm{SU(2)}}=0$ freezing gauge links to identity $U_{ij}=\mathbb{I}$, $\langle P\rangle=1.0000$); the third block tests $12\mathrm{k}$ $\kappa_0$-retuning at $\beta_{\mathrm{SU(2)}}=24.0$, restoring stationary $C_{\mathrm{dS}}$ at $\kappa_0=17.50$ and mapping the transition to Phase~$A$ at $\kappa_0=23.00$; the bottom block reports the two-volume $24\mathrm{k}$ confirmation at $\beta=24.0, \kappa_0=17.50$ alongside upper-bracket $12\mathrm{k}$ scans at $\beta=24.0$ ($\kappa_0=18.50,19.20$) and $\beta=48.0$ ($\kappa_0=18.50,21.00$). Linear valences $k_{\mathrm{eff}}$ apply for $\beta\le 4.0$; for $\beta\ge 12$, the rightmost column lists $\langle P_{\mathrm{sp}}\rangle / (I_2/I_1)_{k=5.5}$.}
+\label{tab:su2_runs}
+\footnotesize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\beta$ / $N_{41}$ / $\kappa_0$ & $\langle N_4\rangle$ & $\max(\mathrm{deg})/N_4$ & $d_S(150)$ / $d_S^{\mathrm{peak}}$ & $R^2_{\mathrm{stalk}}$ & $\langle P_{\mathrm{sp}}\rangle$ & $\langle P_{\mathrm{tl}}\rangle$ & $k_{\mathrm{eff}}$ / Coop. \\
+\midrule
+$0.0$ / $12\mathrm{k}$ / $15.10$ & $29{,}590.6\pm 21.8$ & $0.02125\pm 0.00028$ & $2.468$ / $2.673$ & $0.893$ & $1.0000$ (fixed) & $1.0000$ (fixed) & --- \\
+$1.0$ / $12\mathrm{k}$ / $15.10$ & $29{,}891.9\pm 65.5$ & $0.02154\pm 0.00055$ & $2.490$ / $2.699$ & $0.612$ & $0.01710\pm 0.00017$ & $0.01398\pm 0.00003$ & $5.51$ / $4.50$ \\
+$2.2$ / $12\mathrm{k}$ / $15.10$ & $29{,}717.8\pm 27.9$ & $0.02102\pm 0.00063$ & $2.534$ / $2.672$ & $0.716$ & $0.03739\pm 0.00014$ & $0.03082\pm 0.00003$ & $5.47$ / $4.51$ \\
+$4.0$ / $12\mathrm{k}$ / $15.10$ & $29{,}670.1\pm 25.4$ & $0.02294\pm 0.00090$ & $2.511$ / $2.683$ & $0.831$ & $0.06899\pm 0.00022$ & $0.05701\pm 0.00006$ & $5.55$ / $4.59$ \\
+$2.2$ / $24\mathrm{k}$ / $15.10$ & $59{,}528.3\pm 100.2$ & $0.01505\pm 0.00051$ & --- / $2.670$ & $0.538$ & $0.03748\pm 0.00009$ & $0.03095\pm 0.00005$ & $5.49$ / $4.53$ \\
+\midrule
+$12.0$ / $12\mathrm{k}$ / $15.10$ & $32{,}125.8\pm 63.9$ & $0.02541\pm 0.00131$ & $2.740$ / $2.740$ & $0.838$ & $0.31329\pm 0.00024$ & $0.24845\pm 0.00017$ & $1.57\times$ ($C_{\mathrm{dS}}$) \\
+$24.0$ / $12\mathrm{k}$ / $15.10$ & $39{,}506.6\pm 106.8$ & $0.02363\pm 0.00108$ & $3.240$ / $3.266$ & $0.131$ & $0.73581\pm 0.00057$ & $0.63271\pm 0.00021$ & $1.99\times$ ($N_{32}/N_{41}=2.23$) \\
+$48.0$ / $12\mathrm{k}$ / $15.10$ & $46{,}905.1\pm 510.2$ & $0.03098\pm 0.00378$ & $3.514$ / $3.702$ & $0.457$ & $0.89446\pm 0.00072$ & $0.82907\pm 0.00007$ & $1.50\times$ ($+10.4\%$ drift*) \\
+\midrule
+$24.0$ / $12\mathrm{k}$ / $17.50$ & $29{,}635.2\pm 148.5$ & $0.02570\pm 0.00104$ & $2.936$ / $2.936$ & $0.602$ & $0.67055\pm 0.00097$ & $0.61112\pm 0.00031$ & $1.81\times$ ($C_{\mathrm{dS}}$ rest.) \\
+$24.0$ / $12\mathrm{k}$ / $20.00$ & $15{,}970.7\pm 128.9$ & $0.03798\pm 0.00169$ & $1.862$ / $2.297$ & $0.462$ & $0.54555\pm 0.00130$ & $0.55244\pm 0.00104$ & $1.47\times$ ($+33.8\%$ drift*) \\
+$24.0$ / $12\mathrm{k}$ / $23.00$ & $12{,}427.0\pm 5.9$ & $0.05648\pm 0.00416$ & $1.260$ / $2.236$ & $0.399$ & $0.50859\pm 0.00012$ & $0.50916\pm 0.00023$ & $1.37\times$ (Phase $A$) \\
+\midrule
+$24.0$ / $24\mathrm{k}$ / $17.50$ & $59{,}932.5\pm 135.2$ & $0.01794\pm 0.00106$ & $3.071$ / $3.135$ & $0.532$ & $0.67430\pm 0.00035$ & $0.61328\pm 0.00013$ & $1.82\times$ ($24\mathrm{k}$ $C_{\mathrm{dS}}$, $+2.2\%$) \\
+$24.0$ / $12\mathrm{k}$ / $18.50$ & $26{,}233.5\pm 82.2$ & $0.02669\pm 0.00090$ & $2.776$ / $2.776$ & $0.673$ & $0.64104\pm 0.00090$ & $0.60118\pm 0.00035$ & $1.73\times$ ($+5.69\%$ drift*) \\
+$24.0$ / $12\mathrm{k}$ / $19.20$ & $22{,}465.6\pm 116.1$ & $0.03001\pm 0.00067$ & $2.606$ / $2.606$ & $0.648$ & $0.60750\pm 0.00086$ & $0.58804\pm 0.00037$ & $1.64\times$ ($+12.5\%$ drift*) \\
+$48.0$ / $12\mathrm{k}$ / $18.50$ & $37{,}422.9\pm 150.8$ & $0.02550\pm 0.00090$ & $3.184$ / $3.192$ & $0.510$ & $0.86968\pm 0.00032$ & $0.81737\pm 0.00006$ & $1.46\times$ ($+5.19\%$ drift*) \\
+$48.0$ / $12\mathrm{k}$ / $21.00$ & $26{,}269.6\pm 71.2$ & $0.02715\pm 0.00227$ & $2.770$ / $2.770$ & $0.488$ & $0.83047\pm 0.00034$ & $0.80422\pm 0.00011$ & $1.39\times$ ($+17.0\%$ drift*) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{K\"ahler--Dirac Fermions, Complex Wick Continuation, and Picard--Lefschetz Thimbles}
+\label{sec:fermion_wick}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_kahler_dirac_wick_thimble.pdf}
+  \caption{Quantitative obstructions to unquenched fermions and direct Lorentzian sampling. (a) After linear projection of bare counterterms $(1,N_0,N_{41},N_{32})$ on $32$-configuration tight-volume ($\epsilon_{\mathrm{vol}}=0.02$) ensembles, $\mathrm{Var}_{\mathrm{proj}}(\Delta S_{\det})$ grows steeply while the Kish effective sample fraction drops ($22.8\%\to 9.6\%$ for $N_{41}=150\to 400$). Inset summarizes exact $12\mathrm{k}$ K\"ahler--Dirac Betti numbers $[1,1,0,1,1]$ and $\mathrm{SU}(2)$ Kramers-doublet gap lifting to $4.2345$. (b) Upper-half-plane Wick continuation ($\alpha=e^{+i\phi}$, $48$ configurations per volume) yields an intensive projected sign-wall density converging to $\Delta f_{\mathrm{proj}}/N_4 \approx 0.0338$ over $N_{41}=1{,}000\text{--}4{,}000$; inset reports the super-Hubble Picard--Lefschetz thimble benchmark.}
+  \label{fig:frontier_walls}
+\end{figure*}
+
+\subsection{Simplicial K\"ahler--Dirac Spectra and Determinant Reweighting}
+Unlike Dirac spinors, K\"ahler--Dirac fermions act directly on inhomogeneous differential forms (simplicial cochains $C^0 \oplus C^1 \oplus C^2 \oplus C^3 \oplus C^4$) without requiring local frames or spin connections~\cite{BanksDothanHorn1982,Catterall2018}. Using exact simplicial coboundary operators ($d_{p+1} d_p = 0$) and dual-volume-weighted Hodge Laplacians $\Delta_p$, we construct the $\mathbb{Z}_2$-graded operator $D_{\mathrm{KD}} = \tilde{d} + \tilde{d}^T$ obeying $\{\Gamma,D_{\mathrm{KD}}\}=0$ and $D_{\mathrm{KD}}^2 = \bigoplus_{p=0}^4 \Delta_p$ (verified to zero algebraic residual on the $4$-sphere $S^4=\partial\Delta^5$ with Betti numbers $[1,0,0,0,1]$ and $\mathrm{Spec}(\Delta_0)=\{0,6^{\times 5}\}$).
+
+On three exported $N_{41}=12{,}000$ triangulations, Markowitz-ordered sparse Gaussian elimination over $\mathbb{F}_{2^{31}-1}$ confirms exact $S^1\times S^3$ homology $\beta = [1,1,0,1,1]$ ($\chi=0$, total cochain dimension $187{,}776$ in $C_{\mathrm{dS}}$, $219{,}990$ in $C_b$, and $192{,}234$ on the $\beta_{\mathrm{SU(2)}}=2.2$ geometry). Comparing the untwisted scalar spectral gap shows a $3.7\times$ suppression inside $C_b$ vertex condensation ($\lambda_1(\Delta_0)=0.1673$ in $C_{\mathrm{dS}}$ versus $0.0456$ in $C_b$). Replacing scalar coboundaries by $\mathrm{SU}(2)$ gauge-covariant parallel transport ($20{,}997$ active links at $\beta_{\mathrm{SU(2)}}=2.2$) removes the constant zero mode ($5.19\times 10^{-16}$) and generates an exact Kramers-degenerate doublet mass gap $\lambda_1(\Delta_0^A)=4.2345$.
+
+To measure the intrinsic cost of dynamical fermion determinants without trivial volume fluctuations, we generated $32$ tight-volume ($\epsilon_{\mathrm{vol}}=0.02$) covariant $1+14$ ensembles at each of $N_{41}\in\{150, 250, 400\}$, computed $\ln\det(D_{\mathrm{KD}}^2+m^2)$ at $m=0.25$ via sparse Cholesky factorization, and projected out linear combinations of the bare gravitational invariants $(1, N_0, N_{41}, N_{32})$ by ordinary least squares. Even after counterterm projection (Table~\ref{tab:frontier_walls} and Fig.~\ref{fig:frontier_walls}a), $\mathrm{Std}_{\mathrm{proj}}(\ln\det)$ rises monotonically from $3.492$ ($\langle N_4\rangle=368.7$) to $4.684$ ($580.4$) and $6.968$ ($672.5$); with the pseudo-fermion effective action variation $\Delta S_{\det} = -\frac{1}{2}\Delta\ln\det(D_{\mathrm{KD}}^2+m^2)$, the projected reweighting variance $\mathrm{Var}_{\mathrm{proj}}(\Delta S_{\det}) = \frac{1}{4}\mathrm{Var}_{\mathrm{proj}}(\ln\det)$ grows from $3.049\to 5.485\to 12.137$ and collapses the Kish effective sample fraction from $22.8\%$ down to $9.6\%$. Unquenched 4D CDT simulations therefore cannot rely on reweighting beyond a few hundred $4$-simplices and will require pseudofermion hybrid Monte Carlo updates.
+
+\subsection{Complex Wick Continuation and Picard--Lefschetz Thimbles}
+Direct Lorentzian path-integral sampling faces a qualitatively distinct sign problem. Following Ambj\o rn, Jurkiewicz, and Loll~\cite{Ambjorn2001}, continuing the squared timelike-to-spatial edge ratio through the upper half-plane via $\alpha(\phi)=e^{+i\phi}$ ($\phi: 0\to\pi$) tracks all simplex volumes and dihedral angles smoothly ($\max|\Delta\theta|=0.0285$ along $72{,}000$ quadrature points), reproducing $V_{41}(-1+i0^+)=+i\sqrt{11}/96$ ($1.26\times 10^{-15}$ error), $V_{32}(-1+i0^+)=+i\sqrt{19}/96$ ($1.43\times 10^{-15}$ error), and $S_E(-1+i0^+)=-i S_L$ so that $e^{-S_E}\to e^{+i S_L}$.
+
+Evaluating the complexified Regge$+R^2$ action at $\phi=\pi$ across $48$ tight-volume ($\epsilon_{\mathrm{vol}}=0.02$) ensembles per volume ($N_{41}\in\{500,1{,}000,2{,}000,4{,}000\}$, Table~\ref{tab:frontier_walls}, Fig.~\ref{fig:frontier_walls}b) and subtracting bare $(1,N_0,N_{41},N_{32})$ counterterms shows $\mathrm{Std}_{\mathrm{proj}}(\mathrm{Im}\,S)$ scaling cleanly as $\sqrt{N_4}$ ($4.528\to 9.274\to 12.087\to 16.758$). Across $N_{41}=1{,}000\text{--}4{,}000$ ($\langle N_4\rangle = 1{,}144\text{--}4{,}153$), the intensive projected Gaussian sign-wall density converges to
+\begin{equation}
+  \frac{\Delta f_{\mathrm{proj}}}{N_4} \approx 0.0338,
+\end{equation}
+directly quantifying the $\sim e^{-10^3}$ phase-cancellation barrier at $N_4 = 3\times 10^4$ against naive Lorentzian reweighting.
+
+By contrast, in a one-dimensional minisuperspace reduction parameterized by our measured kinetic stiffness $\Gamma_{\mathrm{eff}}$ ($\kappa_{\mathrm{kin}}=24/\Gamma_{\mathrm{eff}}$, tested at the mean $24\mathrm{k}$ $m_H\in\{2,4,10\}$ stiffness $\Gamma_{24\mathrm{k}}=8.14$ and $80\mathrm{k}$ stiffness $\Gamma_{80\mathrm{k}}=5.77$; quartic Fresnel contour benchmark $3.96\times 10^{-10}$), arc-length fourth-order Runge--Kutta steepest-descent flow~\cite{FLT2017,Cristoforetti2012} from the origin-connected complex de~Sitter saddle $N_s=0.5533-0.2369i$ tracks the Picard--Lefschetz thimble cleanly into both asymptotic tails ($\mathrm{Re}\,\Phi\to -30$) with constant-phase drift $\max|\Delta\mathrm{Im}\,\Phi|\le 4.28\times 10^{-7}$ ($1.50\times 10^{-7}$ at $80\mathrm{k}$; $<9.4\times 10^{-7}$ across both conjugate saddle branches).
+
+\begin{table*}[t]
+\centering
+\caption{Tight-volume ($\epsilon_{\mathrm{vol}}=0.02$) quantification of the complex Wick sign wall ($48$ configurations/volume at $\phi=\pi$) and exact K\"ahler--Dirac determinant reweighting ($32$ configurations/volume at $m=0.25$) after $(1,N_0,N_{41},N_{32})$ OLS counterterm projection.}
+\label{tab:frontier_walls}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccc@{\qquad}lcccc@{}}
+\toprule
+Wick $N_{41}$ & $\langle N_4\rangle$ & $\mathrm{Std}_{\mathrm{proj}}(\mathrm{Im}\,S)$ & $|\langle e^{iS_{L,\mathrm{proj}}}\rangle|$ & $\Delta f_{\mathrm{proj}}/N_4$ & Det $N_{41}$ & $\langle N_4\rangle$ & $\mathrm{Std}_{\mathrm{proj}}(\ln\det)$ & $\mathrm{Var}_{\mathrm{proj}}(\Delta S)$ & $\mathrm{ESS}_{\mathrm{proj}}$ \\
+\midrule
+$500$ & $738.7$ & $4.528$ & $0.4486$ & $0.01388$ & $150$ & $368.7$ & $3.492$ & $3.049$ & $22.8\%$ \\
+$1{,}000$ & $1{,}144.4$ & $9.274$ & $0.0467$ & $0.03758$ & $250$ & $580.4$ & $4.684$ & $5.485$ & $18.0\%$ \\
+$2{,}000$ & $2{,}165.2$ & $12.087$ & $0.1640$ & $0.03374$ & $400$ & $672.5$ & $6.968$ & $12.137$ & $9.6\%$ \\
+$4{,}000$ & $4{,}153.2$ & $16.758$ & $0.0351$ & $0.03381$ & \multicolumn{5}{l}{\footnotesize Rayleigh statistical noise floor $=0.1279$ ($N_{\mathrm{cfg}}=48$)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Discussion and Conclusions}
+\label{sec:conclusions}
+
+Our results tighten both the physical scope and numerical boundaries of covariant matter-coupled 4D CDT. First, DeWitt invariance holds cleanly across multi-point heavy-mass decoupling ($0.139\%$ across $m_H\ge 2$; $0.616\%$ across $m_H\in\{0,2,4,6,10\}$) and off-equilateral asymmetries $\alpha_E\in\{0.80,1.00,1.25\}$ ($0.374\%$). Extending $N_{41}=80{,}000$ ($\approx 2.04\times 10^5$ 4-simplices) out to $58{,}000$ sweeps rules out delayed $C_b$ collapse and confirms decelerating $N_{32}$ drift ($+0.30\%$ and $+0.14\%$ in $46\mathrm{k}\text{--}58\mathrm{k}$, $34\mathrm{k}\text{--}46\mathrm{k}$ vs.\ $46\mathrm{k}\text{--}58\mathrm{k}$ half-window $N_4$ drift $+0.73\%$ and $+0.31\%$), while honestly recording persistent autocorrelation window saturation ($\tau_{\mathrm{int}}(N_4)=29.02$ and $10.95$) and broad ring profiles.
+
+Second, covariant scalar--CDT+$R^2$ manifolds display positive coarse-grained curvature ($K_q>0$, Quantum Ricci slopes $-0.0583$ to $-0.0679$), smooth parallel-tempering conductivity at $N_{41}=6{,}000$ ($25.6\%\text{--}31.0\%$ swaps, $3$ round trips) juxtaposed with incomplete $0$-round-trip mixing at $N_{41}=12{,}000$, and softer minisuperspace stiffness ($\Gamma_{N_3}\approx 5.8\text{--}10.9$) than pure gravity ($\Gamma_{N_{41}}=28.84\pm 3.25$), albeit with substantial uncertainties ($\Gamma_{N_3}=10.9\pm 4.3$ at $24\mathrm{k}$ $\mathrm{SU}(2)$). Coupling dynamical $\mathrm{SU}(2)$ Regge--Wilson links preserves $C_{\mathrm{dS}}$ up to $\beta=12.0$ ($R^2_{\mathrm{stalk}}=0.838$, $\langle P_{\mathrm{sp}}\rangle=0.3133$), exhibits strong fixed-$\kappa_0$ geometric back-reaction at $\beta=24.0$ and $48.0$, and now includes stationary two-volume confirmation at $\beta=24.0, \kappa_0=17.50$ ($N_{41}=24\mathrm{k}$: $N_{32}/N_{41}=1.485$, $\max(\mathrm{deg})/N_4=0.01794$, $+2.24\%$ drift, $1.82\times$ cooperative enhancement) plus tighter $\kappa_0$-brackets at $\beta=24.0$ ($\kappa_0=18.50,19.20$) and $\beta=48.0$ ($\kappa_0=18.50,21.00$), with converged weak-coupling stationary $\beta\ge 48$ tuning and multi-volume FSS remaining open.
+
+Finally, our K\"ahler--Dirac and complex-action measurements are strictly finite-volume diagnostics rather than full thermodynamic determinations: determinant reweighting collapses below $N_4\sim 700$, upper-half-plane Wick continuation isolates $\Delta f_{\mathrm{proj}}/N_4\approx 0.0338$ up to $N_{41}=4{,}000$ (so the $\sim e^{-10^3}$ estimate at $N_4=3\times 10^4$ is an exponential extrapolation), and Lefschetz-thimble integration currently covers only the one-dimensional minisuperspace reduction.
+
+\section*{Data and Code Availability}
+
+The complete C++20/Metal/CUDA Pachner-move engine, \texttt{SymPy}/\texttt{SciPy} verification scripts, live micro-benchmarks (\texttt{make verify}), deterministic figure generator (\texttt{make figures}), and archived large-volume campaign summaries (\texttt{data/campaigns/}) together with exact reproduction CLI commands are available at \url{https://github.com/jolcsak/cdt4d-dewitt-su2-ricci}.
+
+\begin{thebibliography}{99}
+
+\bibitem{CompanionPaperI}
+J.~Olcs\'ak,
+\emph{Covariant Fujikawa--DeWitt Scalar Measure and Suppression of Bifurcation Collapse in Four-Dimensional Causal Dynamical Triangulations with $R^2$ Curvature} (companion manuscript, 2026).
+
+\bibitem{Ambjorn2001}
+J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll,
+Nucl.\ Phys.\ B \textbf{610}, 347 (2001).
+
+\bibitem{Ambjorn2005a}
+J.~Ambj\o rn, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ D \textbf{72}, 064014 (2005).
+
+\bibitem{Loll2020}
+R.~Loll,
+Class.\ Quantum Grav.\ \textbf{37}, 013002 (2020).
+
+\bibitem{Starobinsky1980}
+A.~A.~Starobinsky,
+Phys.\ Lett.\ B \textbf{91}, 99 (1980).
+
+\bibitem{Ambjorn1993}
+J.~Ambj\o rn, J.~Jurkiewicz, and C.~F.~Kristjansen,
+Nucl.\ Phys.\ B \textbf{393}, 601 (1993).
+
+\bibitem{MadrasSokal1988}
+N.~Madras and A.~D.~Sokal,
+J.\ Stat.\ Phys.\ \textbf{50}, 109 (1988).
+
+\bibitem{Ambjorn2008a}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ Lett.\ \textbf{100}, 091304 (2008).
+
+\bibitem{Ambjorn2008b}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rev.\ D \textbf{78}, 063544 (2008).
+
+\bibitem{Ambjorn2012}
+J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, and R.~Loll,
+Phys.\ Rep.\ \textbf{519}, 127 (2012).
+
+\bibitem{Ambjorn2012c}
+J.~Ambj\o rn, J.~Gizbert-Studnicki, A.~G\"orlich, and J.~Jurkiewicz,
+JHEP \textbf{09}, 017 (2012).
+
+\bibitem{KlitgaardLoll2018}
+N.~Klitgaard and R.~Loll,
+Phys.\ Rev.\ D \textbf{97}, 046008 (2018).
+
+\bibitem{KlitgaardLoll2020}
+N.~Klitgaard and R.~Loll,
+Eur.\ Phys.\ J.\ C \textbf{80}, 990 (2020).
+
+\bibitem{HukushimaNemoto1996}
+K.~Hukushima and K.~Nemoto,
+J.\ Phys.\ Soc.\ Jpn.\ \textbf{65}, 1604 (1996).
+
+\bibitem{Wilson1974}
+K.~G.~Wilson,
+Phys.\ Rev.\ D \textbf{10}, 2445 (1974).
+
+\bibitem{BanksDothanHorn1982}
+T.~Banks, Y.~Dothan, and D.~Horn,
+Phys.\ Lett.\ B \textbf{117}, 413 (1982).
+
+\bibitem{Catterall2018}
+S.~Catterall, J.~Laiho, and J.~Unmuth-Yockey,
+Phys.\ Rev.\ D \textbf{98}, 114503 (2018).
+
+\bibitem{FLT2017}
+J.~Feldbrugge, J.-L.~Lehners, and N.~Turok,
+Phys.\ Rev.\ D \textbf{95}, 103508 (2017).
+
+\bibitem{Cristoforetti2012}
+M.~Cristoforetti, F.~Di~Renzo, and L.~Scorzato (AuroraScience Collaboration),
+Phys.\ Rev.\ D \textbf{86}, 074506 (2012).
+
+\end{thebibliography}
+
+\end{document}
